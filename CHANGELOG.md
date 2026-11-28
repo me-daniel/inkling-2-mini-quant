@@ -1000,3 +1000,7 @@ Measurement note (Sol point 9): chunk KL is telescoped from 5-decimal running me
 Scripts: `scripts/a25.sh`, `analysis/a25.py` (report into `results/a25/`).
 
 Note to amendment 25 (2026-11-28, before any of its data): the owner kept the byte cap at UD's size ("keep the cap, go ahead").
+
+Second note to amendment 25 (2026-11-29, before any of its data; from an outside review of the run scripts):
+- Bug fixed before it ran: the candidates were named c1 and c2, and c1 is the 8.9 GB release, whose five DV logs exist. The runner would have skipped building candidate 1 and the report would have scored the release in its place, with the predicted bytes standing in. Candidates are now `a25-c1` and `a25-c2`. The report uses only the spliced file's measured bytes (no fallback), marks a build over UD's limit as ineligible whatever its G, and prints `Frozen: a25-cN` with the file's sha256 (taken at build, `results/a25/sha256.txt`). The frozen file is kept for A4; the other candidate is deleted.
+- Added to the price list: att-v, attn_v of the loop layers 6-17 Q6_K → Q8_0 from our Q8_0 file (amendment-19's s3, about +7 MB, −0.8% on S with v2c). In the candidate search it excludes att-kvr, which contains it; for the "differs in at least two edits" rule att-kvr counts as two atoms (att-v and the rest), as U does. Reason: a pair of loop promotions (+84.9 MB) plus att-v fits under UD's limit, and the bundled att-kvr could not find that combination.

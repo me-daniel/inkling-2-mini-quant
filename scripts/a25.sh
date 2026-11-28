@@ -2,7 +2,8 @@
 # Addendum H amendment 25: (1) split of the gap to UD with donor tensors, (2) price list of own single edits on v2c-A,
 # (3) v3 candidates by rule (analysis/a25.py select), (5) per-visit test of layer 6's promoted gate_up. All on DV
 # against v2c-A. Starts after scripts/a24.sh has ended. Resumes; files are deleted after their DV score. Stops at a
-# freeze: A4 (part 4) is built only after the owner has seen the result.
+# freeze: A4 (part 4) is built only after the owner has seen the result. Candidates are named a25-cN (c1 is the 8.9 GB
+# release, whose DV logs exist), hashed at build, and the frozen one is kept.
 set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd -P); cd "$ROOT"
 BIN=vendor/llama.cpp/build/bin; M=models; L=logs; R=$M/refined; PY=".venv/bin/python -I"
@@ -59,6 +60,7 @@ args() {
         g-rest) echo "--take $UD ^(output|token_embd)\\.weight\$ --take $UD ^blk\\.(20|21|22|23)\\.ffn_down_exps\\.weight\$" ;;
         att-qgo) echo "--take $Q8 ^blk\\.[0-9]+\\.attn_(q|gate|output)\\.weight\$" ;;
         att-kvr) echo "--take $Q8 ^blk\\.[0-9]+\\.attn_(k|v|rel)\\.weight\$" ;;
+        att-v) echo "--take $Q8 ^blk\\.([6-9]|1[0-7])\\.attn_v\\.weight\$" ;;
         out-q6) echo "--take $SB ^output\\.weight\$" ;;
         out-q4) echo "--take $SA ^output\\.weight\$" ;;
         emb-q3) echo "--take $SA ^token_embd\\.weight\$" ;;
@@ -75,22 +77,23 @@ build() { # name base extra-args...
     set -f; $PY scripts/splice.py $base $M/tmp/$n.part.gguf "$@" --verify > $L/splice-$n.json; set +f
     cpu_give; mv $M/tmp/$n.part.gguf $M/$n.gguf
     stat -f "%z $n" $M/$n.gguf >> results/a25/bytes.txt
+    echo "$(shasum -a 256 $M/$n.gguf | cut -d' ' -f1) $n" >> results/a25/sha256.txt
 }
 dv_done() { for d in python javascript german english math; do done_log $L/ppl-dv-$d-$1-P3.log || return 1; done; }
 edit() { # name edits... : v2c-A with the edits, scored on DV, deleted afterwards
     n=$1; shift; dv_done $n && return 0
     A=""; for e in "$@"; do x=$(args $e) || { step "STOP: unknown edit $e"; exit 1; }; A="$A $x"; done
     set -f; build $n $M/v2c-A.gguf $A; set +f
-    NAMES=$n sh scripts/dv-score.sh; rm -f $M/$n.gguf
+    NAMES=$n sh scripts/dv-score.sh; [ "${KEEP:-0}" = 1 ] || rm -f $M/$n.gguf
 }
 
 # ---- 1, 2: diagnostic and price list --------------------------------------------------------------------------------
-for e in g-att g-gu g-rest att-qgo att-kvr out-q6 out-q4 emb-q3 U67 U812; do edit e-$e $e; done
+for e in g-att g-gu g-rest att-qgo att-kvr att-v out-q6 out-q4 emb-q3 U67 U812; do edit e-$e $e; done
 
 # ---- 3: candidates --------------------------------------------------------------------------------------------------
 $PY analysis/a25.py select > results/a25/select.txt; cat results/a25/select.txt
 i=0
-while read -r edits; do i=$((i + 1)); edit c$i $edits; done < results/a25/select.txt
+while read -r edits; do i=$((i + 1)); KEEP=1 edit a25-c$i $edits; done < results/a25/select.txt
 rm -f $SA $SB
 
 # ---- 5: per-visit test (layer 6, slots 24 = pass 2, 36 = pass 3) ----------------------------------------------------
@@ -109,4 +112,7 @@ rm -f $V6
 
 $PY analysis/a25.py > results/a25/a25.md
 cat results/a25/a25.md
-step "a25 done (candidates are not kept; a frozen one is rebuilt from results/a25/select.txt)"
+# keep only the frozen candidate (the report's "Frozen: a25-cN" line); its hash is in results/a25/sha256.txt
+fz=$(sed -n 's/^Frozen: \(a25-c[0-9]\).*/\1/p' results/a25/a25.md)
+for f in $M/a25-c*.gguf; do [ "$f" = "$M/$fz.gguf" ] || rm -f "$f"; done
+step "a25 done (frozen: ${fz:-none})"

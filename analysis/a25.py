@@ -23,8 +23,8 @@ from maptable import parse  # noqa: E402
 
 BASE = "v2c-A"
 BASE_BYTES, UD_BYTES = 11_566_715_008, 11_663_310_784
-FILE = {"U": "b-U", **{e: f"e-{e}" for e in ("att-qgo", "att-kvr", "out-q6", "out-q4", "emb-q3", "U67", "U812")}}
-ATOMS = {"U": {"U67", "U812"}}  # for the "differs in at least two edits" rule
+FILE = {"U": "b-U", **{e: f"e-{e}" for e in ("att-qgo", "att-kvr", "att-v", "out-q6", "out-q4", "emb-q3", "U67", "U812")}}
+ATOMS = {"U": {"U67", "U812"}, "att-kvr": {"att-v", "att-kr"}}  # for the "differs in at least two edits" rule
 
 
 def g(a: str, b: str = BASE, doc: bool = False) -> tuple[float, float, float]:
@@ -51,9 +51,9 @@ def combos() -> list[tuple[float, int, tuple[str, ...]]]:
     lg = {e: np.log(g(f)[0]) for e, f in FILE.items()}
     dl = deltas()
     out = []
-    for u, o, *rest in itertools.product([(), ("U67",), ("U812",), ("U",)], [(), ("out-q6",), ("out-q4",)],
-                                        *[[(), (e,)] for e in ("att-qgo", "att-kvr", "emb-q3")]):
-        es = tuple(x for part in (u, o, *rest) for x in part)
+    for u, o, kv, *rest in itertools.product([(), ("U67",), ("U812",), ("U",)], [(), ("out-q6",), ("out-q4",)],
+                                            [(), ("att-v",), ("att-kvr",)], *[[(), (e,)] for e in ("att-qgo", "emb-q3")]):
+        es = tuple(x for part in (u, o, kv, *rest) for x in part)
         b = BASE_BYTES + sum(dl[e] for e in es)
         if es and b <= UD_BYTES:
             out.append((float(sum(lg[e] for e in es)), b, es))
@@ -103,14 +103,18 @@ def main() -> None:
     L += ["", "## 3. Candidates (UD's byte limit, best predicted, then the best differing in two edits)", "",
           "| build | edits | bytes | predicted G | measured G | observed − predicted log G | margin rule |", "|---|---|---|---|---|---|---|"]
     pred = {es: (lg, b) for lg, b, es in combos()}
+    passing = []
     for i, es in enumerate(select(), 1):
-        n = f"c{i}"
-        lg, b = pred[es]
-        m = g(n)
-        b_real = s.get(n, b)
-        over = " (OVER UD's limit)" if b_real > UD_BYTES else ""
-        L.append(f"| {n} | {' '.join(es)} | {b_real:,}{over} | {np.exp(lg):.3f} | {fmt(m)} | {np.log(m[0]) - lg:+.4f} | {outcome(*m, n, BASE)} |")
-    L += ["", "Margin rule (registered): G ≤ 0.97 and upper bound below 1 (\"cN closer\"). The lowest measured passing build is frozen; A4 waits for the owner.", "",
+        n = f"a25-c{i}"  # not "c1": that is the 8.9 GB release, whose DV logs exist
+        lg, _ = pred[es]
+        m, b_real = g(n), s[n]  # measured bytes of the spliced file; no fallback to the prediction
+        rule = outcome(*m, n, BASE) if b_real <= UD_BYTES else "ineligible: over UD's limit"
+        if rule == f"{n} closer":
+            passing.append((m[0], n))
+        L.append(f"| {n} | {' '.join(es)} | {b_real:,} | {np.exp(lg):.3f} | {fmt(m)} | {np.log(m[0]) - lg:+.4f} | {rule} |")
+    sha = dict(reversed(line.split()) for line in (ROOT / "results/a25/sha256.txt").read_text().splitlines())
+    L += ["", "Margin rule (registered): file bytes at most UD's, G ≤ 0.97 and upper bound below 1. The lowest measured passing build is frozen; A4 waits for the owner.", "",
+          f"Frozen: {min(passing)[1]} (sha256 {sha[min(passing)[1]]})" if passing else "No v3 at UD's size.", "",
           "## 5. Per-visit test, layer 6 gate_up IQ2_S → refined IQ3_XXS (descriptive)", "",
           f"No-op slot build reproduces v2c-A within 1e-5 per domain: {'yes' if noop() else 'NO'}.", "", "| arm | G | doc-level G |", "|---|---|---|"]
     for n, label in [("s-v1", "visit 1 only"), ("s-v2", "visit 2 only"), ("s-v3", "visit 3 only"), ("s-all", "all three visits")]:
