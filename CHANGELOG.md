@@ -975,3 +975,26 @@ G over the five DV domains, document bootstrap 95% CI (a selection set, not a co
 - c1 / UD-IQ2_XXS: 1.035 [1.015, 1.053]; c1-A / c1: 0.989 [0.982, 0.997]; c1-A / UD-IQ2_XXS: 1.023 [1.004, 1.043].
 
 Reading: at 11.5 GB the gap to UD on fresh text is about 7% with the native downs (A3 had 11.6% for v2c without them). At 9 GB UD-IQ2_XXS is about 3.5% closer than c1. On DV, c1-A's gain over c1 is resolved (1.1%), unlike on S; S stays the registered rule for c1-A, so c1 remains the 9 GB base, and c1-A is the natural 9 GB base for any later amendment that registers it.
+
+### Addendum H amendment 25: where the gap to UD sits, a price list on v2c-A, a v3 candidate, and a per-visit test (2026-11-28, before any of its data; the owner: "verify with Sol, then go on")
+
+Why: B's interim prices (U −1.5% per 42.5 MB step, early once-run promotion −0.7%, late demotion +3.7%) make an exchange inside the gate_up budget unattractive, and U on its own is the best use of bytes found so far. UD spends 96.6 MB more than v2c-A, almost all of it on attention, mostly Q8_0. Sol's review of this plan and the answers: `reviews/2026-11-28-after-b-{prompt,sol,answers}.md`.
+
+Measured before any data of this amendment (`scripts/a25-diff.py` → `results/a24/diff-v2cA-UD.md`): v2c-A and UD differ in every attention group (+96.6 MB in UD), in gate_up codes (same types, plus UD's 20 per-expert scales), and, at the same types, in the codes of output, token_embd and downs 20-23. Tensor bytes differ by 96,595,072, file bytes by 96,595,776 (704 bytes of metadata).
+
+Runs, in this order, all scored on DV against v2c-A (G, document bootstrap, as amendment 24). Each starts after `scripts/a24.sh` has ended:
+1. **Diagnostic, donor tensors, never shipped:** v2c-A with UD's (a) attention tensors (all `attn_*` that differ), (b) gate_up tensors and their scales, (c) output, token_embd and downs 20-23. UD itself is (a)+(b)+(c). Reported: each piece's G against v2c-A, UD's, and the interaction (log G(UD) minus the sum of the three logs). These numbers say where the gap sits; they support no encoder claim.
+2. **Price list, own tensors only, single edits on v2c-A:**
+   - att-qgo: attn_q, attn_gate, attn_output Q6_K → Q8_0 in all 24 layers (+123.2 MB);
+   - att-kvr: attn_k, attn_v, attn_rel → Q8_0 (+32.5 MB);
+   - out-q6: output Q5_K → Q6_K (+61.5 MB); out-q4: output → Q4_K (−57.9 MB);
+   - emb-q3: token_embd Q4_K → Q3_K (−61.4 MB; on the CPU, so it changes disk bytes only);
+   - U67 and U812: B's U split into the pairs {6, 7} and {8, 12} (+84.9 MB each).
+   Sources: Q8_0 from our Q8_0 file (llama-quantize Q8_0 of our BF16, no imatrix); all other types from a fresh BF16 rebuild with v2a's llama-quantize command and the ggml-org imatrix, the source of v2c-A's own Q6_K and Q5_K tensors. Byte figures above are predicted; the spliced file sizes decide.
+3. **Candidate, by rule:** over all combinations of the singles in part 2 plus B's U, with U, U67 and U812 mutually consistent and out-q4 and out-q6 exclusive, predicted log G = the sum of the singles' log G. Feasible: file bytes at most UD's 11,663,310,784. Build the best predicted combination, and the best one that differs from it in at least two edits; score both intact on DV and report observed minus predicted log G. A build is a candidate if it passes the registered release margin (G ≤ 0.97 against v2c-A, upper bound below 1). The lowest measured candidate is frozen. If none passes, the amendment reports "no v3 at UD's size" and stops before A4.
+4. **A4, registered now, built only after a freeze:** amendment 23's rules with the documents after DV's (same five domains, 12 documents each), hashed before any scoring; checked for overlap with DV, A3 and the calibration texts. Scored once, on identical chunks, for the frozen candidate, v2c-A and UD. Rules: improvement over v2c-A confirmed if the A4 upper bound is below 1; a "≥ 3% closer" claim needs the upper bound at most 0.97. Against UD: amendment 18's bands, including "equivalent at ±5%" if the CI lies inside [0.95, 1/0.95]. Building A4 and anything public waits for the owner.
+5. **Per-visit test for the thesis, descriptive:** layer 6's refined IQ3_XXS gate_up from B (U), placed on visit 1 only, 2 only or 3 only with the loop cache slots (patches 0003/0004, `scripts/splice.py --slot`), and on all three visits (v2c-A with layer 6 promoted, a plain splice). A no-op slot build (v2c-A's own layer-6 tensors in the slots) must reproduce v2c-A's DV KL within 1e-5 per domain, or this part stops. Reported: each visit's G against v2c-A and the ratio log G(all) / sum of the three visits' log G. This replaces the boundary-neighbour test: at fixed P = 3 it varies only which visits use the better tensor.
+
+Measurement note (Sol point 9): chunk KL is telescoped from 5-decimal running means. On the B pairs so far, document-level G differs from chunk-level G by up to 0.005. Decisions use the registered chunk-level G, and document-level G is reported beside it. A print-precision patch, written after B ends and reviewed by the owner before any decision depends on it, would remove the rounding.
+
+Scripts: `scripts/a25.sh`, `analysis/a25.py` (report into `results/a25/`).
