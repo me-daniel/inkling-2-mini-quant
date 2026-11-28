@@ -998,3 +998,5 @@ Runs, in this order, all scored on DV against v2c-A (G, document bootstrap, as a
 Measurement note (Sol point 9): chunk KL is telescoped from 5-decimal running means. On the B pairs so far, document-level G differs from chunk-level G by up to 0.005. Decisions use the registered chunk-level G, and document-level G is reported beside it. A print-precision patch, written after B ends and reviewed by the owner before any decision depends on it, would remove the rounding.
 
 Scripts: `scripts/a25.sh`, `analysis/a25.py` (report into `results/a25/`).
+
+Note to amendment 25 (2026-11-28, before any of its data): the owner kept the byte cap at UD's size ("keep the cap, go ahead").
