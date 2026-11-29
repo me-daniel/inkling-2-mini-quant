@@ -1,0 +1,91 @@
+#!/bin/sh
+# Addendum H amendment 27 (note 1): the stage-3 pilot. Needs the capture acceptance check to have passed
+# (results/a27/e2e.txt). Per loop layer 6, 7, 8, 12, one run each: per-visit Grams of gate_up on the first 400 chunks of
+# calib-mixc (v2c's text) with cand at P = 3 (patched vendor/llama.cpp-vg), then analysis/a27_combine.py writes arm C
+# (M = sum G_p + 2 sum C_pq) and control A' (sum G_p) in the pooled format and the raw files are deleted. Both are
+# refined from v2a's starting codes with v2c's settings, spliced into v2c-A and scored on DV, unless A' reproduces
+# v2c-A's tensors byte for byte (then v2c-A's score stands for it). analysis/a27.py writes results/a27/a27.md. Resumes.
+set -eu
+ROOT=$(cd "$(dirname "$0")/.." && pwd -P); cd "$ROOT"
+BIN=vendor/llama.cpp/build/bin; VG=vendor/llama.cpp-vg/build/bin/llama-imatrix
+M=models; L=logs; R=$M/refined; GR=$M/grams; PY=".venv/bin/python -I"
+BF=$M/Inkling-2-Mini-BF16.gguf; INIT=$M/tmp/a26-init.gguf
+LAYERS="6 7 8 12"; RX="6|7|8|12"; GC=$GR/a27-C; GA=$GR/a27-A
+. scripts/gpu-lock.sh
+step() { echo "[$(date '+%H:%M:%S')] $*"; }
+done_log() { [ -f "$1" ] && grep -q 'Mean *KLD' "$1"; }
+free_gb() { df -g "$M" | awk 'NR==2{print $4}'; }
+dv_done() { for d in python javascript german english math; do done_log $L/ppl-dv-$d-$1-P3.log || return 1; done; }
+mkdir -p results/a27 $R $M/tmp $GC $GA
+
+grep -q '^e2e check: OK' results/a27/e2e.txt || { step "STOP: the capture acceptance check has not passed"; exit 1; }
+while pgrep -f 'scripts/a2[56]\.sh|kld-precision-check' > /dev/null; do sleep 60; done
+
+# ---- 1: per-visit capture and combination, one layer per run -------------------------------------------------------
+for l in $LAYERS; do
+    w=blk.$l.ffn_gate_up_exps.weight
+    [ -f $GC/$w.gram.f32 ] && [ -f $GA/$w.gram.f32 ] && continue
+    D=$GR/a27-vis-$l; mkdir -p $D
+    if [ ! -f $D/done ]; then
+        [ "$(free_gb)" -ge 40 ] || { step "STOP: under 40 GB free for layer $l's capture"; exit 1; }
+        step "capture layer $l per visit (GPU lock)"; mem_wait; gpu_take
+        GRAM_DIR=$D GRAM_MATCH="^blk\\.$l\\.ffn_gate_up_exps\\.weight\$" GRAM_VISITS=3 $VG -m $M/cand.gguf -f data/calib-mixc.txt \
+            --chunks 400 -c 512 -ngl 99 --parse-special --override-kv "inkling2_loop.loop.count=int:3" -o $D/imatrix.gguf \
+            > $L/a27-capture-$l.log 2>&1 || { gpu_give; step "FAIL: $L/a27-capture-$l.log"; exit 1; }
+        gpu_give
+        grep -q "computing over 400 chunks" $L/a27-capture-$l.log || { step "STOP: layer $l capture did not use 400 chunks"; exit 1; }
+        touch $D/done
+    fi
+    step "combine layer $l (CPU lock)"; cpu_take
+    $PY analysis/a27_combine.py $D $l $GC $GA > $L/a27-combine-$l.log 2>&1 || { cpu_give; step "FAIL: $L/a27-combine-$l.log"; exit 1; }
+    cpu_give; cat $L/a27-combine-$l.log
+    rm -rf "${D:?}"
+done
+touch $GC/done $GA/done
+
+# ---- 2: refine both arms with v2c's settings -------------------------------------------------------------------------
+[ -f $BF ] && [ -f $INIT ] || { step "STOP: $BF or $INIT missing (amendment 26 keeps them for this pilot)"; exit 1; }
+for arm in C A; do
+    out=$R/a27-$arm-6-7-8-12.gguf; gd=$GR/a27-$arm
+    [ -f $out.json ] && continue
+    step "refine arm $arm (CPU lock, 4 workers)"; cpu_take
+    n=0
+    until $PY scripts/refine-codes.py --quant $INIT --bf16 $BF --grams $gd --layers $LAYERS --sweeps 4 --tol 1e-4 \
+        --shrink 0.1 --min-tokens 2304 --workers 4 --out $out > $L/refine-a27-$arm.log 2>&1; do
+        grep -q 'STOP: memory_pressure' $L/refine-a27-$arm.log && [ $n -lt 30 ] || { cpu_give; step "FAIL: $L/refine-a27-$arm.log"; exit 1; }
+        n=$((n + 1)); step "memory low, retry $n in 60 s"; sleep 60; mem_wait
+    done
+    $PY scripts/v2r-check.py group $out $INIT $gd $LAYERS > $L/a27-check-$arm.txt
+    cpu_give; cat $L/a27-check-$arm.txt
+done
+rm -f $BF $INIT
+step "refinement done; BF16 and starting codes deleted"
+
+# ---- 3: does A' reproduce v2c-A's tensors? ---------------------------------------------------------------------------
+$PY -c "
+from gguf import GGUFReader
+want = {f'blk.{l}.ffn_gate_up_exps.weight' for l in (6, 7, 8, 12)}
+a = {t.name: t for t in GGUFReader('$R/a27-A-6-7-8-12.gguf').tensors if t.name in want}
+b = {t.name: t for t in GGUFReader('$M/v2c-A.gguf').tensors if t.name in want}
+same = [n for n in sorted(want) if n in a and n in b and a[n].tensor_type == b[n].tensor_type and a[n].data.tobytes() == b[n].data.tobytes()]
+print('identical:', len(same), 'of 4', ' '.join(same))
+" > results/a27/a-prime-bytes.txt
+cat results/a27/a-prime-bytes.txt
+NAMES="a27-C"; grep -q '^identical: 4 of 4' results/a27/a-prime-bytes.txt || NAMES="a27-C a27-A"
+
+# ---- 4: splice and score -----------------------------------------------------------------------------------------------
+for n in $NAMES; do
+    dv_done $n && continue
+    if [ ! -f $M/$n.gguf ]; then
+        step "splice $n (CPU lock)"; cpu_take; set -f
+        $PY scripts/splice.py $M/v2c-A.gguf $M/tmp/$n.part.gguf --take $R/$n-6-7-8-12.gguf "^blk\\.($RX)\\.ffn_gate_up_exps\\.weight\$" \
+            --verify > $L/splice-$n.json
+        set +f; cpu_give; mv $M/tmp/$n.part.gguf $M/$n.gguf
+    fi
+    [ "$(stat -f %z $M/$n.gguf)" = "$(stat -f %z $M/v2c-A.gguf)" ] || { step "STOP: $n bytes differ from v2c-A"; exit 1; }
+    shasum -a 256 $M/$n.gguf >> results/a27/sha256.txt
+    NAMES=$n sh scripts/dv-score.sh
+done
+$PY analysis/a27.py > results/a27/a27.md
+cat results/a27/a27.md
+step "a27 pilot done"

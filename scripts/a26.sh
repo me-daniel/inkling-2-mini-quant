@@ -77,8 +77,8 @@ fi
 all_refined || { step "STOP: a refined group is missing"; exit 1; }
 # chunks actually used by each capture (the Grams must come from 400 chunks)
 grep -h "chunks" $L/gram-gu-*-gen.log 2>/dev/null | tail -4 > results/a26/capture-chunks.txt || true
-rm -f $BF $INIT
-step "refinement done; BF16 and starting codes deleted"
+if [ -f scripts/a27-pilot.sh ]; then step "refinement done; BF16 and starting codes kept for scripts/a27-pilot.sh"
+else rm -f $BF $INIT; step "refinement done; BF16 and starting codes deleted"; fi
 
 # ---- 4: the pilot file on DV ----------------------------------------------------------------------------------------
 n=a26-gen
