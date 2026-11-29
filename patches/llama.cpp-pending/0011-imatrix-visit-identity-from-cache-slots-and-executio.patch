@@ -1,0 +1,232 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: me-daniel <63238224+me-daniel@users.noreply.github.com>
+Date: Sun, 29 Nov 2026 07:43:40 +0100
+Subject: [PATCH] imatrix : visit identity from cache slots and execution
+ marks, GRAM_TRACE dump
+
+The per-visit capture took visit p as the call count mod P, which three equal-sized ubatches of a once-per-graph
+weight would pass. Now an execution is marked by a once-per-graph weight (GRAM_EXEC_WEIGHT, default the first
+layer's routed experts) and each use of the matched weight carries its cache slot in the node name. visit_order
+requires exactly P calls per execution with the same strictly increasing slots on the execution's token count, and
+the hook stops if the slot rank and the call count disagree. Input rows must be contiguous F32. GRAM_TRACE=path
+dumps every marker and matched call with routing ids and raw rows for an independent reconstruction. The test
+covers visit_order (looped, once per graph, changed order, decreasing slots, token mismatch, missing visit, fourth
+call, unfinished execution) and writes out the pair labels for P = 3.
+---
+ tests/test-visit-gram.cpp  | 50 ++++++++++++++++++++++++++++++++++-
+ tools/imatrix/imatrix.cpp  | 54 +++++++++++++++++++++++++++++++++++++-
+ tools/imatrix/visit-gram.h | 43 ++++++++++++++++++++++++++++++
+ 3 files changed, 145 insertions(+), 2 deletions(-)
+
+diff --git a/tests/test-visit-gram.cpp b/tests/test-visit-gram.cpp
+index e5c053758..b901726c2 100644
+--- a/tests/test-visit-gram.cpp
++++ b/tests/test-visit-gram.cpp
+@@ -59,7 +59,7 @@ int main() {
+                             for (int64_t kq = 0; kq < n_ids; ++kq) {
+                                 if (ids[q][t * n_ids + kq] != e) { continue; }
+                                 const float * y = xs[q].data() + (t * n_ids + kq) * ne0;
+-                                const int pi = vg.pair(p, q);
++                                const int pi = p == 0 ? q - 1 : 2;  // (1,2) -> 0, (1,3) -> 1, (2,3) -> 2, written out for P = 3
+                                 ++NC[pi * n_as + e];
+                                 for (int64_t i = 0; i < ne0; ++i) {
+                                     for (int64_t j = 0; j < ne0; ++j) {
+@@ -135,6 +135,54 @@ int main() {
+         check(threw, "finish after an incomplete cycle throws");
+     }
+ 
++    check([] { visit_grams v; v.init(1, 1, 3); return v.pair(0, 1) == 0 && v.pair(0, 2) == 1 && v.pair(1, 2) == 2; }(),
++          "pair labels 12, 13, 23 map to 0, 1, 2");
++
++    // visit_order: visit identity from slots and execution marks
++    auto throws = [](auto f) { try { f(); } catch (const std::exception &) { return true; } return false; };
++    {   // a looped weight: three increasing slots per execution, same slots every execution
++        visit_order vo; vo.P = 3; bool ok = true;
++        for (int64_t ex = 0; ex < 3; ++ex) {
++            ok &= vo.visit(ex, 6, 64, 64) == 0 && vo.visit(ex, 24, 64, 64) == 1 && vo.visit(ex, 36, 64, 64) == 2;
++        }
++        ok &= !throws([&] { vo.finish(); });
++        check(ok, "visit_order: a looped weight gets visits 1, 2, 3 by slot");
++    }
++    {   // a weight that runs once per execution (not looped) fails at the next execution
++        visit_order vo; vo.P = 3;
++        vo.visit(0, 7, 64, 64);
++        check(throws([&] { vo.visit(1, 7, 64, 64); }), "visit_order: a once-per-graph weight throws");
++    }
++    {   // an execution with only two of three calls, then the next execution starts
++        visit_order vo; vo.P = 3;
++        vo.visit(0, 6, 8, 8); vo.visit(0, 24, 8, 8); vo.visit(0, 36, 8, 8);
++        vo.visit(1, 6, 8, 8); vo.visit(1, 24, 8, 8);
++        check(throws([&] { vo.visit(2, 6, 8, 8); }), "visit_order: an execution with a missing visit throws");
++    }
++    {   // slots out of order in a later execution
++        visit_order vo; vo.P = 3;
++        vo.visit(0, 6, 64, 64); vo.visit(0, 24, 64, 64); vo.visit(0, 36, 64, 64);
++        check(throws([&] { vo.visit(1, 24, 64, 64); }), "visit_order: a changed slot order throws");
++    }
++    {   // first execution with decreasing slots
++        visit_order vo; vo.P = 3;
++        vo.visit(0, 24, 64, 64);
++        check(throws([&] { vo.visit(0, 6, 64, 64); }), "visit_order: decreasing slots throw");
++    }
++    {   // token count differs from the execution's
++        visit_order vo; vo.P = 3;
++        check(throws([&] { vo.visit(0, 6, 63, 64); }), "visit_order: a token-count mismatch throws");
++    }
++    {   // four calls in one execution, and an unfinished last execution
++        visit_order vo; vo.P = 3;
++        vo.visit(0, 6, 8, 8); vo.visit(0, 24, 8, 8); vo.visit(0, 36, 8, 8);
++        check(throws([&] { vo.visit(0, 48, 8, 8); }), "visit_order: a fourth call in one execution throws");
++        visit_order v2; v2.P = 3; v2.visit(0, 6, 8, 8);
++        check(throws([&] { v2.finish(); }), "visit_order: finish after an incomplete execution throws");
++        visit_order v3; v3.P = 3;
++        check(throws([&] { v3.visit(-1, 6, 8, 8); }), "visit_order: a call before any execution mark throws");
++    }
++
+     if (fails) { fprintf(stderr, "test-visit-gram: %d failure(s)\n", fails); return 1; }
+     printf("test-visit-gram: OK\n");
+     return 0;
+diff --git a/tools/imatrix/imatrix.cpp b/tools/imatrix/imatrix.cpp
+index f4a6e1fc2..0f57dc2ec 100644
+--- a/tools/imatrix/imatrix.cpp
++++ b/tools/imatrix/imatrix.cpp
+@@ -107,7 +107,33 @@ private:
+     // GRAM_VISITS=P (with GRAM_DIR, GRAM_MATCH): per-visit and cross-visit Grams instead of the pooled one, for weights
+     // that run P times per graph (visit-gram.h). Match only looped layers.
+     std::unordered_map<std::string, visit_grams> m_vgrams;
++    std::unordered_map<std::string, visit_order> m_vorder;
+     int gram_visits() const { static const int v = getenv("GRAM_VISITS") ? atoi(getenv("GRAM_VISITS")) : 0; return v; }
++    // one execution = one ubatch graph, marked by a weight that runs once per graph (GRAM_EXEC_WEIGHT, default the
++    // first layer's routed experts); its call gives the execution's token count
++    int64_t m_exec = -1, m_exec_tokens = -1;
++    static const std::string & exec_weight() {
++        static const std::string w = getenv("GRAM_EXEC_WEIGHT") ? getenv("GRAM_EXEC_WEIGHT") : "blk.0.ffn_gate_up_exps.weight";
++        return w;
++    }
++    // GRAM_TRACE=path (short runs only): every execution marker and every matched call with its routing ids and raw
++    // input rows, for an independent reconstruction (record layout in vgram_trace)
++    FILE * m_trace = nullptr;
++    void vgram_trace(int64_t kind, int64_t slot, int64_t visit, int64_t n_tokens, int64_t n_ids, int64_t ne0, int64_t ne1,
++                     const int32_t * ids, const char * data, size_t nb1, size_t nb2) {
++        static const char * path = getenv("GRAM_TRACE");
++        if (!path) { return; }
++        if (!m_trace) { m_trace = fopen(path, "wb"); GGML_ASSERT(m_trace); }
++        const int64_t h[9] = { 0x56475452, kind, m_exec, slot, visit, n_tokens, n_ids, ne0, ne1 };
++        GGML_ASSERT(fwrite(h, sizeof h, 1, m_trace) == 1);
++        if (kind == 0) { return; }
++        GGML_ASSERT(fwrite(ids, sizeof(int32_t), (size_t) n_tokens * n_ids, m_trace) == (size_t) n_tokens * n_ids);
++        for (int64_t row = 0; row < n_tokens; ++row) {
++            for (int64_t i11 = 0; i11 < ne1; ++i11) {
++                GGML_ASSERT(fwrite(data + i11 * nb1 + row * nb2, sizeof(float), ne0, m_trace) == (size_t) ne0);
++            }
++        }
++    }
+     int                                     m_gram_on = -1; // -1: env not read yet
+     std::regex                              m_gram_re;
+     bool gram_wanted(const std::string & wname) {
+@@ -141,8 +167,9 @@ void IMatrixCollector::save_grams() {
+         GGML_ASSERT(f && fwrite(d, size, n, f) == n);
+         fclose(f);
+     };
++    if (m_trace) { fclose(m_trace); m_trace = nullptr; }
+     for (auto & [name, vg] : m_vgrams) {
+-        try { vg.finish(); } catch (const std::exception & ex) { LOG_ERR("%s: %s: %s\n", __func__, name.c_str(), ex.what()); exit(1); }
++        try { m_vorder[name].finish(); vg.finish(); } catch (const std::exception & ex) { LOG_ERR("%s: %s: %s\n", __func__, name.c_str(), ex.what()); exit(1); }
+         const std::string base = std::string(dir) + "/" + name;
+         const size_t m = (size_t) vg.n_as * vg.ne0 * vg.ne0;
+         for (int p = 0; p < vg.P; ++p) {
+@@ -745,11 +772,35 @@ bool IMatrixCollector::collect_imatrix(struct ggml_tensor * t, bool ask, void *
+         }
+ 
+ #ifdef __APPLE__
++        if (gram_visits() > 1 && wname == exec_weight()) {
++            ++m_exec; m_exec_tokens = n_tokens;
++            vgram_trace(0, -1, -1, n_tokens, 0, 0, 0, nullptr, nullptr, 0, 0);
++        }
+         if (gram_wanted(wname) && gram_visits() > 1) {
+             auto & vg = m_vgrams[wname];
+             if (vg.P == 0) {
+                 vg.init(ne0, n_as, gram_visits());
+                 if (getenv("GRAM_FLUSH")) { vg.flush_at = atoll(getenv("GRAM_FLUSH")); }
++                m_vorder[wname].P = vg.P;
++            }
++            if (src1->type != GGML_TYPE_F32 || src1->nb[0] != sizeof(float)) {
++                LOG_ERR("%s: %s: per-visit Grams need contiguous F32 input rows\n", __func__, wname.c_str()); exit(1);
++            }
++            int slot = -1;
++            {
++                const char * dash = strrchr(t->name, '-');
++                char * end = nullptr;
++                if (dash) { slot = (int) strtol(dash + 1, &end, 10); }
++                if (!dash || end == dash + 1 || *end != '\0') {
++                    LOG_ERR("%s: %s: node name '%s' carries no cache slot\n", __func__, wname.c_str(), t->name); exit(1);
++                }
++            }
++            int visit = -1;
++            try { visit = m_vorder[wname].visit(m_exec, slot, n_tokens, m_exec_tokens); }
++            catch (const std::exception & ex) { LOG_ERR("%s: %s: %s\n", __func__, wname.c_str(), ex.what()); exit(1); }
++            if (visit != (int) (vg.calls % vg.P)) {
++                LOG_ERR("%s: %s: visit %d by slot, %d by call count\n", __func__, wname.c_str(), visit + 1, (int) (vg.calls % vg.P) + 1);
++                exit(1);
+             }
+             std::vector<int32_t> vid((size_t) n_tokens * n_ids);
+             std::vector<float>   vx((size_t) n_tokens * n_ids * ne0);
+@@ -760,6 +811,7 @@ bool IMatrixCollector::collect_imatrix(struct ggml_tensor * t, bool ask, void *
+                     std::copy(x, x + ne0, vx.data() + (row * n_ids + idx) * ne0);
+                 }
+             }
++            vgram_trace(1, slot, visit, n_tokens, n_ids, ne0, src1->ne[1], vid.data(), data, src1->nb[1], src1->nb[2]);
+             try { vg.add(n_tokens, n_ids, vid.data(), vx.data()); }
+             catch (const std::exception & ex) { LOG_ERR("%s: %s: %s\n", __func__, wname.c_str(), ex.what()); exit(1); }
+         } else if (gram_wanted(wname)) {
+diff --git a/tools/imatrix/visit-gram.h b/tools/imatrix/visit-gram.h
+index eedda8b2b..871d6f7ae 100644
+--- a/tools/imatrix/visit-gram.h
++++ b/tools/imatrix/visit-gram.h
+@@ -147,3 +147,46 @@ struct visit_grams {
+         a.clear(); b.clear();
+     }
+ };
++
++// Visit identity for GRAM_VISITS, independent of the call counter: the graph builder names each use of a looped
++// weight with its cache slot (ffn_moe_gate_up-6, -24, -36 for one physical layer over three passes), and one
++// execution (one ubatch graph) is marked by a once-per-graph node. Within an execution the matched weight must run
++// exactly P times, with slots strictly increasing in the first execution and the same slots in every later one, on
++// the execution's token count. A weight that runs once per graph (not looped) fails at the next execution.
++struct visit_order {
++    int P = 0;
++    std::vector<int> slots;      // learnt in the first execution
++    int64_t cur_exec = -1;
++    int k = 0;                   // calls seen in the current execution
++
++    // returns the visit index (0-based) of this call
++    int visit(int64_t exec, int slot, int64_t n_tokens, int64_t exec_tokens) {
++        if (exec != cur_exec) {
++            if (exec < cur_exec) { throw std::runtime_error("visit_order: execution id went backwards"); }
++            if (cur_exec >= 0 && k != P) { throw_count(); }
++            cur_exec = exec; k = 0;
++        }
++        if (exec < 0) { throw std::runtime_error("visit_order: matched weight ran before any execution marker"); }
++        if (n_tokens != exec_tokens) {
++            throw std::runtime_error("visit_order: call has " + std::to_string(n_tokens) + " tokens, its execution " +
++                                     std::to_string(exec_tokens));
++        }
++        if (k >= P) { throw std::runtime_error("visit_order: more than " + std::to_string(P) + " calls in one execution"); }
++        if ((int) slots.size() < P) {
++            if (!slots.empty() && slot <= slots.back()) { throw std::runtime_error("visit_order: slots not increasing in the first execution"); }
++            slots.push_back(slot);
++        } else if (slots[k] != slot) {
++            throw std::runtime_error("visit_order: call " + std::to_string(k + 1) + " has slot " + std::to_string(slot) +
++                                     ", the first execution had " + std::to_string(slots[k]));
++        }
++        return k++;
++    }
++
++    void finish() const { if (cur_exec >= 0 && k != P) { throw_count(); } }
++
++  private:
++    [[noreturn]] void throw_count() const {
++        throw std::runtime_error("visit_order: execution " + std::to_string(cur_exec) + " had " + std::to_string(k) +
++                                 " calls of the weight, expected " + std::to_string(P) + " (is it looped P times?)");
++    }
++};

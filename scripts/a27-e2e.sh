@@ -1,7 +1,8 @@
 #!/bin/sh
 # Amendment 27: end-to-end check of the pending per-visit Gram capture (patches/llama.cpp-pending/0008, 0009, built in
 # vendor/llama.cpp-vg) on cand.gguf at P = 3, layer 6 gate_up, the first 8 chunks of calib-mixc. Reference: the
-# sibling repo's pooled capture (its patch 0010) on the same chunks. Starts after scripts/a26.sh; needs about 28 GB.
+# sibling repo's pooled capture (its patch 0010) on the same chunks, plus the GRAM_TRACE dump (patch 0011) for the
+# independent reconstruction. Runs before scripts/a26.sh (Astra's ruling, point 5); needs about 28 GB.
 set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd -P); cd "$ROOT"
 . scripts/gpu-lock.sh
@@ -16,6 +17,7 @@ run() { # binary dir extra-env
     gpu_give
 }
 run "$SIB" $D/pooled ""
-run "$VG" $D/visits GRAM_VISITS=3
-.venv/bin/python -I analysis/a27-e2e.py $D/pooled $D/visits $W | tee results/a27/e2e.txt
+run "$VG" $D/visits "GRAM_VISITS=3 GRAM_TRACE=$D/trace.bin"
+{ .venv/bin/python -I analysis/a27-e2e.py $D/pooled $D/visits $W $D/trace.bin; echo "exit $?"; } 2>&1 | tee results/a27/e2e.txt
+grep -q '^e2e check: OK' results/a27/e2e.txt || { echo "FAIL: e2e check, captures kept in $D"; exit 1; }
 rm -rf $D
