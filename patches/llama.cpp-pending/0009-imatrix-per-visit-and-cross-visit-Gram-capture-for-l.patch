@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: me-daniel <63238224+me-daniel@users.noreply.github.com>
 Date: Sun, 29 Nov 2026 03:57:12 +0100
-Subject: [PATCH 9/9] imatrix : per-visit and cross-visit Gram capture for
+Subject: [PATCH 09/10] imatrix : per-visit and cross-visit Gram capture for
  looped layers (GRAM_VISITS)
 
 With GRAM_VISITS=P next to GRAM_DIR and GRAM_MATCH, matching MUL_MAT_ID weights get one Gram per visit and, for

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: me-daniel <63238224+me-daniel@users.noreply.github.com>
 Date: Sat, 21 Nov 2026 23:13:05 +0100
-Subject: [PATCH 8/9] imatrix : optional full per-expert input Gram capture
+Subject: [PATCH 08/10] imatrix : optional full per-expert input Gram capture
  (GRAM_DIR, GRAM_MATCH)
 
 ---
