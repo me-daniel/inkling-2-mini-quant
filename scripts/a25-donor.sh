@@ -9,7 +9,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd -P); cd "$ROOT"
 M=models; L=logs; PY=".venv/bin/python -I"; UD=$M/UD-IQ3_XXS.gguf; n=a25-donor-gu
 . scripts/gpu-lock.sh
 step() { echo "[$(date '+%H:%M:%S')] $*"; }
-until [ -f results/a25/a25.md ] && ! pgrep -f 'scripts/a25\.sh' > /dev/null && [ -f $L/a26.out ]; do sleep 60; done
+until [ -f results/a25/a25.md ] && ! pgrep -f 'scripts/a25\.sh' > /dev/null && [ $L/a26.out -nt results/a25/a25.md ]; do sleep 60; done
 fz=$(sed -n 's/^Frozen: \(a25-c[0-9]\).*/\1/p' results/a25/a25.md)
 [ -n "$fz" ] && [ -f $M/$fz.gguf ] || { step "no frozen candidate on disk; diagnostic skipped"; echo "skipped: no frozen candidate" > results/a25/donor.md; exit 0; }
 echo "$fz" > results/a25/donor-base.txt
