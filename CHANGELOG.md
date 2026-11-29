@@ -1107,3 +1107,9 @@ Changes to the registered pilot, all before its data:
 - The first four-domain build gave javascript a 3.9% window overlap with A3. Per document: react/react-native and its fallback react/metro both took `flow-typed/environment/node.js`, the vendored Flow stub for Node that A3 already holds from facebook/react (53% of windows shared). Both were excluded and the unscored files deleted; parse-server, the next fallback, takes react-native's slot. node-red was replaced by rule (too few eligible tokens), now by freeCodeCamp.
 - New guard in `scripts/a25-a4-data.py`: any document sharing more than 5% of its 13-token windows with the calibration texts, A3, DV or another A4 document stops the build before anything is written.
 - Result `results/a25/A4-data.md`: 12 documents of 4,096 tokens each in python, javascript, english and math, sha256 in the file. Overlap at most 0.35% (python with A3). German follows per the fifth note.
+
+### Amendment 25, seventh note: c1 frozen, per-visit test done (2026-11-29, 18:27, a record of results; no rule changes)
+
+- `results/a25/a25.md`: a25-c1 (U812 + att-v, 11,658,506,368 bytes, sha256 a5da34ad…) passes the margin rule against v2c-A and is frozen. a25-c2 is equivalent at ±5% and is not frozen.
+- Per-visit test (descriptive): the no-op slot build reproduced v2c-A within 1e-5 per domain. The all-visit arm gave log G 1.080 times the sum of the three single visits.
+- Next, unchanged: NEMO window, a27 e2e check, a26 with its code audit, then the donor diagnostic and interim A4 scoring on c1.
