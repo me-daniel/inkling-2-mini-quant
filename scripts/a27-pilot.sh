@@ -17,6 +17,9 @@ done_log() { [ -f "$1" ] && grep -q 'Mean *KLD' "$1"; }
 free_gb() { df -g "$M" | awk 'NR==2{print $4}'; }
 dv_done() { for d in python javascript german english math; do done_log $L/ppl-dv-$d-$1-P3.log || return 1; done; }
 mkdir -p results/a27 $R $M/tmp $GC $GA
+LOCK=$M/tmp/a27-pilot.lock  # one pilot at a time, from the checkpoint checks through cleanup
+mkdir "$LOCK" 2>/dev/null || { step "STOP: $LOCK exists (another pilot running, or remove it after a crash)"; exit 1; }
+trap 'rmdir "$LOCK"' EXIT
 
 grep -q '^e2e check: OK' results/a27/e2e.txt || { step "STOP: the capture acceptance check has not passed"; exit 1; }
 while pgrep -f 'scripts/a2[56]\.sh|kld-precision-check' > /dev/null; do sleep 60; done
@@ -24,9 +27,10 @@ while pgrep -f 'scripts/a2[56]\.sh|kld-precision-check' > /dev/null; do sleep 60
 # ---- 1: per-visit capture and combination, one layer per run -------------------------------------------------------
 for l in $LAYERS; do
     w=blk.$l.ffn_gate_up_exps.weight
-    [ -f $GC/$w.gram.f32 ] && [ -f $GA/$w.gram.f32 ] && continue
-    D=$GR/a27-vis-$l; mkdir -p $D
+    [ -f $GC/blk.$l.done ] && continue
+    D=$GR/a27-vis-$l
     if [ ! -f $D/done ]; then
+        rm -rf "${D:?}"; mkdir -p $D  # a fresh directory for every capture attempt
         [ "$(free_gb)" -ge 40 ] || { step "STOP: under 40 GB free for layer $l's capture"; exit 1; }
         step "capture layer $l per visit (GPU lock)"; mem_wait; gpu_take
         GRAM_DIR=$D GRAM_MATCH="^blk\\.$l\\.ffn_gate_up_exps\\.weight\$" GRAM_VISITS=3 $VG -m $M/cand.gguf -f data/calib-mixc.txt \
@@ -43,11 +47,12 @@ for l in $LAYERS; do
 done
 touch $GC/done $GA/done
 
-# ---- 2: refine both arms with v2c's settings -------------------------------------------------------------------------
-[ -f $BF ] && [ -f $INIT ] || { step "STOP: $BF or $INIT missing (amendment 26 keeps them for this pilot)"; exit 1; }
+# ---- 2: refine both arms with v2c's settings; an arm is done only after its check passed ---------------------------
 for arm in C A; do
     out=$R/a27-$arm-6-7-8-12.gguf; gd=$GR/a27-$arm
-    [ -f $out.json ] && continue
+    [ -f $out.ok ] && continue
+    [ -f $BF ] && [ -f $INIT ] || { step "STOP: $BF or $INIT missing (amendment 26 keeps them for this pilot)"; exit 1; }
+    rm -f $out $out.json
     step "refine arm $arm (CPU lock, 4 workers)"; cpu_take
     n=0
     until $PY scripts/refine-codes.py --quant $INIT --bf16 $BF --grams $gd --layers $LAYERS --sweeps 4 --tol 1e-4 \
@@ -55,11 +60,10 @@ for arm in C A; do
         grep -q 'STOP: memory_pressure' $L/refine-a27-$arm.log && [ $n -lt 30 ] || { cpu_give; step "FAIL: $L/refine-a27-$arm.log"; exit 1; }
         n=$((n + 1)); step "memory low, retry $n in 60 s"; sleep 60; mem_wait
     done
-    $PY scripts/v2r-check.py group $out $INIT $gd $LAYERS > $L/a27-check-$arm.txt
+    $PY scripts/v2r-check.py group $out $INIT $gd $LAYERS > $L/a27-check-$arm.txt 2>&1 || { cpu_give; step "FAIL: $L/a27-check-$arm.txt"; exit 1; }
     cpu_give; cat $L/a27-check-$arm.txt
+    touch $out.ok
 done
-rm -f $BF $INIT
-step "refinement done; BF16 and starting codes deleted"
 
 # ---- 3: does A' reproduce v2c-A's tensors? ---------------------------------------------------------------------------
 $PY -c "
@@ -77,6 +81,7 @@ NAMES="a27-C"; grep -q '^identical: 4 of 4' results/a27/a-prime-bytes.txt || NAM
 for n in $NAMES; do
     dv_done $n && continue
     if [ ! -f $M/$n.gguf ]; then
+        rm -f $L/ppl-dv-*-$n-P3.log  # scores of an earlier build of this name never count
         step "splice $n (CPU lock)"; cpu_take; set -f
         $PY scripts/splice.py $M/v2c-A.gguf $M/tmp/$n.part.gguf --take $R/$n-6-7-8-12.gguf "^blk\\.($RX)\\.ffn_gate_up_exps\\.weight\$" \
             --verify > $L/splice-$n.json
@@ -86,6 +91,7 @@ for n in $NAMES; do
     shasum -a 256 $M/$n.gguf >> results/a27/sha256.txt
     NAMES=$n sh scripts/dv-score.sh
 done
-$PY analysis/a27.py > results/a27/a27.md
+$PY analysis/a27.py > results/a27/a27.md.part && mv results/a27/a27.md.part results/a27/a27.md
 cat results/a27/a27.md
-step "a27 pilot done"
+rm -f $BF $INIT
+step "a27 pilot done; BF16 and starting codes deleted"
