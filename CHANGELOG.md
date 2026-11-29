@@ -1101,3 +1101,9 @@ Changes to the registered pilot, all before its data:
 - The first A4 build stopped by the fourth note's rule: 1 qualifying German article after DV's in the cached list (minimum 4). Nothing was written.
 - A4 is built now for python, javascript, english and math (`scripts/a25-a4-data.py`), and scored once for the frozen candidate, v2c-A and UD. Its report is labelled interim and gives no verdict.
 - German is built later, once about 6 new long articles exist (around 4 Dec): `scripts/a25-a4-data.py --german` extends the recent-changes list once (pages newer than every known one; the frozen list and earlier picks stay) and takes 4 to 12 articles. It is scored with the same frozen files (sha256 checked) and enters G at weight documents / 12. The registered A4 verdict uses all five domains. Reason: on DV c1 trails UD most in German (1.059), so A4 without German would flatter c1 (DV without German: 1.004 against 1.014 with it).
+
+### Amendment 25, sixth note: A4 built (four domains), two vendored documents replaced (2026-11-29, ~16:30, before any A4 scoring)
+
+- The first four-domain build gave javascript a 3.9% window overlap with A3. Per document: react/react-native and its fallback react/metro both took `flow-typed/environment/node.js`, the vendored Flow stub for Node that A3 already holds from facebook/react (53% of windows shared). Both were excluded and the unscored files deleted; parse-server, the next fallback, takes react-native's slot. node-red was replaced by rule (too few eligible tokens), now by freeCodeCamp.
+- New guard in `scripts/a25-a4-data.py`: any document sharing more than 5% of its 13-token windows with the calibration texts, A3, DV or another A4 document stops the build before anything is written.
+- Result `results/a25/A4-data.md`: 12 documents of 4,096 tokens each in python, javascript, english and math, sha256 in the file. Overlap at most 0.35% (python with A3). German follows per the fifth note.

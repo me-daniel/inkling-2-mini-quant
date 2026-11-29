@@ -49,14 +49,19 @@ A4 = {
                ("apache/airflow", "Apache-2.0"), ("ray-project/ray", "Apache-2.0"), ("sgl-project/sglang", "Apache-2.0")],
     "javascript": [("angular/angular.js", "MIT"), ("twbs/bootstrap", "MIT"), ("atom/atom", "MIT"),
                    ("Semantic-Org/Semantic-UI", "MIT"), ("ramda/ramda", "MIT"), ("mozilla/nunjucks", "BSD-2-Clause"),
-                   ("react/react-native", "MIT"), ("CesiumGS/cesium", "Apache-2.0"), ("GoogleChrome/lighthouse", "Apache-2.0"),
+                   ("parse-community/parse-server", "Apache-2.0"), ("CesiumGS/cesium", "Apache-2.0"), ("GoogleChrome/lighthouse", "Apache-2.0"),
                    ("phaserjs/phaser", "MIT"), ("zloirock/core-js", "MIT"), ("node-red/node-red", "Apache-2.0")],
 }
 FALLBACK = {"python": [("huggingface/diffusers", "Apache-2.0"), ("PrefectHQ/prefect", "Apache-2.0"), ("jax-ml/jax", "Apache-2.0"),
                        ("huggingface/datasets", "Apache-2.0"), ("keras-team/keras", "Apache-2.0"), ("dask/dask", "BSD-3-Clause")],
-            "javascript": [("react/metro", "MIT"), ("parse-community/parse-server", "Apache-2.0"), ("freeCodeCamp/freeCodeCamp", "BSD-3-Clause"),
+            "javascript": [("freeCodeCamp/freeCodeCamp", "BSD-3-Clause"),
                            ("hakimel/reveal.js", "MIT"), ("aframevr/aframe", "MIT"), ("knex/knex", "MIT")]}
 
+# Excluded before any A4 scoring (fifth note): both documents were the vendored flow-typed/environment/node.js
+# that A3 already took from facebook/react (53% of 13-token windows shared with A3); parse-server, the next fallback,
+# takes react-native's slot. Kept in the reuse check below.
+EXCLUDED = [("react/react-native", "MIT"), ("react/metro", "MIT")]
+MAX_SHARED = 0.05  # a document sharing more of its 13-token windows with earlier sets, calibration or another A4 document stops the build
 RC = "&list=recentchanges&rctype=new&rcnamespace=0&rcshow=!redirect|!bot&rclimit=500&rcprop=title|ids|sizes|timestamp"
 CALIB = ("calib-mix.txt", "calib-mixc.txt", "calib-code.txt", "calib-gen.txt")
 
@@ -65,7 +70,7 @@ def check_repos() -> None:
     earlier = {r for v in bd.REPOS.values() for r, _ in v} | {r for v in (a16.CALIB, a16.A2) for x in v.values() for r, _ in x}
     earlier |= {r for v in (a18.A3, a18.FALLBACK, a23.DV, a23.FALLBACK) for x in v.values() for r, _ in x}
     earlier = {r.lower() for r in earlier}
-    names = [r.lower() for v in (A4, FALLBACK) for x in v.values() for r, _ in x]
+    names = [r.lower() for v in (A4, FALLBACK) for x in v.values() for r, _ in x] + [r.lower() for r, _ in EXCLUDED]
     assert len(set(names)) == len(names) and not earlier & set(names), "a repository is reused"
     assert all(len(v) == N for v in A4.values())
 
@@ -204,6 +209,17 @@ def main() -> None:
         lines += [f"Recent-changes extension (wiki/de/recentchanges-a25.json): {json.dumps(fetch)}", ""]
     mpath = REP / "A4-manifest.json"
     manifest, overlap = (json.loads(mpath.read_text()) if mpath.exists() else {}), {}
+    for d, v in docs.items():  # per-document overlap guard before anything is written
+        old = calib.copy()
+        for s in ("A3", "DV"):
+            if (bd.OUT / f"{s}-{d}.txt").exists():
+                old |= a16.windows((bd.OUT / f"{s}-{d}.txt").read_text(encoding="utf-8"))
+        ws = [a16.windows(t) for t, _ in v]
+        for i, (w, (_, m)) in enumerate(zip(ws, v)):
+            others = set().union(*(x for j, x in enumerate(ws) if j != i))
+            share = len(w & (old | others)) / max(len(w), 1)
+            if share > MAX_SHARED:
+                raise SystemExit(f"STOP: {d} {m['source']} shares {share:.1%} of its windows with earlier sets, calibration or A4")
     for d, v in docs.items():
         src = {m["source"] for _, m in v}
         assert len(src) == len(v) and (len(v) == N or d == "german") and not src & {m["source"] for m in a3m[d] + dvm[d]}, \

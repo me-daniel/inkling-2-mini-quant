@@ -1,0 +1,347 @@
+{
+ "python": [
+  {
+   "source": "github.com/scipy/scipy",
+   "commit": "231163756a18",
+   "files": [
+    "scipy/special/_add_newdocs.py"
+   ],
+   "license": "BSD-3-Clause"
+  },
+  {
+   "source": "github.com/giampaolo/psutil",
+   "commit": "c6b714536536",
+   "files": [
+    "psutil/__init__.py"
+   ],
+   "license": "BSD-3-Clause"
+  },
+  {
+   "source": "github.com/yaml/pyyaml",
+   "commit": "957ae4d495cf",
+   "files": [
+    "lib/yaml/scanner.py"
+   ],
+   "license": "MIT"
+  },
+  {
+   "source": "github.com/pygments/pygments",
+   "commit": "fd0c3e9e0bc6",
+   "files": [
+    "pygments/lexers/lisp.py"
+   ],
+   "license": "BSD-2-Clause"
+  },
+  {
+   "source": "github.com/coveragepy/coveragepy",
+   "commit": "8f4d404c8f90",
+   "files": [
+    "coverage/parser.py"
+   ],
+   "license": "Apache-2.0"
+  },
+  {
+   "source": "github.com/statsmodels/statsmodels",
+   "commit": "e2dc74a64b24",
+   "files": [
+    "statsmodels/tsa/statespace/mlemodel.py"
+   ],
+   "license": "BSD-3-Clause"
+  },
+  {
+   "source": "github.com/huggingface/transformers",
+   "commit": "539b6c4e16c3",
+   "files": [
+    "src/transformers/models/qwen3_omni_moe/modeling_qwen3_omni_moe.py"
+   ],
+   "license": "Apache-2.0"
+  },
+  {
+   "source": "github.com/vllm-project/vllm",
+   "commit": "6d779a4ff1f8",
+   "files": [
+    "vllm/models/mistral/mistral_large4/amd/specialized_decode/mono/kernel.py"
+   ],
+   "license": "Apache-2.0"
+  },
+  {
+   "source": "github.com/langchain-ai/langchain",
+   "commit": "fbe26955936c",
+   "files": [
+    "libs/partners/openrouter/langchain_openrouter/data/_profiles.py"
+   ],
+   "license": "MIT"
+  },
+  {
+   "source": "github.com/apache/airflow",
+   "commit": "d900cf21c2ca",
+   "files": [
+    "providers/common/ai/src/airflow/providers/common/ai/operators/agent.py"
+   ],
+   "license": "Apache-2.0"
+  },
+  {
+   "source": "github.com/ray-project/ray",
+   "commit": "e4462656e827",
+   "files": [
+    "python/ray/experimental/sandbox/backend/gvisor.py"
+   ],
+   "license": "Apache-2.0"
+  },
+  {
+   "source": "github.com/sgl-project/sglang",
+   "commit": "7716b0dece68",
+   "files": [
+    "python/sglang/api/v1/api_types.py"
+   ],
+   "license": "Apache-2.0"
+  }
+ ],
+ "javascript": [
+  {
+   "source": "github.com/angular/angular.js",
+   "commit": "47bf11ee9466",
+   "files": [
+    "i18n/closure/datetimeSymbolsExt.js"
+   ],
+   "license": "MIT"
+  },
+  {
+   "source": "github.com/twbs/bootstrap",
+   "commit": "1b39d1275bf5",
+   "files": [
+    "js/src/tooltip.js"
+   ],
+   "license": "MIT"
+  },
+  {
+   "source": "github.com/atom/atom",
+   "commit": "1c3bd35ce238",
+   "files": [
+    "spec/helpers/words.js"
+   ],
+   "license": "MIT"
+  },
+  {
+   "source": "github.com/Semantic-Org/Semantic-UI",
+   "commit": "f84dc09c6a9d",
+   "files": [
+    "src/definitions/modules/dropdown.js"
+   ],
+   "license": "MIT"
+  },
+  {
+   "source": "github.com/ramda/ramda",
+   "commit": "171b34e9d3b3",
+   "files": [
+    "source/index.js"
+   ],
+   "license": "MIT"
+  },
+  {
+   "source": "github.com/mozilla/nunjucks",
+   "commit": "fd500902d7c8",
+   "files": [
+    "nunjucks/src/parser.js"
+   ],
+   "license": "BSD-2-Clause"
+  },
+  {
+   "source": "github.com/parse-community/parse-server",
+   "commit": "38016b8fc8c6",
+   "files": [
+    "spec/RequestComplexity.spec.js"
+   ],
+   "license": "Apache-2.0"
+  },
+  {
+   "source": "github.com/CesiumGS/cesium",
+   "commit": "49f9cfe7c2c0",
+   "files": [
+    "packages/engine/Specs/Scene/Model/ModelReaderSpec.js"
+   ],
+   "license": "Apache-2.0"
+  },
+  {
+   "source": "github.com/GoogleChrome/lighthouse",
+   "commit": "ed5eb559f5bb",
+   "files": [
+    "third-party/ard/schema-validator.js"
+   ],
+   "license": "Apache-2.0"
+  },
+  {
+   "source": "github.com/phaserjs/phaser",
+   "commit": "02d8931b626d",
+   "files": [
+    "src/gameobjects/spritegpulayer/SpriteGPULayer.js"
+   ],
+   "license": "MIT"
+  },
+  {
+   "source": "github.com/zloirock/core-js",
+   "commit": "e30a60077716",
+   "files": [
+    "packages/core-js/internals/url-domain-to-ascii.js"
+   ],
+   "license": "MIT"
+  },
+  {
+   "source": "github.com/freeCodeCamp/freeCodeCamp",
+   "commit": "0ecad898e64b",
+   "files": [
+    "curriculum/src/filter.test.js",
+    "tools/challenge-parser/parser/plugins/utils/i18n-stringify.test.js"
+   ],
+   "license": "BSD-3-Clause"
+  }
+ ],
+ "english": [
+  {
+   "source": "en.wikipedia.org/?curid=84746339",
+   "title": "Timeline of human impacts on the environment",
+   "created": "2026-11-10T02:14:07Z",
+   "revid": 1387474083,
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "source": "en.wikipedia.org/?curid=84746896",
+   "title": "History of LGBTQ rights under U.S. presidents",
+   "created": "2026-11-10T04:03:41Z",
+   "revid": 1388645411,
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "source": "en.wikipedia.org/?curid=84750815",
+   "title": "Murder of Anders Gustafsson",
+   "created": "2026-11-10T13:17:08Z",
+   "revid": 1386250211,
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "source": "en.wikipedia.org/?curid=84754147",
+   "title": "James R. Waters",
+   "created": "2026-11-10T21:17:20Z",
+   "revid": 1384986945,
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "source": "en.wikipedia.org/?curid=84755516",
+   "title": "Secret History (Procopius)",
+   "created": "2026-11-11T01:23:03Z",
+   "revid": 1387601704,
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "source": "en.wikipedia.org/?curid=84756474",
+   "title": "Rebellion of Yeshaq",
+   "created": "2026-11-11T03:57:11Z",
+   "revid": 1384975140,
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "source": "en.wikipedia.org/?curid=84767949",
+   "title": "2026 Delhi Republic Day parade",
+   "created": "2026-11-12T10:37:09Z",
+   "revid": 1388662339,
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "source": "en.wikipedia.org/?curid=84770669",
+   "title": "Manuel Costa de los Ríos",
+   "created": "2026-11-12T17:38:10Z",
+   "revid": 1387524489,
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "source": "en.wikipedia.org/?curid=84772572",
+   "title": "Northern IRA offensive (1922)",
+   "created": "2026-11-12T21:52:47Z",
+   "revid": 1385632971,
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "source": "en.wikipedia.org/?curid=84780631",
+   "title": "Nul Points (book)",
+   "created": "2026-11-13T08:19:48Z",
+   "revid": 1385721671,
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "source": "en.wikipedia.org/?curid=84782166",
+   "title": "Haplogroup R-S1194",
+   "created": "2026-11-13T10:22:36Z",
+   "revid": 1385822570,
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "source": "en.wikipedia.org/?curid=84788847",
+   "title": "Barcelonnette department stores of Mexico",
+   "created": "2026-11-14T01:00:32Z",
+   "revid": 1387836677,
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "math": [
+  {
+   "source": "arxiv.org/abs/2611.14692",
+   "category": "math.PR",
+   "license": "CC BY 4.0"
+  },
+  {
+   "source": "arxiv.org/abs/2611.14737",
+   "category": "math.ST",
+   "license": "CC BY 4.0"
+  },
+  {
+   "source": "arxiv.org/abs/2611.14754",
+   "category": "math.CO",
+   "license": "CC BY 4.0"
+  },
+  {
+   "source": "arxiv.org/abs/2611.14771",
+   "category": "math.GT",
+   "license": "CC BY 4.0"
+  },
+  {
+   "source": "arxiv.org/abs/2611.14790",
+   "category": "math.OC",
+   "license": "CC BY 4.0"
+  },
+  {
+   "source": "arxiv.org/abs/2611.14803",
+   "category": "math.NT",
+   "license": "CC BY 4.0"
+  },
+  {
+   "source": "arxiv.org/abs/2611.14819",
+   "category": "math.CO",
+   "license": "CC BY 4.0"
+  },
+  {
+   "source": "arxiv.org/abs/2611.14831",
+   "category": "math.NA",
+   "license": "CC BY 4.0"
+  },
+  {
+   "source": "arxiv.org/abs/2611.14845",
+   "category": "math.NT",
+   "license": "CC BY 4.0"
+  },
+  {
+   "source": "arxiv.org/abs/2611.14847",
+   "category": "math.DG",
+   "license": "CC BY 4.0"
+  },
+  {
+   "source": "arxiv.org/abs/2611.14859",
+   "category": "math.AP",
+   "license": "CC BY 4.0"
+  },
+  {
+   "source": "arxiv.org/abs/2611.14906",
+   "category": "math.CO",
+   "license": "CC BY 4.0"
+  }
+ ]
+}
