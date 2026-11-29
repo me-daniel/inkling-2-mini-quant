@@ -14,14 +14,11 @@ hashed before any scoring. Building it waits for the owner's go.
   stable libraries fail the recent half, so the recent six are large, active projects, and the fallbacks are too.
   Every fallback has history before 2023, so it can stand in for either half (a18's code_docs keeps the half of the
   slot it replaces).
-- german, english: the next 12 qualifying articles after DV's (page id above DV's largest) in A3's cached
-  recent-changes list (frozen 27 Nov, page-id order, same qualifying rule: at least 25,000 bytes at creation and
-  4,096 tokens of plain-text extract). If that list runs out, it is extended, never rewritten: recent changes with
-  the same filters from the 20th-newest known entry on (rcdir=newer), stored in wiki/<lang>/recentchanges-a25.json
-  with the fetch time; only pages with an id above every known one are appended, so the order of the cached list
-  and every earlier pick stay as they were. The fetch must overlap the known list (one of its 20 newest entries
-  comes back), or it stops: Wikipedia keeps recent changes for about 30 days, so this works until about 26 Dec 2026.
-  One extension fetch per language per run; if it is still short, the run stops and a later run extends again.
+- german, english: the qualifying articles after DV's (page id above DV's largest) in A3's cached recent-changes list
+  (frozen 27 Nov, page-id order, same qualifying rule: at least 25,000 bytes at creation and 4,096 tokens of
+  plain-text extract), at most 12. English must reach 12. German may be shorter (the owner, 29 Nov: "shorten the
+  german test and give it less value"): it takes every qualifying article in the cached list, at least MIN_DE, and
+  its weight in A4's G is its document count / 12 (CHANGELOG, amendment 25 fourth note). The list is never extended.
 - math: the next 12 qualifying arXiv papers after DV's (id above DV's largest) in A3's cached OAI record set
   (arxiv-oai-2026-11-13-26.xml); a18's math_docs with 36 documents, A3's and DV's removed.
 Overlap: the share of each domain's 13-token windows that also occur in the calibration texts (calib-mix,
@@ -31,7 +28,6 @@ calib-mixc, calib-code and, if it exists at build time, amendment 26's calib-gen
 import importlib.util
 import json
 import sys
-import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,6 +38,7 @@ a18 = a23.a18
 bd, a16 = a18.bd, a18.a16
 REP = ROOT / "results/a25"
 N = 12
+MIN_DE = 4  # below this German is too thin to weigh; the build stops and the owner decides
 
 A4 = {
     "python": [("scipy/scipy", "BSD-3-Clause"), ("giampaolo/psutil", "BSD-3-Clause"), ("yaml/pyyaml", "MIT"),
@@ -58,7 +55,6 @@ FALLBACK = {"python": [("huggingface/diffusers", "Apache-2.0"), ("PrefectHQ/pref
             "javascript": [("react/metro", "MIT"), ("parse-community/parse-server", "Apache-2.0"), ("freeCodeCamp/freeCodeCamp", "BSD-3-Clause"),
                            ("hakimel/reveal.js", "MIT"), ("aframevr/aframe", "MIT"), ("knex/knex", "MIT")]}
 
-RC = "&list=recentchanges&rctype=new&rcnamespace=0&rcshow=!redirect|!bot&rclimit=500&rcprop=title|ids|sizes|timestamp"
 CALIB = ("calib-mix.txt", "calib-mixc.txt", "calib-code.txt", "calib-gen.txt")
 
 
@@ -76,64 +72,33 @@ def last_page(*manifests: dict, domain: str) -> int:
     return max(int(m["source"].rsplit("=", 1)[1]) for x in manifests for m in x[domain])
 
 
-def extend_rc(lang: str, known: list, ext: dict, path: Path) -> None:
-    """Appends recent changes newer than the known list (see the docstring); fetched once, kept with its time."""
+def candidates(lang: str, after: int) -> list:
+    known = json.loads((bd.RAW / "wiki" / lang / "recentchanges.json").read_text())
+    return sorted({i["pageid"]: i for i in known if i.get("newlen", 0) >= 25000 and i["pageid"] > after}.values(),
+                  key=lambda i: i["pageid"])
+
+
+def wiki_after(lang: str, after: int, need: int) -> list[tuple[str, dict]]:
+    """a18's wiki_docs rule on the pages after DV's: page-id order, same extract call, cache and metadata; up to N."""
     api = f"https://{lang}.wikipedia.org/w/api.php"
-    tail = sorted(known, key=lambda i: (i["timestamp"], i["rcid"]))[-20:]
-    start, got, cont = tail[0]["timestamp"], [], ""
-    while True:
-        j = json.loads(bd.get(f"{api}?action=query{RC}&rcdir=newer&rcstart={start}&format=json{cont}"))
-        got += j["query"]["recentchanges"]
-        if "continue" not in j:
+    cache = bd.RAW / "wiki" / lang
+    out = []
+    for it in candidates(lang, after):
+        p = cache / f"{it['pageid']}.json"
+        if not p.exists():
+            p.write_bytes(bd.get(f"{api}?action=query&prop=extracts|revisions&explaintext=1&exsectionformat=plain"
+                                 f"&rvprop=ids|timestamp&pageids={it['pageid']}&format=json"))
+        page = json.loads(p.read_bytes())["query"]["pages"].get(str(it["pageid"]), {})
+        text = bd.cut(page.get("extract") or "")
+        if text:
+            rev = (page.get("revisions") or [{}])[0]
+            out.append((text, {"source": f"{lang}.wikipedia.org/?curid={it['pageid']}", "title": it["title"],
+                               "created": it["timestamp"], "revid": rev.get("revid"), "license": "CC BY-SA 4.0"}))
+        if len(out) == N:
             break
-        cont = f"&rccontinue={j['continue']['rccontinue']}"
-    if not {i["rcid"] for i in tail} & {i["rcid"] for i in got}:
-        raise SystemExit(f"{lang}: recent changes no longer reach the cached list (gap after {tail[-1]['timestamp']})")
-    top = max(i["pageid"] for i in known)
-    new = [i for i in got if i["pageid"] > top]
-    ext["items"] += new
-    ext["fetches"].append({"rcstart": start, "fetched": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                           "entries": len(got), "appended": len(new)})
-    path.write_text(json.dumps(ext), encoding="utf-8")
-
-
-def candidates(lang: str, after: int) -> tuple[list, Path, dict, list]:
-    cache = bd.RAW / "wiki" / lang
-    known = json.loads((cache / "recentchanges.json").read_text())
-    path = cache / "recentchanges-a25.json"
-    ext = json.loads(path.read_text()) if path.exists() else {"fetches": [], "items": []}
-    items = sorted({i["pageid"]: i for i in known + ext["items"] if i.get("newlen", 0) >= 25000 and i["pageid"] > after}.values(),
-                   key=lambda i: i["pageid"])
-    return items, path, ext, known + ext["items"]
-
-
-def wiki_after(lang: str, after: int) -> tuple[list[tuple[str, dict]], list]:
-    """a18's wiki_docs rule on the pages after DV's: page-id order, same extract call, cache and metadata."""
-    api = f"https://{lang}.wikipedia.org/w/api.php"
-    cache = bd.RAW / "wiki" / lang
-    out, done, extended = [], set(), False
-    while True:
-        items, path, ext, known = candidates(lang, after)
-        for it in items:
-            if it["pageid"] in done:
-                continue
-            done.add(it["pageid"])
-            p = cache / f"{it['pageid']}.json"
-            if not p.exists():
-                p.write_bytes(bd.get(f"{api}?action=query&prop=extracts|revisions&explaintext=1&exsectionformat=plain"
-                                     f"&rvprop=ids|timestamp&pageids={it['pageid']}&format=json"))
-            page = json.loads(p.read_bytes())["query"]["pages"].get(str(it["pageid"]), {})
-            text = bd.cut(page.get("extract") or "")
-            if text:
-                rev = (page.get("revisions") or [{}])[0]
-                out.append((text, {"source": f"{lang}.wikipedia.org/?curid={it['pageid']}", "title": it["title"],
-                                   "created": it["timestamp"], "revid": rev.get("revid"), "license": "CC BY-SA 4.0"}))
-            if len(out) == N:
-                return out, ext["fetches"]
-        if extended:
-            raise SystemExit(f"{lang}: only {len(out)} articles after DV's up to {ext['fetches'][-1]['fetched']}; rerun later")
-        extend_rc(lang, known, ext, path)
-        extended = True
+    if len(out) < need:
+        raise SystemExit(f"{lang}: only {len(out)} qualifying articles after DV's in the cached list (need {need})")
+    return out
 
 
 def math_after(prior: list) -> list[tuple[str, dict]]:
@@ -159,11 +124,10 @@ def plan(a3m: dict, dvm: dict) -> None:
     cached_repos = {p.name for p in (bd.RAW / "git").iterdir()} if (bd.RAW / "git").exists() else set()
     for lang, d in (("de", "german"), ("en", "english")):
         after = last_page(a3m, dvm, domain=d)
-        items, path, ext, _ = candidates(lang, after)
+        items = candidates(lang, after)
         have = sum((bd.RAW / "wiki" / lang / f"{i['pageid']}.json").exists() for i in items)
-        print(f"{d}: {len(items)} candidates after page id {after} ({have} extracts cached), "
-              f"extension file {'present' if path.exists() else 'absent'}; DV took 24 of the first "
-              f"{len(candidates(lang, 0)[0]) - len(items)} candidates for A3 + DV")
+        print(f"{d}: {len(items)} candidates after page id {after} ({have} extracts cached); A3 + DV took 24 of the "
+              f"first {len(candidates(lang, 0)) - len(items)} candidates")
     top = max(m["source"].rsplit("/", 1)[1] for m in a3m["math"] + dvm["math"])
     print(f"math: A3's and DV's last paper {top}; a18.math_docs walks the cached OAI candidates from the start")
     print("Clones not cached yet: " + ", ".join(r for v in (A4, FALLBACK) for x in v.values() for r, _ in x
@@ -180,12 +144,12 @@ def main() -> None:
     if any(bd.OUT.glob("A4-*.txt")):
         raise SystemExit("A4 exists; it is built once")
     a18.A3, a18.FALLBACK = A4, FALLBACK
-    docs, notes, fetches = {}, [], {}
+    docs, notes = {}, []
     for d in A4:
         docs[d], n = a18.code_docs(d)
         notes += n
     for lang, d in (("de", "german"), ("en", "english")):
-        docs[d], fetches[d] = wiki_after(lang, last_page(a3m, dvm, domain=d))
+        docs[d] = wiki_after(lang, last_page(a3m, dvm, domain=d), MIN_DE if d == "german" else N)
     docs["math"] = math_after(a3m["math"] + dvm["math"])
     names = [n for n in CALIB if (ROOT / "data" / n).exists()]
     calib = set()
@@ -193,23 +157,21 @@ def main() -> None:
         calib |= a16.windows((ROOT / "data" / name).read_text(encoding="utf-8"))
     REP.mkdir(parents=True, exist_ok=True)
     lines = ["# Amendment 25 part 4 data: held-out set A4", "",
-             f"Built by `scripts/a25-a4-data.py`; {N} documents x 4,096 tokens per domain (the model's tokenizer.json).",
+             f"Built by `scripts/a25-a4-data.py`; up to {N} documents x 4,096 tokens per domain (the model's tokenizer.json); "
+             f"German's weight in G is its document count / {N}.",
              f"Calibration texts in the overlap check: {', '.join(names)}.", ""]
     if notes:
         lines += ["Replacements by rule:", ""] + [f"- {n}" for n in notes] + [""]
-    ext = [f"- {d}: {json.dumps(f)}" for d, v in fetches.items() for f in v]
-    if ext:
-        lines += ["Recent-changes extensions (wiki/<lang>/recentchanges-a25.json):", ""] + ext + [""]
     manifest, overlap = {}, {}
     for d, v in docs.items():
         src = {m["source"] for _, m in v}
-        assert len(src) == N and not src & {m["source"] for m in a3m[d] + dvm[d]}, f"{d}: an A3 or DV document is reused"
+        assert len(src) == len(v) and (len(v) == N or d == "german") and not src & {m["source"] for m in a3m[d] + dvm[d]}, f"{d}: an A3 or DV document is reused"
         text, n, h = a16.write(bd.OUT / f"A4-{d}.txt", v)
         w = a16.windows(text)
         prev = [a16.windows((bd.OUT / f"{s}-{d}.txt").read_text(encoding="utf-8")) for s in ("A3", "DV")]
         overlap[d] = (len(w & calib) / len(w), len(w & prev[0]) / len(w), len(w & prev[1]) / len(w))
         manifest[d] = [m for _, m in v]
-        lines += [f"## {d}", "", f"`data/battery/A4-{d}.txt`: {n:,} tokens, sha256 {h}", ""]
+        lines += [f"## {d}", "", f"`data/battery/A4-{d}.txt`: {len(v)} documents, {n:,} tokens, sha256 {h}", ""]
         lines += [f"{i + 1}. {json.dumps(m, ensure_ascii=False)}" for i, (_, m) in enumerate(v)] + [""]
     lines += ["## Overlap (share of 13-token windows also in the calibration texts / in A3 / in DV)", "",
               "| domain | calibration | A3 | DV |", "|---|---|---|---|"]

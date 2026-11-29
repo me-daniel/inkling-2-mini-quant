@@ -1089,3 +1089,9 @@ Changes to the registered pilot, all before its data:
 - a25-c2 (U67 + att-v): against v2c-A 0.972 [0.957, 0.988], "equivalent at ±5%", not a candidate. c1 against c2: 0.977 [0.959, 0.997].
 - Per domain, c1 against UD (descriptive): python 0.919, javascript 1.037, german 1.059, english 1.030, math 1.034. Against v2c-A every domain is below 1 (0.935 to 0.973).
 - Reading: c1 is the best file at UD's size so far and about 10% below the release on DV, but it does not beat UD (the DV interval touches 1, and the document-level one lies above it). A4 waits for the owner (amendment 25 part 4).
+
+### Amendment 25, fourth note: A4 is built now, German shorter and down-weighted (2026-11-29, ~14:30, before any A4 document exists; the owner: "shorten the german test and give it less value if that helps", taken as the go for A4)
+
+- Builder `scripts/a25-a4-data.py` (amendment 23's rules with the documents after DV's; repository lists and licences in its docstring, checked against the GitHub API on 29 Nov). Python, javascript, english and math: 12 documents each, as registered.
+- German: the cached recent-changes list (frozen 27 Nov) holds 21 candidates after DV's, and at A3 + DV's qualifying rate (24 of 90) about 5 or 6 qualify. A4 takes every qualifying German article in that list, up to 12 and at least 4 (fewer stops the build). The list is not extended.
+- Weighting: A4's G = exp(Σ_d w_d m_d / Σ_d w_d), where m_d is domain d's mean log chunk-KL ratio and w_d = n_d / 12 (1 for the four full domains, German's document count / 12). The bootstrap resamples documents within each domain, as before, with the same weights. Scoring: -c 1024, 4 chunks per document, second half scored, P = 3; once each for the frozen candidate, v2c-A and UD. Rules unchanged (amendment 25 part 4). Per-domain ratios are reported, German labelled with its document count.
