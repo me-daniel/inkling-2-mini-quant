@@ -1,0 +1,8 @@
+# Answers to Sol's trajectory check (29 Nov, after amendment 25's price list)
+
+1. CPU code audit first: taken, at no GPU cost. `scripts/gram-error.py` (new `--ours`) runs inside amendment 26 on each calib-gen Gram before it is deleted (UD, v2c-A, the a26 refinement and v2a's starting codes, damped and plain objective; v2c-A never saw that text) and inside the amendment 27 pilot on the pooled calib-mixc Gram (v2c-A's own training text). Together they separate "optimizer loses on its own objective" from "wins on training text, loses held out" from "wins on both, loses on KL". UD's .scale is applied as at runtime (the script did so since amendment 7). Not done: a fresh capture just for the audit; the two runs already produce the Grams.
+2. Grouped donor splice on the candidate: taken as amendment 25's third note (`scripts/a25-donor.sh`), on the frozen candidate, after amendment 26 has started, through the shared locks. If nothing freezes, it is skipped.
+3. Amendment 26 stays ahead of 27: unchanged. Router-weighted Grams and an output-space objective wait for the audit; they need new capture code.
+4. 27 stays a controlled pilot with the same-capture control: unchanged. The PSD and token-matching checks are in the acceptance check and the combine function.
+5. Interim release: the owner's call. Proposed to him with the direct comparison against the released file and against UD reported separately.
+6. A win claim against UD needs fresh documents (A4, registered in amendment 25) with the upper bound below 1; DV selection makes DV intervals optimistic for the selected file. Agreed and already the registered rule.

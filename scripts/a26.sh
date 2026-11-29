@@ -63,6 +63,11 @@ refine() { # layers
             n=$((n + 1)); step "memory low, retry $n in 60 s"; sleep 60; mem_wait
         done
         $PY scripts/v2r-check.py group "$out" $INIT "$gd" $1 > "$L/a26-check-$t.txt"
+        # code audit (diagnostic, about 1 min per layer): UD, v2c-A and this refinement under the calib-gen Gram, which
+        # v2c-A never saw; it decides nothing in this amendment
+        $PY scripts/gram-error.py --grams "$gd" --layers $1 --reg 0.1 --ours $INIT --extra v2cA=$M/v2c-A.gguf \
+            --extra a26=$out --tsv results/a26/audit-$t.tsv --md results/a26/audit-$t.md > "$L/a26-audit-$t.log" 2>&1 \
+            || step "code audit failed (diagnostic only): $L/a26-audit-$t.log"
         cpu_give; cat "$L/a26-check-$t.txt"
     fi
     rm -rf "$gd"

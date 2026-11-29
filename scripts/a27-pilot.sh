@@ -65,6 +65,11 @@ for arm in C A; do
     touch $out.ok
 done
 
+# code audit (diagnostic): UD, v2c-A and both arms under the pooled calib-mixc Gram (A', v2c-A's own training text)
+[ -f results/a27/audit.md ] || { cpu_take; $PY scripts/gram-error.py --grams $GA --layers $LAYERS --reg 0.1 --ours $INIT \
+    --extra v2cA=$M/v2c-A.gguf --extra C=$R/a27-C-6-7-8-12.gguf --extra A=$R/a27-A-6-7-8-12.gguf --min-free 20 \
+    --tsv results/a27/audit.tsv --md results/a27/audit.md > $L/a27-audit.log 2>&1 || step "code audit failed (diagnostic only)"; cpu_give; }
+
 # ---- 3: does A' reproduce v2c-A's tensors? ---------------------------------------------------------------------------
 $PY -c "
 from gguf import GGUFReader

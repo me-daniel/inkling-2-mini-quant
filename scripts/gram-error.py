@@ -541,12 +541,13 @@ def extra_summary(k: str, meta, v, experts) -> list[str]:
 
 
 def main() -> None:
-    global GRAMS, REG
+    global GRAMS, REG, OURS
     ap = argparse.ArgumentParser()
     ap.add_argument("--layers", type=int, nargs="+", default=[6, 20])
     ap.add_argument("--experts", default="0:128:1", help="start:stop:step")
     ap.add_argument("--tsv", default="results/pilot/gram-error.tsv")
     ap.add_argument("--md", default="results/pilot/gram-error.md")
+    ap.add_argument("--ours", default=OURS, help="the starting encoding the extras are compared with (default v2a)")
     ap.add_argument("--grams", default=GRAMS, help="Gram directory (default the amendment 7 capture)")
     ap.add_argument("--min-free", type=int, default=30, help="memory_pressure free percentage required to start")
     ap.add_argument("--reg", type=float, default=None, metavar="S",
@@ -554,7 +555,7 @@ def main() -> None:
     ap.add_argument("--extra", action="append", default=[], metavar="NAME=GGUF",
                     help="another encoding of the same tensors to compare (e.g. refined=models/refined/gu-refined-6-20.gguf)")
     args = ap.parse_args()
-    GRAMS = args.grams
+    GRAMS, OURS = args.grams, args.ours
     REG = args.reg
     for x in args.extra:
         k, _, path = x.partition("=")
