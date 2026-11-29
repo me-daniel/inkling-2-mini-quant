@@ -1120,3 +1120,9 @@ Changes to the registered pilot, all before its data:
 - Caveat recorded with the review: all three single-visit intervals include 1, so 4 : 2 : 1 is not a calibrated sensitivity ratio, and W reuses the documents that suggested it.
 - A per-expert scale like UD's is not built. A positive multiplier per expert cancels against free block scales, and no stored fp16 block scale is subnormal (measured). The one exception the review names, the encoder's absolute 1e-8 skip of a 32-weight group, gets a CPU check on the BF16 weights before this is closed.
 - Screening tier: if one is used later, it takes one preassigned chunk position per document, balanced within each domain, the same for every arm, and is backtested on existing full scores first. Registered verdicts stay on full DV.
+
+### Amendment 27, note 3: an error-feedback start for the refiner (2026-11-29, ~22:50, before any use in a scored build; review `reviews/2026-11-29-ldlq-sol.md`)
+
+- `scripts/refine-codes.py --init ldlq`: one GPTQ-style error-feedback pass over the groups (in the refiner's order, block scales kept), then the usual sweeps. Per row the pass is kept only where it lowers the row's J under H and keeps its output gain at least at the llama-quantize value; other rows keep the starting codes. The default (`--init quant`) is unchanged, so every registered run is unaffected.
+- Use: if amendment 26's code audit shows UD's codes below ours on our own training objective (the optimizer is the limit), an arm "ldlq start + sweeps" on amendment 26's layers gets its own registration before it is scored. Otherwise the option stays unused.
+- Tests: an exhaustive IQ3_XXS oracle, the diagonal case against one sweep, the per-row floor, the factorization fallback; each fails on a deliberately broken version.

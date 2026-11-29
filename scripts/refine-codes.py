@@ -516,6 +516,75 @@ def refine(f: Fmt, raw: np.ndarray, w: np.ndarray, g: np.ndarray, max_sweeps: in
     return raw, dq, sweeps
 
 
+# ---- error-feedback start (--init ldlq, amendment 27 note 3) ------------------------------------------------------
+# One pass over the groups in the refiner's order, keeping d and the sub-block scales. With H = U U^T (U upper
+# triangular), J = sum_j (sum_{i<=j} e_i U_ij)^2, so group k's own terms are ||e_k U_b + f||^2 with f = E_done U[:, k]
+# from the groups already set. Group k takes the candidate nearest to the target t = w_k - f U_b^-1 under the metric
+# U_b U_b^T; later groups then compensate in turn. The pickers rank by v^T Gb v + 2 v.(Rg - Gb cur), so Gb = U_b U_b^T
+# and Rg = (cur - t) Gb = (cur - w_k) Gb + f U_b^T (computed this way, without solving against U_b) give that
+# ranking. IQ3_XXS: exhaustive with the partner group's signs held (the pair keeps its parity class). IQ2_S: the
+# pickers' heuristic search (three sign proposals, then single flips), not exhaustive. The driver then keeps, row by
+# row, the feedback codes only where they lower the row's J under h and keep its output gain at least at the
+# llama-quantize value (Sol review 2026-11-29 points 1 and 6); other rows keep --quant's codes.
+
+def upper_factor(h: np.ndarray, ridge_rel: float = 1e-6) -> np.ndarray:
+    """U upper triangular with h + ridge I = U U^T (ridge = ridge_rel * mean diag h, for zero input columns)."""
+    n = h.shape[0]
+    a = h + ridge_rel * float(np.mean(np.diag(h))) * np.eye(n)
+    lo = np.linalg.cholesky(a[::-1, ::-1])  # a reversed = L L^T, so a = (P L P)(P L P)^T with P L P upper
+    return np.ascontiguousarray(lo[::-1, ::-1])
+
+
+def ldlq_start(f: Fmt, raw: np.ndarray, w: np.ndarray, h: np.ndarray, ridge_rel: float = 1e-6) -> np.ndarray:
+    """raw uint8 [rows, row_bytes] (not modified), w float32 [rows, cols], h float64 [cols, cols] symmetric.
+    Returns new raw: every group's code chosen in one error-feedback pass; d and scale bits unchanged."""
+    raw = raw.copy()
+    db, idx, neg = fields(f, raw)
+    dq = values(f, db, idx, neg)
+    w64 = w.astype(np.float64)
+    u = upper_factor(h, ridge_rel)
+    k, ngroups = f.k, db.shape[1]
+    S = np.zeros_like(w64)  # E_done @ U, over the groups already set
+    ridge = ridge_rel * float(np.mean(np.diag(h)))
+    with np.errstate(all="ignore"):
+        for gi in range(ngroups):
+            c = slice(gi * k, gi * k + k)
+            ub = u[c, c]
+            gb = ub @ ub.T
+            cur = dq[:, c].astype(np.float64)
+            rg = (cur - w64[:, c]) @ gb + S[:, c] @ ub.T  # = (cur - t) Gb
+            if f.qtype == Q.IQ2_S:
+                ci, cn = _pick_iq2s(f, gb, rg, cur, db[:, gi], neg[:, gi], ridge)
+                cn = _polish_iq2s(f, gb, rg, cur, db[:, gi], ci, cn)
+            else:
+                ci, cn = _pick_iq3xxs(f, gb, rg, cur, db[:, gi], neg[:, gi ^ 1])
+            v = db[:, gi, None] * f.grid[ci] * np.where(cn, np.float32(-1), np.float32(1))
+            rows = np.arange(raw.shape[0])
+            set_group(f, raw, rows, gi, ci, cn)
+            idx[:, gi], neg[:, gi], dq[:, c] = ci, cn, v
+            S += (v.astype(np.float64) - w64[:, c]) @ u[c, :]
+    return raw
+
+
+def ldlq_rows(f: Fmt, raw0: np.ndarray, w: np.ndarray, h: np.ndarray, ridge_rel: float = 1e-6):
+    """The feedback start, kept per row only where it lowers the row's J under h (J is separable over rows) and keeps
+    the row's output gain numerator q_r h w_r^T at least at raw0's. Returns (raw, record); raw0 unchanged on a
+    factorization failure."""
+    try:
+        r1 = ldlq_start(f, raw0, w, h, ridge_rel)
+    except np.linalg.LinAlgError as x:
+        return raw0.copy(), {"kept_rows": 0, "rows": int(raw0.shape[0]), "error": str(x)}
+    w64 = w.astype(np.float64)
+    q0, q1 = decode(f, raw0).astype(np.float64), decode(f, r1).astype(np.float64)
+    with np.errstate(all="ignore"):
+        e0, e1, uw = q0 - w64, q1 - w64, w64 @ h
+        j0, j1 = np.einsum("ri,ri->r", e0 @ h, e0), np.einsum("ri,ri->r", e1 @ h, e1)
+    keep = (j1 < j0) & (np.einsum("ri,ri->r", q1 - q0, uw) >= 0)
+    out = np.where(keep[:, None], r1, raw0)
+    return out, {"kept_rows": int(keep.sum()), "rows": int(len(keep)), "J_quant": float(j0.sum()),
+                 "J_ldlq_all": float(j1.sum()), "J_start": float(np.where(keep, j1, j0).sum())}
+
+
 # ---- driver -------------------------------------------------------------------------------------------------------
 
 _W: dict = {}
@@ -548,6 +617,7 @@ def _worker_init(quant, bf16, grams):
 def _one(job):
     layer, e, sweeps, tol, ridge_rel, shrink, min_tokens, gain_guard, *rest = job
     scales = bool(rest and rest[0])  # amendment 20; 8-field jobs (older callers) run codes only
+    init = rest[1] if len(rest) > 1 else "quant"  # amendment 27 note 3
     n = f"blk.{layer}.ffn_gate_up_exps.weight"
     tq, tb = _W["q"][n], _W["b"][n]
     f = FMTS[tq.tensor_type]
@@ -571,7 +641,11 @@ def _one(job):
                else f"{neg_d} blocks with negative d (sign rule assumes d > 0)")
         rec.update(skipped=why, sweeps=[], seconds=round(time.time() - t0, 2))
         return layer, e, raw0, rec
-    raw1, dq1, sw = refine(f, raw0, w, h, sweeps, tol, ridge_rel, g_report=g, gain_guard=gain_guard, scales=scales)
+    start = raw0
+    if init == "ldlq":
+        start, rec["ldlq"] = ldlq_rows(f, raw0, w, h, ridge_rel)
+        validate(f, start)
+    raw1, dq1, sw = refine(f, start, w, h, sweeps, tol, ridge_rel, g_report=g, gain_guard=gain_guard, scales=scales)
     if gain_guard and sw and sw[-1]["min_row_ogain_change"] < -1e-9:
         raise AssertionError(f"layer {layer} expert {e}: a row's output gain fell by {sw[-1]['min_row_ogain_change']:.3g}")
     validate(f, raw1, dq1)
@@ -602,6 +676,9 @@ def main() -> None:
                     help="drop amendment 9c's per-row output-gain floor (offline record only)")
     ap.add_argument("--scales", action="store_true",
                     help="amendment 20: after each sweep's code moves, also move sub-block scales and fp16 d (scale_step)")
+    ap.add_argument("--init", choices=("quant", "ldlq"), default="quant",
+                    help="start from --quant's codes, or from one error-feedback pass over them, kept per row where it "
+                         "lowers J and keeps the output-gain floor (amendment 27 note 3)")
     ap.add_argument("--workers", type=int, default=1, help="experts refined in parallel processes")
     ap.add_argument("--out", default="models/refined/gu-refined-6-20.gguf")
     ap.add_argument("--min-free", type=int, default=30)
@@ -631,7 +708,7 @@ def main() -> None:
            "layers": {str(l): {"type": qt[f"blk.{l}.ffn_gate_up_exps.weight"].tensor_type.name, "experts": []}
                       for l in args.layers}}
     del qt
-    jobs = [(l, e, args.sweeps, args.tol, args.ridge, args.shrink, args.min_tokens, args.gain_guard, args.scales)
+    jobs = [(l, e, args.sweeps, args.tol, args.ridge, args.shrink, args.min_tokens, args.gain_guard, args.scales, args.init)
             for l in args.layers for e in experts]
     t0 = time.time()
 

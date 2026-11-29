@@ -451,3 +451,105 @@ def test_refine_with_scales_moves_scales_and_tracks_the_objective(qt, guard):
         gain = lambda q: np.einsum("ri,ri->r", q.astype(np.float64), u) / np.einsum("ri,ri->r", w.astype(np.float64), u)
         assert np.all(gain(dq1) >= gain(dq) - 1e-12)
     rc.validate(f, out1, dq1)
+
+
+# (6) amendment 27 note 3: the error-feedback start
+def test_upper_factor():
+    rng = np.random.default_rng(7)
+    h = correlated_gram(24, 500, rng)
+    u = rc.upper_factor(h, 0.0)
+    assert np.allclose(np.tril(u, -1), 0)
+    np.testing.assert_allclose(u @ u.T, h, rtol=1e-10, atol=1e-8 * np.abs(h).max())
+
+
+def _j(f, raw, w, h):
+    e = rc.decode(f, raw).astype(np.float64) - w.astype(np.float64)
+    return float(np.sum(e * (e @ h)))
+
+
+@pytest.mark.parametrize("qt", TYPES)
+def test_ldlq_diagonal_equals_one_sweep(qt):
+    """With a diagonal objective the groups decouple, so the pass equals one unguarded coordinate sweep."""
+    f = rc.FMTS[qt]
+    rng = np.random.default_rng(8)
+    raw = random_raw(f, 10, 2, rng)
+    w = (rc.decode(f, raw) + 0.004 * rng.standard_normal((10, 512))).astype(np.float32)
+    h = np.diag(rng.uniform(0.5, 2.0, 512))
+    a = rc.ldlq_start(f, raw, w, h, 0.0)
+    b, _, _ = rc.refine(f, raw, w, h, max_sweeps=1, tol=0.0, gain_guard=False)
+    assert _j(f, a, w, h) == pytest.approx(_j(f, b, w, h), rel=1e-9)
+
+
+@pytest.mark.parametrize("qt", TYPES)
+def test_ldlq_feedback_beats_rounding_blind_to_correlation(qt):
+    """On strongly correlated inputs the pass beats the same pass under diag(h) (no feedback), scored under h,
+    beats a random start, keeps d and scale bits, and stays representable."""
+    f = rc.FMTS[qt]
+    rng = np.random.default_rng(9)
+    raw = random_raw(f, 12, 2, rng)
+    w = (rc.decode(f, raw) + 0.004 * rng.standard_normal((12, 512))).astype(np.float32)
+    h = correlated_gram(512, 2000, rng)
+    a = rc.ldlq_start(f, raw, w, h)
+    d = rc.ldlq_start(f, raw, w, np.diag(np.diag(h)))
+    assert _j(f, a, w, h) < 0.9 * _j(f, d, w, h)
+    assert _j(f, a, w, h) < _j(f, raw, w, h)
+    rc.validate(f, a)
+    m = rc.fixed_bits_mask(f, raw.shape[1])
+    np.testing.assert_array_equal(a & m, raw & m)
+
+
+def test_ldlq_iq3xxs_matches_brute_force_oracle():
+    """Each group's IQ3_XXS choice is the exhaustive minimiser of ||(v - w_k) U_b + f||^2 over the grid and the sign
+    patterns that keep the partner's parity, with f from the groups already set (non-diagonal h, both parities)."""
+    f = rc.FMTS[Q.IQ3_XXS]
+    rng = np.random.default_rng(10)
+    raw = random_raw(f, 3, 1, rng)
+    w = (rc.decode(f, raw) + 0.004 * rng.standard_normal((3, 256))).astype(np.float32)
+    h = correlated_gram(256, 1500, rng)
+    got = rc.ldlq_start(f, raw, w, h)
+    u = rc.upper_factor(h)
+    db, idx, neg = rc.fields(f, raw)
+    gidx, gneg = rc.fields(f, got)[1:]
+    pats = np.array([[(p >> i) & 1 for i in range(4)] for p in range(16)], dtype=bool)
+    w64 = w.astype(np.float64)
+    pars = set()
+    for r in range(3):
+        e = np.zeros(256)
+        cur_neg = neg[r].copy()
+        for gi in range(64):
+            c = slice(4 * gi, 4 * gi + 4)
+            fk = e[:4 * gi] @ u[:4 * gi, c]
+            par = cur_neg[gi ^ 1].sum() % 2
+            pars.add(int(par))
+            best, arg = np.inf, None
+            for p in pats[pats.sum(1) % 2 == par]:
+                v = db[r, gi] * f.grid.astype(np.float64) * np.where(p, -1.0, 1.0)  # [256, 4]
+                sc = np.sum(((v - w64[r, c]) @ u[c, c] + fk) ** 2, axis=1)
+                i = int(np.argmin(sc))
+                if sc[i] < best:
+                    best, arg = sc[i], (i, p)
+            assert gidx[r, gi] == arg[0] and np.array_equal(gneg[r, gi], arg[1])
+            cur_neg[gi] = arg[1]
+            vv = (db[r, gi] * f.grid[arg[0]] * np.where(arg[1], np.float32(-1), np.float32(1))).astype(np.float64)
+            e[c] = vv - w64[r, c]
+    assert pars == {0, 1}
+
+
+@pytest.mark.parametrize("qt", TYPES)
+def test_ldlq_rows_never_worse_than_quant_per_row(qt):
+    """Per row: J under h not above --quant's, output-gain numerator not below it; a failed factorization keeps raw0."""
+    f = rc.FMTS[qt]
+    rng = np.random.default_rng(11)
+    raw = random_raw(f, 16, 2, rng)
+    w = (rc.decode(f, raw) + 0.004 * rng.standard_normal((16, 512))).astype(np.float32)
+    h = correlated_gram(512, 2000, rng)
+    out, rec = rc.ldlq_rows(f, raw, w, h)
+    w64 = w.astype(np.float64)
+    q0, q1 = rc.decode(f, raw).astype(np.float64), rc.decode(f, out).astype(np.float64)
+    j = lambda q: np.einsum("ri,ri->r", (q - w64) @ h, q - w64)  # noqa: E731
+    assert np.all(j(q1) <= j(q0)) and rec["kept_rows"] > 0
+    assert np.all(np.einsum("ri,ri->r", q1 - q0, w64 @ h) >= 0)
+    assert rec["J_start"] == pytest.approx(float(j(q1).sum()), rel=1e-9)
+    bad, rec2 = rc.ldlq_rows(f, raw, w, np.zeros((512, 512)), 0.0)
+    np.testing.assert_array_equal(bad, raw)
+    assert rec2["kept_rows"] == 0 and "error" in rec2
