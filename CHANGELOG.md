@@ -1070,3 +1070,10 @@ Changes to the registered pilot, all before its data:
 - Patch 0011 and the acceptance check were reviewed by Sol (`reviews/2026-11-29-a27-sol-0011.md`), the pilot code by Astra (`reviews/2026-11-29-a27-astra-pilot.md`); each finding is answered there, and those reviews replace the owner's diff review (delegation record of 29 Nov).
 - The acceptance check pins this run: 128 experts, width 2304, top-8, 4096 tokens (8 chunks × 512), slots 6, 24, 36; it rebuilds every expert's visit and cross Grams from the trace in float64.
 - Counts: both arms carry the pooled visit counts, so the refiner's 2304-row gate refines the same experts in C and A′ and as in v2c. Reported per layer: gated-in experts whose inclusion-exclusion lower bound on distinct tokens is below the width.
+
+### Record: amendment 25, parts 1-2 and the predicted candidates (2026-11-29, ~11:50, `results/a25/prices.md`, built by `analysis/a25.py prices`)
+
+- Gap split, G against v2c-A on DV: UD's attention 0.975 [0.963, 0.987]; UD's gate_up with scales 0.955 [0.939, 0.972], at +11 kB; output, token_embd and downs 20-23 0.998 [0.988, 1.008]; UD itself 0.937 [0.921, 0.952]. Shares of log G(UD): 39%, 70% and 3% (the parts sum to 111%, interaction +0.0074).
+- Prices: U812 0.965 [0.953, 0.976] and U67 0.971 [0.960, 0.983] (+84.9 MB each); att-kvr 0.985 [0.976, 0.994] (+32.6 MB); att-v 0.992 [0.983, 1.002] (+6.9 MB); att-qgo 0.989 [0.977, 1.002] (+123.4 MB); out-q6 0.986 [0.982, 0.989] (+61.5 MB); out-q4 1.052 (−57.9 MB); emb-q3 1.049 (−61.5 MB).
+- Candidates by rule: a25-c1 = U812 + att-v, predicted 0.957 (4.8 MB under UD); a25-c2 = U67 + att-v, predicted 0.964. Both are being built and scored.
+- Reading: even if c1 is additive it stays about 2.2% behind UD (predicted G vs UD 1.022; log ratios against a common base are exact on paired chunks). Byte reallocation from the price list cannot close the gap at UD's size. UD's gate_up at the same bytes holds 70% of it, which is what amendments 26 (generated calibration) and 27 (visit Grams) aim at.

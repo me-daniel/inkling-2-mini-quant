@@ -2,6 +2,7 @@
 
     python -I analysis/a25.py select   two candidate edit lists, one per line (for scripts/a25.sh)
     python -I analysis/a25.py noop     exit 0 if s-noop reproduces v2c-A within 1e-5 mean KL per domain
+    python -I analysis/a25.py prices   parts 1-2 and the predicted candidates, before the candidates are scored
     python -I analysis/a25.py          report (Markdown)
 
 G and its CI as analysis/a24.py (chunk level, as registered); document-level G (4 chunks summed per document, fewer
@@ -100,6 +101,15 @@ def main() -> None:
           "## 2. Price list (own tensors, single edits on v2c-A)", "", "| edit | bytes vs v2c-A | G | doc-level G |", "|---|---|---|---|"]
     for e, f in FILE.items():
         L.append(f"| {e} | {dl[e] / 1e6:+.1f} MB | {fmt(g(f))} | {fmt(g(f, doc=True))} |")
+    if sys.argv[1:] == ["prices"]:
+        ud = g("UD-IQ3_XXS")[0]
+        L += ["", "## Predicted combinations at UD's limit (sum of single log G; top 8)", "",
+              "| edits | bytes | bytes left | predicted G vs v2c-A | predicted G vs UD |", "|---|---|---|---|---|"]
+        for lg, b, es in combos()[:8]:
+            L.append(f"| {' '.join(es)} | {b:,} | {UD_BYTES - b:,} | {np.exp(lg):.3f} | {np.exp(lg) / ud:.3f} |")
+        L += ["", f"Selected by rule: {' / '.join(' '.join(es) for es in select())}."]
+        print("\n".join(L))
+        return
     L += ["", "## 3. Candidates (UD's byte limit, best predicted, then the best differing in two edits)", "",
           "| build | edits | bytes | predicted G | measured G | observed − predicted log G | margin rule |", "|---|---|---|---|---|---|---|"]
     pred = {es: (lg, b) for lg, b, es in combos()}
