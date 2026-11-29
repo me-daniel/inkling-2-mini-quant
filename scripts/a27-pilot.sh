@@ -4,19 +4,21 @@
 # calib-mixc (v2c's text) with cand at P = 3 (patched vendor/llama.cpp-vg), then analysis/a27_combine.py writes arm C
 # (M = sum G_p + 2 sum C_pq) and control A' (sum G_p) in the pooled format and the raw files are deleted. Both are
 # refined from v2a's starting codes with v2c's settings, spliced into v2c-A and scored on DV, unless A' reproduces
-# v2c-A's tensors byte for byte (then v2c-A's score stands for it). analysis/a27.py writes results/a27/a27.md. Resumes.
+# v2c-A's tensors byte for byte (then v2c-A's score stands for it). Note 2 adds the descriptive arm W (visit weights
+# 1, 1/sqrt 2, 1/2 with cross terms) from the same capture, refined and scored the same way. analysis/a27.py writes
+# results/a27/a27.md. Resumes.
 set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd -P); cd "$ROOT"
 BIN=vendor/llama.cpp/build/bin; VG=vendor/llama.cpp-vg/build/bin/llama-imatrix
 M=models; L=logs; R=$M/refined; GR=$M/grams; PY=".venv/bin/python -I"
 BF=$M/Inkling-2-Mini-BF16.gguf; INIT=$M/tmp/a26-init.gguf
-LAYERS="6 7 8 12"; RX="6|7|8|12"; GC=$GR/a27-C; GA=$GR/a27-A
+LAYERS="6 7 8 12"; RX="6|7|8|12"; GC=$GR/a27-C; GA=$GR/a27-A; GW=$GR/a27-W
 . scripts/gpu-lock.sh
 step() { echo "[$(date '+%H:%M:%S')] $*"; }
 done_log() { [ -f "$1" ] && grep -q 'Mean *KLD' "$1"; }
 free_gb() { df -g "$M" | awk 'NR==2{print $4}'; }
 dv_done() { for d in python javascript german english math; do done_log $L/ppl-dv-$d-$1-P3.log || return 1; done; }
-mkdir -p results/a27 $R $M/tmp $GC $GA
+mkdir -p results/a27 $R $M/tmp $GC $GA $GW
 LOCK=$M/tmp/a27-pilot.lock  # one pilot at a time, from the checkpoint checks through cleanup
 mkdir "$LOCK" 2>/dev/null || { step "STOP: $LOCK exists (another pilot running, or remove it after a crash)"; exit 1; }
 trap 'rmdir "$LOCK"' EXIT
@@ -41,14 +43,14 @@ for l in $LAYERS; do
         touch $D/done
     fi
     step "combine layer $l (CPU lock)"; cpu_take
-    $PY analysis/a27_combine.py $D $l $GC $GA > $L/a27-combine-$l.log 2>&1 || { cpu_give; step "FAIL: $L/a27-combine-$l.log"; exit 1; }
+    $PY analysis/a27_combine.py $D $l $GC $GA --w $GW > $L/a27-combine-$l.log 2>&1 || { cpu_give; step "FAIL: $L/a27-combine-$l.log"; exit 1; }
     cpu_give; cat $L/a27-combine-$l.log
     rm -rf "${D:?}"
 done
-touch $GC/done $GA/done
+touch $GC/done $GA/done $GW/done
 
 # ---- 2: refine both arms with v2c's settings; an arm is done only after its check passed ---------------------------
-for arm in C A; do
+for arm in C A W; do
     out=$R/a27-$arm-6-7-8-12.gguf; gd=$GR/a27-$arm
     [ -f $out.ok ] && continue
     [ -f $BF ] && [ -f $INIT ] || { step "STOP: $BF or $INIT missing (amendment 26 keeps them for this pilot)"; exit 1; }
@@ -67,7 +69,7 @@ done
 
 # code audit (diagnostic): UD, v2c-A and both arms under the pooled calib-mixc Gram (A', v2c-A's own training text)
 [ -f results/a27/audit.md ] || { cpu_take; $PY scripts/gram-error.py --grams $GA --layers $LAYERS --reg 0.1 --ours $INIT \
-    --extra v2cA=$M/v2c-A.gguf --extra C=$R/a27-C-6-7-8-12.gguf --extra A=$R/a27-A-6-7-8-12.gguf --min-free 20 \
+    --extra v2cA=$M/v2c-A.gguf --extra C=$R/a27-C-6-7-8-12.gguf --extra A=$R/a27-A-6-7-8-12.gguf --extra W=$R/a27-W-6-7-8-12.gguf --min-free 20 \
     --tsv results/a27/audit.tsv --md results/a27/audit.md > $L/a27-audit.log 2>&1 || step "code audit failed (diagnostic only)"; cpu_give; }
 
 # ---- 3: does A' reproduce v2c-A's tensors? ---------------------------------------------------------------------------
@@ -80,7 +82,7 @@ same = [n for n in sorted(want) if n in a and n in b and a[n].tensor_type == b[n
 print('identical:', len(same), 'of 4', ' '.join(same))
 " > results/a27/a-prime-bytes.txt
 cat results/a27/a-prime-bytes.txt
-NAMES="a27-C"; grep -q '^identical: 4 of 4' results/a27/a-prime-bytes.txt || NAMES="a27-C a27-A"
+NAMES="a27-C a27-W"; grep -q '^identical: 4 of 4' results/a27/a-prime-bytes.txt || NAMES="a27-C a27-W a27-A"
 
 # ---- 4: splice and score -----------------------------------------------------------------------------------------------
 for n in $NAMES; do

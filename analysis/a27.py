@@ -6,7 +6,8 @@ Primary (registered): G(a27-C / v2c-A), chunk level, with its rule. Secondary: G
 v2c-A when A' reproduced v2c-A's four tensors byte for byte (results/a27/a-prime-bytes.txt). Descriptive: document
 level G, per-domain ratios, the predicted tied-noise ratio per layer (a27_combine diag), and the refiner's energies
 per arm, summed over experts: eᵀMe (JG) and the damped eᵀ(M + 0.1 diag M)e (J), before the first and after the last
-sweep, each arm under its own M.
+sweep, each arm under its own M. Note 2 (descriptive): arm W (visit weights 1, 1/sqrt 2, 1/2, cross terms kept),
+G(W / C) and G(W / v2c-A).
 """
 
 import json
@@ -64,8 +65,11 @@ def main() -> None:
          f"- G(a27-C / A'), chunk level (secondary, what the cross terms add): {fmt(g('a27-C', ref))}"]
     if not same:
         L.append(f"- G(A' / v2c-A), chunk level (capture drift): {fmt(g('a27-A', BASE))}")
-    L += ["", "| domain | ratio C / v2c-A |", "|---|---|"]
-    L += [f"| {d} | {np.exp(np.mean(np.log(x[d] / y[d]))):.3f} |" for d in DOMAINS]
+    L += [f"- G(W / C), chunk level (note 2, descriptive: does the early-visit tilt help?): {fmt(g('a27-W', 'a27-C'))}",
+          f"- G(W / v2c-A), chunk level (descriptive): {fmt(g('a27-W', BASE))}"]
+    xw = dv("a27-W")
+    L += ["", "| domain | ratio C / v2c-A | ratio W / v2c-A |", "|---|---|---|"]
+    L += [f"| {d} | {np.exp(np.mean(np.log(x[d] / y[d]))):.3f} | {np.exp(np.mean(np.log(xw[d] / y[d]))):.3f} |" for d in DOMAINS]
     L += ["", "| layer | predicted tied ratio (isotropic, equal weights) | min eigenvalue / max (C) | experts refined "
           "(of them, distinct-token lower bound under the width) |", "|---|---|---|---|"]
     for l in LAYERS:
@@ -73,7 +77,7 @@ def main() -> None:
         L.append(f"| {l} | {dg['trace_ratio']:.3f} | {dg['min_rel_eig']:.2e} | {dg['experts_gated_in']} "
                  f"({dg['experts_gated_in_with_distinct_lower_bound_below_width']}) |")
     L += ["", "| arm | experts refined | eᵀMe before | after | damped before | after |", "|---|---|---|---|---|---|"]
-    for arm in ("C", "A"):
+    for arm in ("C", "A", "W"):
         jg0, jg1, j0, j1, n = energies(arm)
         L.append(f"| {arm} | {n} | {jg0:.4g} | {jg1:.4g} ({pct(jg1, jg0)}) | {j0:.4g} | {j1:.4g} ({pct(j1, j0)}) |")
     print("\n".join(L))

@@ -140,3 +140,16 @@ def test_negative_definite_and_rows_without_gram_stop(tmp_path):
     write_capture(tmp_path / "v2" / "vis", G2, C2, ng, nc)
     r = run(tmp_path / "v2" / "vis", tmp_path / "o2")
     assert r.returncode != 0 and "largest eigenvalue" in r.stderr  # rows but an all-zero Gram
+
+
+def test_w_arm_matches_weighted_outer_products(tmp_path):
+    z, G, C, ng, nc = capture(np.random.default_rng(6))
+    write_capture(tmp_path / "vis", G, C, ng, nc)
+    w = "blk.6.ffn_gate_up_exps.weight"
+    subprocess.run([sys.executable, "-I", str(ROOT / "analysis" / "a27_combine.py"), str(tmp_path / "vis"), "6", str(tmp_path / "C"),
+                    str(tmp_path / "A"), f"{E},{D}", "--w", str(tmp_path / "W")], check=True, capture_output=True)
+    M = np.fromfile(tmp_path / "W" / f"{w}.gram.f32", dtype=np.float32).reshape(E, D, D)
+    assert np.array_equal(np.fromfile(tmp_path / "W" / f"{w}.gram.counts.i64", dtype=np.int64), ng.sum(0))
+    for e in range(E):
+        assert np.allclose(ac.full(M[e]), explicit(z, e, ac.A_W), rtol=1e-5, atol=1e-4)
+        assert not np.allclose(ac.full(M[e]), explicit(z, e, (1, 1, 1)), rtol=1e-3)

@@ -1113,3 +1113,10 @@ Changes to the registered pilot, all before its data:
 - `results/a25/a25.md`: a25-c1 (U812 + att-v, 11,658,506,368 bytes, sha256 a5da34ad…) passes the margin rule against v2c-A and is frozen. a25-c2 is equivalent at ±5% and is not frozen.
 - Per-visit test (descriptive): the no-op slot build reproduced v2c-A within 1e-5 per domain. The all-visit arm gave log G 1.080 times the sum of the three single visits.
 - Next, unchanged: NEMO window, a27 e2e check, a26 with its code audit, then the donor diagnostic and interim A4 scoring on c1.
+
+### Amendment 27, note 2: a descriptive third arm W; per-expert scale dropped (2026-11-29, ~20:30, before any pilot capture; review `reviews/2026-11-29-next-arms-astra.md`)
+
+- Arm W, from the same capture and with the same refiner settings: M_W = Σ a_p² G_p + 2 Σ a_p a_q C_pq with a = (1, 1/√2, 1/2). a_p² follows the 4 : 2 : 1 point estimates of amendment 25's single-visit log gains (layer 6). It is spliced into v2c-A and scored on DV like C. It is descriptive: G(W / C) asks whether the early-visit tilt helps within C's model, and G(W / v2c-A) is reported. No expansion rides on W. The registered primary stays G(C / v2c-A).
+- Caveat recorded with the review: all three single-visit intervals include 1, so 4 : 2 : 1 is not a calibrated sensitivity ratio, and W reuses the documents that suggested it.
+- A per-expert scale like UD's is not built. A positive multiplier per expert cancels against free block scales, and no stored fp16 block scale is subnormal (measured). The one exception the review names, the encoder's absolute 1e-8 skip of a 32-weight group, gets a CPU check on the BF16 weights before this is closed.
+- Screening tier: if one is used later, it takes one preassigned chunk position per document, balanced within each domain, the same for every arm, and is backtested on existing full scores first. Registered verdicts stay on full DV.
