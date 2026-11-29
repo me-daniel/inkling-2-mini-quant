@@ -1064,3 +1064,9 @@ Changes to the registered pilot, all before its data:
 - New patch `patches/llama.cpp-pending/0011` (Astra point 7): the visit comes from the cache slot in the node name, an execution from a once-per-graph weight; the hook stops on any disagreement with the call count, on a weight that is not looped P times, and on non-contiguous or non-F32 rows; `GRAM_TRACE` dumps the trace. `test-visit-gram` covers the guard; each guard mutant tried fails it.
 - Order on the GPU (Astra point 5): amendment 25 to its end, the other project's hour, the capture check, amendment 26, the precision check, then the stage-3 captures.
 - Detectable shift (Sol point 8, `results/a27/mde.md`): at the median CI width of 8 paired DV comparisons a file must reach G ≤ 0.987 to resolve (range 0.983-0.991).
+
+### Addendum H amendment 27, note 2: reviews passed, counts and run pins (2026-11-29, ~08:30, before any stage-3 data)
+
+- Patch 0011 and the acceptance check were reviewed by Sol (`reviews/2026-11-29-a27-sol-0011.md`), the pilot code by Astra (`reviews/2026-11-29-a27-astra-pilot.md`); each finding is answered there, and those reviews replace the owner's diff review (delegation record of 29 Nov).
+- The acceptance check pins this run: 128 experts, width 2304, top-8, 4096 tokens (8 chunks × 512), slots 6, 24, 36; it rebuilds every expert's visit and cross Grams from the trace in float64.
+- Counts: both arms carry the pooled visit counts, so the refiner's 2304-row gate refines the same experts in C and A′ and as in v2c. Reported per layer: gated-in experts whose inclusion-exclusion lower bound on distinct tokens is below the width.
