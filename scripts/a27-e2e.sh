@@ -7,8 +7,11 @@ set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd -P); cd "$ROOT"
 . scripts/gpu-lock.sh
 SIB="$HOME/GitHub/inkling-2-mini-under10/vendor/llama.cpp/build/bin/llama-imatrix"; VG=vendor/llama.cpp-vg/build/bin/llama-imatrix
-W=blk.6.ffn_gate_up_exps.weight; D=models/grams/e2e; mkdir -p $D/pooled $D/visits results/a27
+W=blk.6.ffn_gate_up_exps.weight; D=models/grams/e2e
+# 128 experts, width 2304, top-8, 8 chunks x 512 tokens, layer 6 on passes 1-3 = cache slots 6, 24, 36
+EXPECT=128,2304,8,4096,6:24:36
 while pgrep -f 'scripts/a2[56]\.sh' > /dev/null; do sleep 60; done
+rm -rf "${D:?}"; mkdir -p $D/pooled $D/visits results/a27  # a fresh directory every attempt
 run() { # binary dir extra-env
     mem_wait; gpu_take
     env GRAM_DIR="$2" GRAM_MATCH='^blk\.6\.ffn_gate_up_exps\.weight$' $3 "$1" -m models/cand.gguf -f data/calib-mixc.txt \
@@ -18,6 +21,7 @@ run() { # binary dir extra-env
 }
 run "$SIB" $D/pooled ""
 run "$VG" $D/visits "GRAM_VISITS=3 GRAM_TRACE=$D/trace.bin"
-{ .venv/bin/python -I analysis/a27-e2e.py $D/pooled $D/visits $W $D/trace.bin; echo "exit $?"; } 2>&1 | tee results/a27/e2e.txt
-grep -q '^e2e check: OK' results/a27/e2e.txt || { echo "FAIL: e2e check, captures kept in $D"; exit 1; }
+[ -s $D/trace.bin ] || { echo "FAIL: no trace written (binary without patch 0011?)"; exit 1; }
+{ .venv/bin/python -I analysis/a27-e2e.py $D/pooled $D/visits $W $D/trace.bin $EXPECT; echo "exit $?"; } 2>&1 | tee results/a27/e2e.txt
+grep -q '^exit 0$' results/a27/e2e.txt && grep -q '^e2e check: OK' results/a27/e2e.txt || { echo "FAIL: e2e check, captures kept in $D"; exit 1; }
 rm -rf $D
