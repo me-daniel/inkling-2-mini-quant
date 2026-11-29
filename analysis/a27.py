@@ -66,14 +66,8 @@ def main() -> None:
          f"- G(a27-C / A'), chunk level (secondary, what the cross terms add): {fmt(g('a27-C', ref))}"]
     if not same:
         L.append(f"- G(A' / v2c-A), chunk level (capture drift): {fmt(g('a27-A', BASE))}")
-    L += [f"- G(W / C), chunk level (note 2, descriptive: does the early-visit tilt help?): {fmt(g('a27-W', 'a27-C'))}",
-          f"- G(W / v2c-A), chunk level (descriptive): {fmt(g('a27-W', BASE))}",
-          f"- G(L / A'), chunk level (note 4: error-feedback start, gain floor kept): {fmt(g('a27-L', ref))}",
-          f"- G(Lu / A'), chunk level (note 4: error-feedback start, no gain floor): {fmt(g('a27-Lu', ref))}",
-          f"- G(Lu / L), chunk level (what dropping the floor does): {fmt(g('a27-Lu', 'a27-L'))}"]
-    xw = dv("a27-W")
-    L += ["", "| domain | ratio C / v2c-A | ratio W / v2c-A |", "|---|---|---|"]
-    L += [f"| {d} | {np.exp(np.mean(np.log(x[d] / y[d]))):.3f} | {np.exp(np.mean(np.log(xw[d] / y[d]))):.3f} |" for d in DOMAINS]
+    L += ["", "| domain | ratio C / v2c-A |", "|---|---|"]
+    L += [f"| {d} | {np.exp(np.mean(np.log(x[d] / y[d]))):.3f} |" for d in DOMAINS]
     L += ["", "| layer | predicted tied ratio (isotropic, equal weights) | min eigenvalue / max (C) | experts refined "
           "(of them, distinct-token lower bound under the width) |", "|---|---|---|---|"]
     for l in LAYERS:
@@ -81,7 +75,7 @@ def main() -> None:
         L.append(f"| {l} | {dg['trace_ratio']:.3f} | {dg['min_rel_eig']:.2e} | {dg['experts_gated_in']} "
                  f"({dg['experts_gated_in_with_distinct_lower_bound_below_width']}) |")
     L += ["", "| arm | experts refined | eᵀMe before | after | damped before | after |", "|---|---|---|---|---|---|"]
-    for arm in ("C", "A", "W", "L", "Lu"):
+    for arm in ("C", "A"):
         jg0, jg1, j0, j1, n = energies(arm)
         L.append(f"| {arm} | {n} | {jg0:.4g} | {jg1:.4g} ({pct(jg1, jg0)}) | {j0:.4g} | {j1:.4g} ({pct(j1, j0)}) |")
     print("\n".join(L))

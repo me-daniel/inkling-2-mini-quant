@@ -51,7 +51,7 @@ done
 touch $GC/done $GA/done $GW/done
 
 # ---- 2: refine both arms with v2c's settings; an arm is done only after its check passed ---------------------------
-for arm in C A L Lu W; do
+for arm in C A; do  # note 5: W deferred, L and Lu moved to amendment 28
     out=$R/a27-$arm-6-7-8-12.gguf; gd=$GR/a27-$arm; extra=""
     case $arm in L) gd=$GA; extra="--init ldlq";; Lu) gd=$GA; extra="--init ldlq --no-gain-guard";; esac
     [ -f $out.ok ] && continue
@@ -72,8 +72,7 @@ done
 
 # code audit (diagnostic): UD, v2c-A and both arms under the pooled calib-mixc Gram (A', v2c-A's own training text)
 [ -f results/a27/audit.md ] || { cpu_take; $PY scripts/gram-error.py --grams $GA --layers $LAYERS --reg 0.1 --ours $INIT \
-    --extra v2cA=$M/v2c-A.gguf --extra C=$R/a27-C-6-7-8-12.gguf --extra A=$R/a27-A-6-7-8-12.gguf --extra W=$R/a27-W-6-7-8-12.gguf --extra L=$R/a27-L-6-7-8-12.gguf \
-    --extra Lu=$R/a27-Lu-6-7-8-12.gguf --min-free 20 \
+    --extra v2cA=$M/v2c-A.gguf --extra C=$R/a27-C-6-7-8-12.gguf --extra A=$R/a27-A-6-7-8-12.gguf --min-free 20 \
     --tsv results/a27/audit.tsv --md results/a27/audit.md > $L/a27-audit.log 2>&1 || step "code audit failed (diagnostic only)"; cpu_give; }
 
 # ---- 3: does A' reproduce v2c-A's tensors? ---------------------------------------------------------------------------
@@ -86,7 +85,7 @@ same = [n for n in sorted(want) if n in a and n in b and a[n].tensor_type == b[n
 print('identical:', len(same), 'of 4', ' '.join(same))
 " > results/a27/a-prime-bytes.txt
 cat results/a27/a-prime-bytes.txt
-NAMES="a27-C a27-L a27-Lu a27-W"; grep -q '^identical: 4 of 4' results/a27/a-prime-bytes.txt || NAMES="$NAMES a27-A"
+NAMES="a27-C"; grep -q '^identical: 4 of 4' results/a27/a-prime-bytes.txt || NAMES="$NAMES a27-A"
 
 # ---- 4: splice and score -----------------------------------------------------------------------------------------------
 for n in $NAMES; do
@@ -104,5 +103,5 @@ for n in $NAMES; do
 done
 $PY analysis/a27.py > results/a27/a27.md.part && mv results/a27/a27.md.part results/a27/a27.md
 cat results/a27/a27.md
-rm -f $BF $INIT
-step "a27 pilot done; BF16 and starting codes deleted"
+pgrep -f 'scripts/a28\.sh' > /dev/null || rm -f $BF $INIT  # a28 needs both until its refinement is done
+step "a27 pilot done"
