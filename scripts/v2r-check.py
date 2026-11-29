@@ -1,12 +1,13 @@
 """Checks for the v2r chain (Addendum H amendment 12, scripts/v2r.sh).
 
-    python scripts/v2r-check.py group REFINED BASE GRAMDIR LAYER ...
+    python scripts/v2r-check.py group REFINED BASE GRAMDIR LAYER ... [--no-guard-ok]
     python scripts/v2r-check.py final V2R BASE LAYER ...
 
 group: REFINED holds exactly blk.L.ffn_gate_up_exps.weight for the given layers, each with BASE's type, shape and
 byte count; d and sub-block scale bits equal BASE's in every expert; experts under 2304 Gram tokens (GRAMDIR counts)
 keep BASE's bytes; experts 0, 64 and 127 decode to representable codes (refine-codes.validate); REFINED.json is a
-refine-codes log with shrink 0.1, min tokens 2304 and the gain guard on, and at least one refined expert per layer.
+refine-codes log with shrink 0.1, min tokens 2304 and the gain guard on (off allowed only with --no-guard-ok, for
+amendment 27 note 4's arm Lu), and at least one refined expert per layer.
 final: V2R has BASE's file size, tensor names and types exactly, no expert tensor in a type Metal cannot multiply,
 gate_up of layers 0 and 4 byte-identical to BASE's, and gate_up of every given layer different from BASE's.
 Prints one OK line per check; exits 1 on the first failure.
@@ -37,7 +38,7 @@ def gu(l: int) -> str:
     return f"blk.{l}.ffn_gate_up_exps.weight"
 
 
-def group(refined: str, base: str, grams: str, layers: list[int]) -> None:
+def group(refined: str, base: str, grams: str, layers: list[int], guard_optional: bool = False) -> None:
     rt = {t.name: t for t in gguf.GGUFReader(refined).tensors}
     bt = {t.name: t for t in gguf.GGUFReader(base).tensors}
     if sorted(rt) != sorted(gu(l) for l in layers):
@@ -63,12 +64,12 @@ def group(refined: str, base: str, grams: str, layers: list[int]) -> None:
               f"tokens unchanged; {nchg} experts changed")
     log = json.loads(Path(refined + ".json").read_text(encoding="utf-8"))
     a = log["args"]
-    if log.get("script") != "scripts/refine-codes.py" or a["shrink"] != 0.1 or a["min_tokens"] != 2304 or not a["gain_guard"]:
+    if log.get("script") != "scripts/refine-codes.py" or a["shrink"] != 0.1 or a["min_tokens"] != 2304 or not (a["gain_guard"] or guard_optional):
         fail(f"{refined}.json: script {log.get('script')}, args {a}")
     for l in layers:
         if log["layers"][str(l)]["n_refined"] < 1:
             fail(f"layer {l}: no refined expert in the log")
-    print(f"OK {refined}.json: guards 9b/9c on; refined experts " +
+    print(f"OK {refined}.json: guard 9b on, 9c {'on' if a['gain_guard'] else 'off (allowed)'}; init {a.get('init', 'quant')}; refined experts " +
           ", ".join(f"{l}: {log['layers'][str(l)]['n_refined']}" for l in layers))
 
 
@@ -100,7 +101,9 @@ def final(v2r: str, base: str, layers: list[int]) -> None:
 def main() -> None:
     mode, args = sys.argv[1], sys.argv[2:]
     if mode == "group":
-        group(args[0], args[1], args[2], [int(x) for x in args[3:]])
+        opt = "--no-guard-ok" in args
+        args = [x for x in args if x != "--no-guard-ok"]
+        group(args[0], args[1], args[2], [int(x) for x in args[3:]], opt)
     elif mode == "final":
         final(args[0], args[1], [int(x) for x in args[2:]])
     else:

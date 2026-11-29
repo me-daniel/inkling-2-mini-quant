@@ -566,9 +566,9 @@ def ldlq_start(f: Fmt, raw: np.ndarray, w: np.ndarray, h: np.ndarray, ridge_rel:
     return raw
 
 
-def ldlq_rows(f: Fmt, raw0: np.ndarray, w: np.ndarray, h: np.ndarray, ridge_rel: float = 1e-6):
-    """The feedback start, kept per row only where it lowers the row's J under h (J is separable over rows) and keeps
-    the row's output gain numerator q_r h w_r^T at least at raw0's. Returns (raw, record); raw0 unchanged on a
+def ldlq_rows(f: Fmt, raw0: np.ndarray, w: np.ndarray, h: np.ndarray, ridge_rel: float = 1e-6, floor: bool = True):
+    """The feedback start, kept per row only where it lowers the row's J under h (J is separable over rows) and, with
+    floor (the gain guard), keeps the row's output gain numerator q_r h w_r^T at least at raw0's. Returns (raw, record); raw0 unchanged on a
     factorization failure."""
     try:
         r1 = ldlq_start(f, raw0, w, h, ridge_rel)
@@ -579,7 +579,9 @@ def ldlq_rows(f: Fmt, raw0: np.ndarray, w: np.ndarray, h: np.ndarray, ridge_rel:
     with np.errstate(all="ignore"):
         e0, e1, uw = q0 - w64, q1 - w64, w64 @ h
         j0, j1 = np.einsum("ri,ri->r", e0 @ h, e0), np.einsum("ri,ri->r", e1 @ h, e1)
-    keep = (j1 < j0) & (np.einsum("ri,ri->r", q1 - q0, uw) >= 0)
+    keep = j1 < j0
+    if floor:
+        keep &= np.einsum("ri,ri->r", q1 - q0, uw) >= 0
     out = np.where(keep[:, None], r1, raw0)
     return out, {"kept_rows": int(keep.sum()), "rows": int(len(keep)), "J_quant": float(j0.sum()),
                  "J_ldlq_all": float(j1.sum()), "J_start": float(np.where(keep, j1, j0).sum())}
@@ -643,7 +645,7 @@ def _one(job):
         return layer, e, raw0, rec
     start = raw0
     if init == "ldlq":
-        start, rec["ldlq"] = ldlq_rows(f, raw0, w, h, ridge_rel)
+        start, rec["ldlq"] = ldlq_rows(f, raw0, w, h, ridge_rel, floor=gain_guard)
         validate(f, start)
     raw1, dq1, sw = refine(f, start, w, h, sweeps, tol, ridge_rel, g_report=g, gain_guard=gain_guard, scales=scales)
     if gain_guard and sw and sw[-1]["min_row_ogain_change"] < -1e-9:

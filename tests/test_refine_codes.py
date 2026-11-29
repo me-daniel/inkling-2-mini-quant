@@ -553,3 +553,18 @@ def test_ldlq_rows_never_worse_than_quant_per_row(qt):
     bad, rec2 = rc.ldlq_rows(f, raw, w, np.zeros((512, 512)), 0.0)
     np.testing.assert_array_equal(bad, raw)
     assert rec2["kept_rows"] == 0 and "error" in rec2
+
+
+def test_ldlq_rows_without_floor_keeps_every_row_that_lowers_j():
+    f = rc.FMTS[Q.IQ2_S]
+    rng = np.random.default_rng(12)
+    raw = random_raw(f, 16, 2, rng)
+    w = (rc.decode(f, raw) + 0.004 * rng.standard_normal((16, 512))).astype(np.float32)
+    h = correlated_gram(512, 2000, rng)
+    a, ra = rc.ldlq_rows(f, raw, w, h)
+    b, rb = rc.ldlq_rows(f, raw, w, h, floor=False)
+    full = rc.ldlq_start(f, raw, w, h)
+    w64 = w.astype(np.float64)
+    j = lambda r: np.einsum("ri,ri->r", (rc.decode(f, r) - w64) @ h, rc.decode(f, r) - w64)  # noqa: E731
+    assert rb["kept_rows"] == int(np.sum(j(full) < j(raw))) >= ra["kept_rows"]
+    assert rb["J_start"] <= ra["J_start"]
