@@ -18,7 +18,8 @@ mkdir -p $K
 ppl() { log=$1; m=$2; shift 2; mem_wait; gpu_take
     $BIN/llama-perplexity -m "$m" -f "$F" -c 1024 --chunks "$C" -ngl 99 --override-kv "inkling2_loop.loop.count=int:3" "$@" > "$log" 2>&1 || { gpu_give; step "FAIL: $log"; exit 1; }
     gpu_give; }
-for d in python javascript german english math; do
+DOMS=$($PY -c "import json; print(' '.join(json.load(open('results/a25/A4-manifest.json'))))")  # German joins later (fifth note)
+for d in $DOMS; do
     F=data/battery/A4-$d.txt; base=$K/a4-$d-P3.kld
     C=$((4 * $($PY -c "import json; print(len(json.load(open('results/a25/A4-manifest.json'))['$d']))")))
     all=1; for n in $fz v2c-A UD-IQ3_XXS; do done_log $L/ppl-a4-$d-$n-P3.log || all=0; done

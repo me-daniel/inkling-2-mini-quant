@@ -3,7 +3,8 @@ hashed before any scoring. Building it waits for the owner's go.
 
     python -I scripts/a25-a4-data.py --plan   (offline: checks the repository lists, counts the candidates after DV's
                                                in the cached lists and prints the network calls a build would make)
-    python -I scripts/a25-a4-data.py          (network; reuses scripts/a23-dev-data.py, scripts/a18-data.py and their
+    python -I scripts/a25-a4-data.py --german (later: German alone, extending the recent-changes list once; fifth note)
+    python -I scripts/a25-a4-data.py          (network; python, javascript, english, math; reuses scripts/a23-dev-data.py, scripts/a18-data.py and their
                                                caches; writes data/battery/A4-*.txt, results/a25/A4-manifest.json and
                                                results/a25/A4-data.md; refuses to run if any A4 file exists)
 
@@ -28,6 +29,7 @@ calib-mixc, calib-code and, if it exists at build time, amendment 26's calib-gen
 import importlib.util
 import json
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -55,6 +57,7 @@ FALLBACK = {"python": [("huggingface/diffusers", "Apache-2.0"), ("PrefectHQ/pref
             "javascript": [("react/metro", "MIT"), ("parse-community/parse-server", "Apache-2.0"), ("freeCodeCamp/freeCodeCamp", "BSD-3-Clause"),
                            ("hakimel/reveal.js", "MIT"), ("aframevr/aframe", "MIT"), ("knex/knex", "MIT")]}
 
+RC = "&list=recentchanges&rctype=new&rcnamespace=0&rcshow=!redirect|!bot&rclimit=500&rcprop=title|ids|sizes|timestamp"
 CALIB = ("calib-mix.txt", "calib-mixc.txt", "calib-code.txt", "calib-gen.txt")
 
 
@@ -72,8 +75,33 @@ def last_page(*manifests: dict, domain: str) -> int:
     return max(int(m["source"].rsplit("=", 1)[1]) for x in manifests for m in x[domain])
 
 
+def extend_rc(lang: str, known: list, ext: dict, path: Path) -> None:
+    """Appends recent changes newer than the known list (see the docstring); fetched once, kept with its time."""
+    api = f"https://{lang}.wikipedia.org/w/api.php"
+    tail = sorted(known, key=lambda i: (i["timestamp"], i["rcid"]))[-20:]
+    start, got, cont = tail[0]["timestamp"], [], ""
+    while True:
+        j = json.loads(bd.get(f"{api}?action=query{RC}&rcdir=newer&rcstart={start}&format=json{cont}"))
+        got += j["query"]["recentchanges"]
+        if "continue" not in j:
+            break
+        cont = f"&rccontinue={j['continue']['rccontinue']}"
+    if not {i["rcid"] for i in tail} & {i["rcid"] for i in got}:
+        raise SystemExit(f"{lang}: recent changes no longer reach the cached list (gap after {tail[-1]['timestamp']})")
+    top = max(i["pageid"] for i in known)
+    new = [i for i in got if i["pageid"] > top]
+    ext["items"] += new
+    ext["fetches"].append({"rcstart": start, "fetched": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                           "entries": len(got), "appended": len(new)})
+    path.write_text(json.dumps(ext), encoding="utf-8")
+
+
 def candidates(lang: str, after: int) -> list:
-    known = json.loads((bd.RAW / "wiki" / lang / "recentchanges.json").read_text())
+    """Qualifying-size new pages after `after`, page-id order: the frozen list plus any stored extension."""
+    cache = bd.RAW / "wiki" / lang
+    known = json.loads((cache / "recentchanges.json").read_text())
+    path = cache / "recentchanges-a25.json"
+    known += json.loads(path.read_text())["items"] if path.exists() else []
     return sorted({i["pageid"]: i for i in known if i.get("newlen", 0) >= 25000 and i["pageid"] > after}.values(),
                   key=lambda i: i["pageid"])
 
@@ -141,31 +169,45 @@ def main() -> None:
     if "--plan" in sys.argv:
         plan(a3m, dvm)
         return
-    if any(bd.OUT.glob("A4-*.txt")):
-        raise SystemExit("A4 exists; it is built once")
-    a18.A3, a18.FALLBACK = A4, FALLBACK
-    docs, notes = {}, []
-    for d in A4:
-        docs[d], n = a18.code_docs(d)
-        notes += n
-    for lang, d in (("de", "german"), ("en", "english")):
-        docs[d] = wiki_after(lang, last_page(a3m, dvm, domain=d), MIN_DE if d == "german" else N)
-    docs["math"] = math_after(a3m["math"] + dvm["math"])
+    german = "--german" in sys.argv  # the later part (fifth note): German alone, with the recent-changes extension
+    part = ["german"] if german else ["python", "javascript", "english", "math"]
+    if any((bd.OUT / f"A4-{d}.txt").exists() for d in part):
+        raise SystemExit("this part of A4 exists; it is built once")
+    docs, notes, fetch = {}, [], None
+    if german:
+        cache = bd.RAW / "wiki" / "de"
+        path = cache / "recentchanges-a25.json"
+        ext = json.loads(path.read_text()) if path.exists() else {"fetches": [], "items": []}
+        known = json.loads((cache / "recentchanges.json").read_text()) + ext["items"]
+        extend_rc("de", known, ext, path)
+        fetch = ext["fetches"][-1]
+        docs["german"] = wiki_after("de", last_page(a3m, dvm, domain="german"), MIN_DE)
+    else:
+        a18.A3, a18.FALLBACK = A4, FALLBACK
+        for d in A4:
+            docs[d], n = a18.code_docs(d)
+            notes += n
+        docs["english"] = wiki_after("en", last_page(a3m, dvm, domain="english"), N)
+        docs["math"] = math_after(a3m["math"] + dvm["math"])
     names = [n for n in CALIB if (ROOT / "data" / n).exists()]
     calib = set()
     for name in names:
         calib |= a16.windows((ROOT / "data" / name).read_text(encoding="utf-8"))
     REP.mkdir(parents=True, exist_ok=True)
-    lines = ["# Amendment 25 part 4 data: held-out set A4", "",
-             f"Built by `scripts/a25-a4-data.py`; up to {N} documents x 4,096 tokens per domain (the model's tokenizer.json); "
-             f"German's weight in G is its document count / {N}.",
+    lines = [f"# Amendment 25 part 4 data: held-out set A4{', German part' if german else ''}", "",
+             f"Built by `scripts/a25-a4-data.py{' --german' if german else ''}`; up to {N} documents x 4,096 tokens per "
+             f"domain (the model's tokenizer.json); German's weight in G is its document count / {N}.",
              f"Calibration texts in the overlap check: {', '.join(names)}.", ""]
     if notes:
         lines += ["Replacements by rule:", ""] + [f"- {n}" for n in notes] + [""]
-    manifest, overlap = {}, {}
+    if fetch:
+        lines += [f"Recent-changes extension (wiki/de/recentchanges-a25.json): {json.dumps(fetch)}", ""]
+    mpath = REP / "A4-manifest.json"
+    manifest, overlap = (json.loads(mpath.read_text()) if mpath.exists() else {}), {}
     for d, v in docs.items():
         src = {m["source"] for _, m in v}
-        assert len(src) == len(v) and (len(v) == N or d == "german") and not src & {m["source"] for m in a3m[d] + dvm[d]}, f"{d}: an A3 or DV document is reused"
+        assert len(src) == len(v) and (len(v) == N or d == "german") and not src & {m["source"] for m in a3m[d] + dvm[d]}, \
+            f"{d}: an A3 or DV document is reused"
         text, n, h = a16.write(bd.OUT / f"A4-{d}.txt", v)
         w = a16.windows(text)
         prev = [a16.windows((bd.OUT / f"{s}-{d}.txt").read_text(encoding="utf-8")) for s in ("A3", "DV")]
@@ -176,8 +218,8 @@ def main() -> None:
     lines += ["## Overlap (share of 13-token windows also in the calibration texts / in A3 / in DV)", "",
               "| domain | calibration | A3 | DV |", "|---|---|---|---|"]
     lines += [f"| {d} | {c:.3%} | {a:.3%} | {v:.3%} |" for d, (c, a, v) in overlap.items()]
-    (REP / "A4-data.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    (REP / "A4-manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False), encoding="utf-8")
+    (REP / ("A4-german-data.md" if german else "A4-data.md")).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    mpath.write_text(json.dumps(manifest, indent=1, ensure_ascii=False), encoding="utf-8")
     print("\n".join(lines))
 
 
