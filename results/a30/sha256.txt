@@ -1,0 +1,1 @@
+e4cd4125f91afbbfdbb8bde92cb70bde89258ebb32bceaa3e84548c8dba9f1c1  models/a30-r.gguf
