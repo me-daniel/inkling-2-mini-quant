@@ -1193,3 +1193,10 @@ Changes to the registered pilot, all before its data:
 
 - The owner replaced "top up to 12" with "a middle ground: 10 instead of 6 or 12". German in A5 = the first 10 qualifying new articles after DV's (same rule as A3, DV and A4, recent-changes list extended at build time), no established articles, German weight 1 like every domain. A5 is built once 10 exist; the count is checked on 4 Dec and daily after.
 - Power with 10 German documents (same simulation, measured): 0.98 at a true G of 0.95, 0.72 with twice the spread, 0.85 at 0.96; unchanged at two decimals.
+
+### Amendment 31, note 2: German = 4 new + 4 established, weight 10/12 (2026-11-30, ~09:15, before any A5 document exists)
+
+- The owner, replacing note 1 ("I don't want to wait that long"): German in A5 = the first 4 qualifying new articles after DV's (A3's rule, recent-changes list extended at build time) plus 4 established articles (current revision at least 4,096 tokens of plain-text extract, drawn in order of a seeded hash of the page id, seed 31, from one saved list of all main-namespace pages above 50,000 bytes).
+- Weights: within German, the new part counts as 6 documents and the established part as 4, so German's mean log ratio = 0.6 x mean(new) + 0.4 x mean(established). German's domain weight in G = 10/12, the other four domains 1. The bootstrap resamples documents within each German part and within each other domain.
+- Tilt (measured on DV, a25-c1 / UD, where German trails most): G 1.0144 at German weight 1, 1.0129 at 10/12. The reweighting moves G by about 0.15%, in our file's favour; the report gives G at German weight 1 beside the registered value.
+- A5 is built once 4 new German articles qualify; the count is checked from 2 Dec. The report gives German's two parts separately.
