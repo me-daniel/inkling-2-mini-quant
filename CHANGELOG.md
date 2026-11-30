@@ -1200,3 +1200,8 @@ Changes to the registered pilot, all before its data:
 - Weights: within German, the new part counts as 6 documents and the established part as 4, so German's mean log ratio = 0.6 x mean(new) + 0.4 x mean(established). German's domain weight in G = 10/12, the other four domains 1. The bootstrap resamples documents within each German part and within each other domain.
 - Tilt (measured on DV, a25-c1 / UD, where German trails most): G 1.0144 at German weight 1, 1.0129 at 10/12. The reweighting moves G by about 0.15%, in our file's favour; the report gives G at German weight 1 beside the registered value.
 - A5 is built once 4 new German articles qualify; the count is checked from 2 Dec. The report gives German's two parts separately.
+
+### a30-r on A4, descriptive (2026-11-30, ~17:30)
+
+- `results/a30/a4.md`: on A4's four built domains, G(a30-r / UD) = 0.939 [0.914, 0.964], G(a30-r / a25-c1) = 0.919 [0.899, 0.940]. Per domain against UD: python 0.909, javascript 0.929, english 0.911, math 1.011. DV gave 0.937 against UD, so the gain holds on documents never used for this method's choices. Not the confirmatory test (A5).
+- Script bug, found and fixed: in `scripts/a30-a4.sh` the helper `ppl` reused the caller's variable `log`, so each a30-r score was written to the regenerated reference's log name (`ppl-a4-<d>-ref2-P3.log`), after that reference had passed its equality check against the old reference log. The four logs are KL runs over 48 chunks (KL column present, written at the end of each a30-r step) and were renamed to `ppl-a4-<d>-a30-r-P3.log`. The regenerated references' own logs are lost; their equality is shown only by the script passing its check (no STOP).

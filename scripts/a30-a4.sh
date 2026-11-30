@@ -8,8 +8,8 @@ BIN=vendor/llama.cpp/build/bin; M=models; L=logs; K=$M/logits; N=a30-r
 . scripts/gpu-lock.sh
 step() { echo "[$(date '+%H:%M:%S')] $*"; }
 done_log() { [ -f "$1" ] && grep -q 'Mean *KLD' "$1"; }
-ppl() { log=$1; m=$2; shift 2; mem_wait; gpu_take
-    $BIN/llama-perplexity -m "$m" -f "$F" -c 1024 --chunks 48 -ngl 99 --override-kv "inkling2_loop.loop.count=int:3" "$@" > "$log" 2>&1 || { gpu_give; step "FAIL: $log"; exit 1; }
+ppl() { out=$1; m=$2; shift 2; mem_wait; gpu_take
+    $BIN/llama-perplexity -m "$m" -f "$F" -c 1024 --chunks 48 -ngl 99 --override-kv "inkling2_loop.loop.count=int:3" "$@" > "$out" 2>&1 || { gpu_give; step "FAIL: $out"; exit 1; }
     gpu_give; }
 for d in python javascript english math; do
     F=data/battery/A4-$d.txt; base=$K/a4-$d-P3.kld; log=$L/ppl-a4-$d-$N-P3.log
