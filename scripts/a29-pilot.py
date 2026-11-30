@@ -4,7 +4,7 @@
 
 Layers 6 and 7, four experts each spanning routing frequency (most, 75th percentile, median and 10th percentile of the
 calib-gen token counts). Refiner arms fit on the calib-gen Gram (models/grams/keep-6-7-8-12-gen) and are scored on the
-calib-mixc Gram (models/grams/gu-6-7-mixc), which they never saw; two arms also fit on calib-mixc and are scored on
+calib-mixc Gram (models/grams/gu-6-7-8-12-mixc), which they never saw; two arms also fit on calib-mixc and are scored on
 calib-gen. Every arm starts from a26's starting codes with v2c's settings (sweeps 4, tol 1e-4, min tokens 2304):
   base     llama-quantize start, shrink 0.1, gain floor
   s03      shrink 0.3
@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("rc", ROOT / "scripts/refine-codes.py")
 rc = importlib.util.module_from_spec(spec); spec.loader.exec_module(rc)
 ge = rc.ge
-GEN, MIXC = str(ROOT / "models/grams/keep-6-7-8-12-gen"), str(ROOT / "models/grams/gu-6-7-mixc")
+GEN, MIXC = str(ROOT / "models/grams/keep-6-7-8-12-gen"), str(ROOT / "models/grams/gu-6-7-8-12-mixc")
 INIT, BF = str(ROOT / "models/tmp/a26-init.gguf"), str(ROOT / "models/Inkling-2-Mini-BF16.gguf")
 UDF, V2C = str(ROOT / "models/UD-IQ3_XXS.gguf"), str(ROOT / "models/v2c-A.gguf")
 LAYERS, SHRINK = (6, 7), 0.1

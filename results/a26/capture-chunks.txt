@@ -1,0 +1,2 @@
+0.06.073.225 I compute_imatrix: computing over 400 chunks, n_ctx=512, batch_size=2048, n_seq=4
+0.04.680.174 I compute_imatrix: computing over 400 chunks, n_ctx=512, batch_size=2048, n_seq=4

@@ -4,7 +4,8 @@
 set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd -P); cd "$ROOT"
 . scripts/gpu-lock.sh
-until [ -f models/grams/gu-6-7-mixc/done ]; do sleep 60; done
+# after amendment 28 note 2 has refined (it gets the CPU first)
+until [ -f models/grams/gu-6-7-8-12-mixc/done ] && [ -f models/refined/a28-Lm-6-7-8-12-mixc.gguf.ok ]; do sleep 60; done
 mkdir -p results/a29
 mem_wait; cpu_take
 .venv/bin/python -I scripts/a29-pilot.py results/a29/pilot.jsonl --workers 4 > logs/a29-pilot.log 2>&1 || { cpu_give; echo "FAIL: logs/a29-pilot.log"; exit 1; }
