@@ -1160,3 +1160,9 @@ Changes to the registered pilot, all before its data:
 - Amendment 28 (`results/a28/a28.md`): G(a28-Lu / a26-gen) = 0.965 [0.948, 0.981], document level 0.966. Upper bound below 1, so the error-feedback start without the floor beats today's refiner at the calib-gen Gram. Every domain is below 1 (math 0.940, german 0.987). A rebuild cannot use calib-gen (amendment 26), so arm Lm on calib-mixc decides the rebuild's start, as note 2 registered. G(a28-Lu / v2c-A) = 1.002 [0.985, 1.017].
 - Arm L: note 1's first condition (Lu's upper bound not below 1) is not met. The second (Lu's held-out output gain below 0.99) waits for amendment 29. L is not run before then.
 - Amendment 27 note 2's exception is closed (`results/a27/eps-check.md`, `scripts/eps-check.py`): no 32- or 16-weight group of any BF16 gate_up tensor has max |w| below 1e-6 (smallest 0.013 and 0.0069). The encoders' 1e-8 skip never fires, so a per-expert multiplier is absorbed by the free block scales.
+
+### Amendment 29 result, arm L closed (2026-11-30, ~07:50, before arm Lm's DV score)
+
+- Amendment 29 (`results/a29/a29.md`, layers 6 and 7, 8 experts, descriptive): on the Gram each set of codes never saw, the error-feedback start without the floor has 0.881 of UD's error when fit on calib-mixc (scored on calib-gen) and 0.929 when fit on calib-gen. Today's refiner has 1.076 and 1.148, and v2c-A has 1.076 (its held-out Gram is calib-gen). Held-out, the gen-fit codes rank below the mixc-fit codes, as DV did. The floored start (L) has 1.093 and shrink 0.3 has 1.079; dropping the floor alone gives 1.055.
+- The held-out output gain of Lu is 0.9931 (mixc fit) and 0.9923 (gen fit), above 0.99, so note 1's second condition is not met either. Arm L is not run.
+- The error-minimising scalar per expert (median 0.973) lowers held-out error by 1% and output gain to 0.980. It is not adopted.
