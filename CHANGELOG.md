@@ -1188,3 +1188,8 @@ Changes to the registered pilot, all before its data:
 - Reference: the BF16 model is the primary reference (the claim says "closer to the BF16 model"; all DV and A4 numbers so far use Q8_0 logits). A timing pilot on two DV chunks runs after a30-r's DV score. If the BF16 reference pass on A5 projects to at most 16 h on this machine, it runs; otherwise the owner chooses between rented compute and narrowing the claim to closeness to Q8_0. Q8_0's own KL against BF16 on A5 is reported.
 - Scorer: the pinned llama.cpp build, BOS handling and chunking as on DV; its KL uses the reference log-probabilities stored at 16 bits, the same for every file. A chunk with a non-positive or non-finite KL for any file is dropped for all files and counted in the report.
 - Files: a30-r, UD and a25-c1 by sha256 and exact byte count, checked before scoring. Each file is scored once on A5.
+
+### Amendment 31, note 1: German takes 10 new articles (2026-11-30, ~09:00, before any A5 document exists)
+
+- The owner replaced "top up to 12" with "a middle ground: 10 instead of 6 or 12". German in A5 = the first 10 qualifying new articles after DV's (same rule as A3, DV and A4, recent-changes list extended at build time), no established articles, German weight 1 like every domain. A5 is built once 10 exist; the count is checked on 4 Dec and daily after.
+- Power with 10 German documents (same simulation, measured): 0.98 at a true G of 0.95, 0.72 with twice the spread, 0.85 at 0.96; unchanged at two decimals.
