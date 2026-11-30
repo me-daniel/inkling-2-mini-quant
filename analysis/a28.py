@@ -2,9 +2,10 @@
 
     python -I analysis/a28.py    report (Markdown)
 
-Primary (registered): G(a28-L / a26-gen), chunk level; rule as amendment 27's (upper bound below 1: a full rebuild with
-the error-feedback start gets its own registration). Descriptive: G(a28-Lu / a26-gen), G(a28-Lu / a28-L), each against
-v2c-A and UD, document level, per domain, and the refiner's start and end energies per arm.
+Primary (registered; note 1 moved it from L to Lu before any data): G(a28-Lu / a26-gen), chunk level; rule as amendment
+27's (upper bound below 1: a full rebuild with the error-feedback start gets its own registration). Arm L runs only on
+note 1's condition; when scored: G(a28-L / a26-gen) and G(a28-Lu / a28-L), descriptive. Each file against v2c-A and UD,
+document level, per domain, and the refiner's start and end energies per arm.
 """
 
 import json
@@ -38,27 +39,32 @@ def energies(arm: str) -> str:
 
 
 def main() -> None:
-    m = g("a28-L", BASE)
+    m = g("a28-Lu", BASE)
     if not (all(np.isfinite(m)) and m[1] <= m[0] <= m[2]):
         raise SystemExit(f"STOP: invalid primary interval {m}")
     rule = ("upper bound below 1: a full rebuild with the error-feedback start gets its own registration" if m[2] < 1
             else "lower bound above 1: the start worsened KL" if m[1] > 1 else "interval touches 1: unresolved")
+    has_l = (ROOT / "logs/ppl-dv-math-a28-L-P3.log").exists()
+    arms = ("Lu", "L") if has_l else ("Lu",)
     L = ["# Amendment 28: optimizer pilot (error-feedback start)", "",
-         "Built by `analysis/a28.py`. DV, P = 3. a28-L and a28-Lu = a26-gen with gate_up 6, 7, 8, 12 refined from the "
-         "error-feedback start on the same calib-gen Grams (L: gain floor kept; Lu: no floor); same bytes.", "",
-         f"- G(L / a26-gen), chunk level (registered, primary): {fmt(m)}", f"- Rule: {rule}.",
-         f"- document level: {fmt(g('a28-L', BASE, doc=True))}",
-         f"- G(Lu / a26-gen), chunk level (descriptive): {fmt(g('a28-Lu', BASE))}",
-         f"- G(Lu / L), chunk level (what dropping the floor does): {fmt(g('a28-Lu', 'a28-L'))}"]
-    for n in ("a28-L", "a28-Lu", BASE):
+         "Built by `analysis/a28.py`. DV, P = 3. a28-Lu (and a28-L, if run) = a26-gen with gate_up 6, 7, 8, 12 refined "
+         "from the error-feedback start on the same calib-gen Grams (Lu: no gain floor; L: floor kept); same bytes.", "",
+         f"- G(Lu / a26-gen), chunk level (registered, primary): {fmt(m)}", f"- Rule: {rule}.",
+         f"- document level: {fmt(g('a28-Lu', BASE, doc=True))}"]
+    if has_l:
+        L += [f"- G(L / a26-gen), chunk level (descriptive): {fmt(g('a28-L', BASE))}",
+              f"- G(Lu / L), chunk level (what dropping the floor does): {fmt(g('a28-Lu', 'a28-L'))}"]
+    else:
+        L.append("- Arm L: not run (note 1's condition not met or not yet decided).")
+    for n in [f"a28-{a}" for a in arms] + [BASE]:
         L.append(f"- G({n} / v2c-A): {fmt(g(n, 'v2c-A'))}; G({n} / UD): {fmt(g(n, 'UD-IQ3_XXS'))}")
-    x, xu, y = dv("a28-L"), dv("a28-Lu"), dv(BASE)
-    L += ["", "| domain | L / a26-gen | Lu / a26-gen |", "|---|---|---|"]
-    L += [f"| {d} | {np.exp(np.mean(np.log(x[d] / y[d]))):.3f} | {np.exp(np.mean(np.log(xu[d] / y[d]))):.3f} |" for d in DOMAINS]
+    y = dv(BASE); xs = {a: dv(f"a28-{a}") for a in arms}
+    L += ["", "| domain | " + " | ".join(f"{a} / a26-gen" for a in arms) + " |", "|---" * (len(arms) + 1) + "|"]
+    L += [f"| {d} | " + " | ".join(f"{np.exp(np.mean(np.log(xs[a][d] / y[d]))):.3f}" for a in arms) + " |" for d in DOMAINS]
     L += ["", "Refiner energies J under H summed over refined experts: llama-quantize codes, the start actually used, "
           "after the sweeps; share of rows that kept the feedback codes.", "",
-          "| arm | experts | J quant | J start | J end | rows kept |", "|---|---|---|---|---|---|",
-          energies("L"), energies("Lu")]
+          "| arm | experts | J quant | J start | J end | rows kept |", "|---|---|---|---|---|---|"]
+    L += [energies(a) for a in arms]
     print("\n".join(L))
 
 

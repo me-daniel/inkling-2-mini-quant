@@ -9,6 +9,8 @@
 # arms on A''s Grams: L (--init ldlq, gain floor kept) and Lu (--init ldlq --no-gain-guard). analysis/a27.py writes
 # results/a27/a27.md. Resumes.
 set -eu
+# note 6 (30 Nov, Sol review): deferred, no capture or refinement until note 6's condition; remove this line to run
+echo "a27 pilot deferred (CHANGELOG amendment 27 note 6)"; exit 0
 ROOT=$(cd "$(dirname "$0")/.." && pwd -P); cd "$ROOT"
 BIN=vendor/llama.cpp/build/bin; VG=vendor/llama.cpp-vg/build/bin/llama-imatrix
 M=models; L=logs; R=$M/refined; GR=$M/grams; PY=".venv/bin/python -I"

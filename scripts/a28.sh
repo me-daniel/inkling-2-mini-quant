@@ -1,5 +1,5 @@
 #!/bin/sh
-# Addendum H amendment 28: the optimizer pilot. Starts when scripts/a26.sh has ended. On amendment 26's calib-gen Grams
+# Addendum H amendment 28: the optimizer pilot. Starts when a26's refinement and splice are done (note 1). On amendment 26's calib-gen Grams
 # for gate_up 6, 7, 8, 12 (kept as hard links in models/grams/keep-6-7-8-12-gen), refines from a26's starting codes
 # with a26's settings but --init ldlq: arm L with the gain floor, arm Lu without (--no-gain-guard). Each file is
 # v2c-A with a28's 6, 7, 8, 12 and a26's own 15, 16, 20, 21, so against a26-gen only the optimizer of four layers
@@ -16,18 +16,18 @@ done_log() { [ -f "$1" ] && grep -q 'Mean *KLD' "$1"; }
 dv_done() { for d in python javascript german english math; do done_log $L/ppl-dv-$d-$1-P3.log || return 1; done; }
 mkdir -p results/a28 $R $M/tmp
 
-# keep the second group's Grams once captured (a26 deletes its own directory after refining)
+# start once a26's refinement and splice are done (its DV score may still run on the GPU); keep the second group's
+# Grams once captured (a26 deletes its own directory after refining)
 K2=$GR/keep-15-16-20-21-gen
-while pgrep -f 'scripts/a26\.sh' > /dev/null; do
+until [ -f $A26G2.json ] && { [ -f $M/a26-gen.gguf ] || ! pgrep -f 'scripts/a26\.sh' > /dev/null; }; do
     if [ ! -f $K2/done ] && [ -f $GR/gu-15-16-20-21-gen/done ]; then
         mkdir -p $K2 && ln $GR/gu-15-16-20-21-gen/* $K2/ && step "kept the 15-16-20-21 Grams"
     fi
     sleep 60
 done
 [ -f $GD/done ] && [ -f $BF ] && [ -f $INIT ] && [ -f $A26G2 ] || { step "STOP: Grams, BF16, starting codes or a26's 15-21 file missing"; exit 1; }
-dv_done a26-gen || { step "STOP: a26-gen is not scored on DV"; exit 1; }
 
-for arm in L Lu; do
+for arm in ${ARMS:-Lu}; do  # note 1: Lu first; L only on note 1's condition (ARMS=L)
     out=$R/a28-$arm-6-7-8-12-gen.gguf; extra="--init ldlq"; ok=""
     [ $arm = Lu ] && { extra="--init ldlq --no-gain-guard"; ok="--no-guard-ok"; }
     if [ ! -f $out.ok ]; then
@@ -57,6 +57,8 @@ for arm in L Lu; do
     NAMES=$n sh scripts/dv-score.sh
     rm -f $M/$n.gguf
 done
+while pgrep -f 'scripts/a26\.sh' > /dev/null; do sleep 60; done
+dv_done a26-gen || { step "STOP: a26-gen is not scored on DV"; exit 1; }
 $PY analysis/a28.py > results/a28/a28.md.part && mv results/a28/a28.md.part results/a28/a28.md
 cat results/a28/a28.md
 step "a28 done"
