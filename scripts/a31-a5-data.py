@@ -29,6 +29,7 @@ import json
 import subprocess
 import sys
 import time
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -74,18 +75,32 @@ def search(domain: str) -> dict:
     return save_once(SNAP / f"search-{domain}.json", fetch)
 
 
-def used_repos() -> set[str]:
-    s = {r for v in bd.REPOS.values() for r, _ in v} | {r for v in (a16.CALIB, a16.A2) for x in v.values() for r, _ in x}
-    s |= {r for v in (a18.A3, a18.FALLBACK, a23.DV, a23.FALLBACK, a25.A4, a25.FALLBACK) for x in v.values() for r, _ in x}
-    s |= {r for r, _ in a25.EXCLUDED}
-    return {r.lower() for r in s}
+# Every repository of an earlier set or calibration text, read once here: code() later overwrites a18.A3/FALLBACK.
+USED = sorted({r for v in bd.REPOS.values() for r, _ in v} | {r for v in (a16.CALIB, a16.A2) for x in v.values() for r, _ in x}
+              | {r for v in (a18.A3, a18.FALLBACK, a23.DV, a23.FALLBACK, a25.A4, a25.FALLBACK) for x in v.values() for r, _ in x}
+              | {r for r, _ in a25.EXCLUDED})
+
+
+def repo_ids(names: list[str]) -> dict[str, int | None]:
+    """GitHub repository ids (the API follows renames, so react/react and facebook/react share one); cached in
+    data/raw/battery/a31/repo-ids.json. None: the repository is gone."""
+    path = SNAP / "repo-ids.json"
+    ids = json.loads(path.read_text()) if path.exists() else {}
+    for n in names:
+        if n not in ids:
+            r = subprocess.run(["gh", "api", f"repos/{n}", "--jq", ".id"], capture_output=True, text=True)
+            ids[n] = int(r.stdout) if r.returncode == 0 and r.stdout.strip() else None
+            path.write_text(json.dumps(ids, indent=0), encoding="utf-8")
+    return {n: ids[n] for n in names}
 
 
 def eligible(domain: str) -> list[tuple[str, str]]:
-    used = used_repos()
-    return [(x["full_name"], x["license"]) for x in search(domain)["items"]
+    used = {r.lower() for r in USED} | {str(i) for i in repo_ids(USED).values() if i}
+    cand = [x for x in search(domain)["items"]
             if not x["fork"] and not x["archived"] and not x["mirror_url"] and "mirror" not in (x["description"] or "").lower()
             and x["license"] in OSI_LICENSES and x["full_name"].lower() not in used]
+    ids = repo_ids([x["full_name"] for x in cand])
+    return [(x["full_name"], x["license"]) for x in cand if str(ids[x["full_name"]]) not in used]
 
 
 def allpages(lang: str) -> dict:
@@ -99,7 +114,7 @@ def allpages(lang: str) -> dict:
             out += [[p["pageid"], p["title"]] for p in j["query"]["allpages"]]
             if "continue" not in j:
                 return out
-            cont = f"&apcontinue={j['continue']['apcontinue']}"
+            cont = "&apcontinue=" + urllib.parse.quote(j["continue"]["apcontinue"])
     return save_once(SNAP / f"allpages-{lang}.json", fetch)
 
 
