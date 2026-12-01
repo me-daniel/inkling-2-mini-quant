@@ -1243,3 +1243,9 @@ Why: the release claim is relative to Q8_0, because the BF16 file (52 GB) does n
 - Scorer: `vendor/llama.cpp-nvfp4` (b12600 with patches 0001-0007 and the proposed Metal NVFP4 kernels 0008-0009, which pass every NVFP4 case of test-backend-ops), fully on Metal, P = 3, same settings as A5.
 - Uses, all descriptive (the registered A5 claim stays the Q8_0 one): (1) KL(ref-exact || Q8_0) on DV, how far the old reference sits from the original; (2) A5 rescored for a30-r and UD against ref-exact, with G at the registered weights and per domain, reporting whether the ranking holds. Sanity gate before (2): the ref-exact run gives finite KL on every chunk and Q8_0's KL to it is below the candidates' KL to Q8_0 on DV; otherwise stop and report.
 - Note (same day, ~08:20, before any score with ref-exact beyond a 2-chunk smoke run on DV english: finite, PPL 10.66, 8.9 s per chunk on Metal): use (1) runs on A5 instead of DV, inside the same per-domain pass as use (2), to save a separate DV pass; Q8_0 is scored against ref-exact on A5's 240 chunks. Script `scripts/a32-exact.sh`.
+
+### Amendment 32 result (2026-12-01, 08:50)
+
+- `results/a32/a32.md` (`analysis/a32.py`): against the exact reference (the release's own weights), G(a30-r / UD) on A5 = 0.921 [0.898, 0.945] at the registered weights, 0.922 [0.900, 0.944] at German weight 1. The ranking holds and the gap is slightly larger than against Q8_0 (0.931 [0.909, 0.952]). Per domain: python 0.888, javascript 0.920, german 0.930, english 0.885, math 0.990.
+- Sanity gate passed: finite KL on all 240 chunks for every file; Q8_0's mean KL to the exact reference (0.0023-0.0031 per domain) is 15.5% of a30-r's and 14.4% of UD's.
+- Descriptive; the registered claim stays the Q8_0 one. The card may add that the result holds against the release's exact weights.
