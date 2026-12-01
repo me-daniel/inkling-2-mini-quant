@@ -55,6 +55,10 @@ OSI_LICENSES = {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "MPL
                 "LGPL-3.0", "AGPL-3.0", "Unlicense", "Zlib", "BSL-1.0", "EPL-2.0", "0BSD", "Artistic-2.0"}
 CALIB = ("calib-mix.txt", "calib-mixc.txt", "calib-code.txt", "calib-gen.txt", "calib-wt.txt", "calib-wt1200.txt")
 MAX_SHARED = 0.05
+# Documents a build stopped on (more than MAX_SHARED of their windows shared), skipped by rule; the next in order takes
+# the place (amendment 31 note 3). Source -> what the stopped build printed.
+SKIP = {"en.wikipedia.org/?curid=84809217": "shares 5.7% of its windows with earlier sets, calibration or A5 (build 2)",
+        "en.wikipedia.org/?curid=84809207": "shares 5.7% of its windows with earlier sets, calibration or A5 (build 1)"}
 
 
 def save_once(path: Path, fetch) -> dict:
@@ -100,7 +104,8 @@ def eligible(domain: str) -> list[tuple[str, str]]:
             if not x["fork"] and not x["archived"] and not x["mirror_url"] and "mirror" not in (x["description"] or "").lower()
             and x["license"] in OSI_LICENSES and x["full_name"].lower() not in used]
     ids = repo_ids([x["full_name"] for x in cand])
-    return [(x["full_name"], x["license"]) for x in cand if str(ids[x["full_name"]]) not in used]
+    return [(x["full_name"], x["license"]) for x in cand if str(ids[x["full_name"]]) not in used
+            and f"github.com/{x['full_name']}" not in SKIP]
 
 
 def allpages(lang: str) -> dict:
@@ -128,6 +133,8 @@ def established(lang: str) -> list[tuple[str, dict]]:
     cache.mkdir(parents=True, exist_ok=True)
     out = []
     for pid, title in hash_order(allpages(lang)["items"]):
+        if f"{lang}.wikipedia.org/?curid={pid}" in SKIP:
+            continue
         p = cache / f"{pid}.json"
         if not p.exists():
             p.write_bytes(bd.get(f"{api}?action=query&prop=extracts|revisions&explaintext=1&exsectionformat=plain"
@@ -152,7 +159,8 @@ def english(after: int) -> list[tuple[str, dict]]:
         a25.extend_rc("en", known, ext, path)
     real = a25.candidates
     a25.candidates = lambda lang, a: sorted({i["pageid"]: i for i in known + ext["items"]
-                                            if i.get("newlen", 0) >= 25000 and i["pageid"] > a}.values(), key=lambda i: i["pageid"])
+                                            if i.get("newlen", 0) >= 25000 and i["pageid"] > a
+                                            and f"en.wikipedia.org/?curid={i['pageid']}" not in SKIP}.values(), key=lambda i: i["pageid"])
     try:
         return a25.wiki_after("en", after, N)
     finally:
@@ -164,7 +172,7 @@ def math(prior: list) -> list[tuple[str, dict]]:
     seen, top = {m["source"] for m in prior}, max(m["source"].rsplit("/", 1)[1] for m in prior)
     a18.NDOC = 4 * N
     try:
-        out = [(t, m) for t, m in a18.math_docs() if m["source"] not in seen]
+        out = [(t, m) for t, m in a18.math_docs() if m["source"] not in seen | SKIP.keys()]
     finally:
         a18.NDOC = N
     assert len(out) >= N and all(m["source"].rsplit("/", 1)[1] > top for _, m in out[:N]), "math: too few papers after A4's"
@@ -241,6 +249,8 @@ def main() -> None:
              "Weights in G: " + ", ".join(f"{d} {w}" for d, w in WEIGHT.items()) + ".",
              f"Calibration texts in the overlap check: {', '.join(names)}.", "", "Snapshots (data/raw/battery/a31):", ""]
     lines += [f"- {k}: sha256 {v}" for k, v in snaps.items()] + [""]
+    if SKIP:
+        lines += ["Skipped by the duplicate rule:", ""] + [f"- {k}: {v}" for k, v in SKIP.items()] + [""]
     if notes:
         lines += ["Replacements by rule:", ""] + [f"- {n}" for n in notes] + [""]
     manifest, overlap = {}, {}

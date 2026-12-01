@@ -1213,3 +1213,12 @@ Changes to the registered pilot, all before its data:
 - Reference: Q8_0 logits, as for every earlier set and the last release, instead of BF16 (the owner chose the faster path). The claim reads "closer to the Q8_0 reference than UD". Q8_0's own KL against BF16 on 8 DV chunks (`scripts/q8-drift.sh`, 2 chunks in each of english, python, german, math) is reported beside it as context.
 - Files: a30-r and UD only, each scored once; a25-c1 is not scored on A5.
 - Repository snapshots: one saved GitHub search per language (top 100 by stars). Python's was saved at 03:16 by an interrupted dry run of the builder, before this note; no A5 document existed then. A duplicate (more than 5% of 13-token windows shared) stops the build; the stopped document is then skipped and the next in order takes its place, and the report lists it.
+
+### Amendment 31, note 4: A5 built (2026-12-01, ~05:00, before any file is scored on it)
+
+- `results/a31/A5-data.md`, `results/a31/A5-manifest.json` (built by `scripts/a31-a5-data.py`): five domains x 12 documents x 4,096 tokens, file hashes there. Overlap with calibration texts at most 0.039%, with earlier sets of the domain at most 0.211% (math).
+- Reuse is checked by GitHub repository id (renames such as react/react = facebook/react caught), not only by name.
+- Duplicate rule: two builds stopped on English Wikipedia lists of one series ("List of Hong Kong national security cases in 2020" and "... in 2021", 5.7% of windows shared with another A5 article); both were skipped by the rule and the next articles took their places (`SKIP` in the builder).
+- The report's "fetch failed (56)" replacements (13 repositories) are all repositories without a commit before 2023 (first commits 2023-09 to 2026-06, checked in the clones), so their pre-2023 tarball does not exist: the registered failure, labelled badly by the builder.
+- Files for scoring: a30-r sha256 e4cd4125...f1c1, 11,658,506,368 bytes; UD-IQ3_XXS sha256 fd9cceda...1657, 11,663,310,784 bytes, equal to the Hub's LFS hash. Scorer: `scripts/a31-a5-score.sh` (checks both before scoring).
+- The 16-bit drift check (`scripts/q8-drift.sh`) gave NaN for every chunk on the CPU (BF16 file, -ngl 0; `--chunks` was ignored with a stored base, so it ran all 48) and was stopped. The owner dropped it for this release; the release claim is relative to Q8_0.
