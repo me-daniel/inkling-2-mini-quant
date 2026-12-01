@@ -1227,3 +1227,10 @@ Changes to the registered pilot, all before its data:
 
 - `results/a31/a31.md` (`analysis/a31.py`): G(a30-r / UD-IQ3_XXS) = 0.931 [0.909, 0.952] at the registered weights (german 1/2). The registered rule (G <= 0.97 and upper bound < 1) is met: a30-r is closer to the Q8_0 reference than UD on A5. At German weight 1: 0.931 [0.911, 0.951], same outcome. No chunk dropped.
 - Per domain (a30-r / UD): python 0.876, javascript 0.940, german 0.938, english 0.895, math 1.013. Math is a tie or slightly worse, as on A4 (1.011).
+
+### Record: release checkpoint v1.3 (2026-12-01, ~07:40, the owner: "save this as checkpoint for release today")
+
+- Release candidate frozen: a30-r, 11,658,506,368 bytes, sha256 e4cd4125f91afbbfdbb8bde92cb70bde89258ebb32bceaa3e84548c8dba9f1c1 (`results/a30/sha256.txt`), 4,804,416 bytes under UD-IQ3_XXS.
+- Evidence: A5 (confirmatory) G(a30-r / UD) = 0.931 [0.909, 0.952], rule met (`results/a31/a31.md`); A4 0.939 [0.914, 0.964] (`results/a30/a4.md`); DV 0.937 [0.919, 0.956] (`results/a30/a30.md`); stability battery passes against the Q8_0 reference (`results/a31/stability-gate.txt`).
+- Card facts the owner adds by hand: reference is Q8_0; German established articles at weight 1/2 (same outcome at weight 1); calibration includes WikiText-2 train, Python and Rust; the file keeps 20 NVFP4 expert downs (layers 0-19) like UD, so the all-Metal advantage over UD no longer holds (Metal runs NVFP4 from llama.cpp b12672; not measured here).
+- Proposed Hub name: `Inkling-2-Mini-Metal-11.7G-IQ3_XXS.gguf`, next to the existing files. Upload waits for the owner's go; Git tag v1.3-rc marks this commit.
