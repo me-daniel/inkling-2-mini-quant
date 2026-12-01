@@ -1222,3 +1222,8 @@ Changes to the registered pilot, all before its data:
 - The report's "fetch failed (56)" replacements (13 repositories) are all repositories without a commit before 2023 (first commits 2023-09 to 2026-06, checked in the clones), so their pre-2023 tarball does not exist: the registered failure, labelled badly by the builder.
 - Files for scoring: a30-r sha256 e4cd4125...f1c1, 11,658,506,368 bytes; UD-IQ3_XXS sha256 fd9cceda...1657, 11,663,310,784 bytes, equal to the Hub's LFS hash. Scorer: `scripts/a31-a5-score.sh` (checks both before scoring).
 - The 16-bit drift check (`scripts/q8-drift.sh`) gave NaN for every chunk on the CPU (BF16 file, -ngl 0; `--chunks` was ignored with a stored base, so it ran all 48) and was stopped. The owner dropped it for this release; the release claim is relative to Q8_0.
+
+### Amendment 31 result: A5 (2026-12-01, 06:39)
+
+- `results/a31/a31.md` (`analysis/a31.py`): G(a30-r / UD-IQ3_XXS) = 0.931 [0.909, 0.952] at the registered weights (german 1/2). The registered rule (G <= 0.97 and upper bound < 1) is met: a30-r is closer to the Q8_0 reference than UD on A5. At German weight 1: 0.931 [0.911, 0.951], same outcome. No chunk dropped.
+- Per domain (a30-r / UD): python 0.876, javascript 0.940, german 0.938, english 0.895, math 1.013. Math is a tie or slightly worse, as on A4 (1.011).
