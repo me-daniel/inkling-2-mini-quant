@@ -18,6 +18,7 @@ usage); resumes on an existing file.
 
 import gzip
 import json
+import os
 import subprocess
 import sys
 import time
@@ -95,7 +96,8 @@ def main() -> None:
     name, model = sys.argv[1], sys.argv[2]
     out_path = ROOT / f"results/battery/B-{name}.jsonl"
     done = {json.loads(x)["id"] for x in out_path.read_text().splitlines()} if out_path.exists() else set()
-    todo = [it for it in items() if it["id"] not in done]
+    only = os.environ.get("BTASKS")  # e.g. "B2": run only these tasks (diagnostics)
+    todo = [it for it in items() if it["id"] not in done and (not only or it["task"] in only.split(","))]
     if not todo:
         return
     log = open(ROOT / f"logs/battery-B-{name}-server.log", "a")

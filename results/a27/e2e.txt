@@ -1,0 +1,28 @@
+- visits directory holds exactly blk.6.ffn_gate_up_exps.weight, 12 files at their exact sizes: yes
+- pooled files at their exact sizes: yes
+- trace parses to its end (32 records, top-8, width 2304): yes
+- every matched call follows its own execution marker: yes
+- 8 executions with ids 0..7: yes
+- every execution has exactly the calls with slots [6, 24, 36]: yes
+- tokens over all executions 4096 (expected 4096): yes
+- every call runs on its execution's token count: yes
+- the capture's visit equals the slot rank: yes
+- every token has 8 distinct in-range experts on every visit: yes
+- token identity: nearest visit-1 row is the same token for 66.8%-92.8% of tokens (chance 0.20%): yes
+- per-visit counts rebuilt from the trace equal the files: yes
+- pair counts rebuilt from the trace equal the files (labels 12, 13, 23): yes
+- counts of the three visits sum to the pooled counts: yes
+- routes per visit [32768, 32768, 32768] (expected 32768): yes
+- all 128 experts' visit and cross Grams rebuilt in float64 match the files (max rel error 1.30e-06): yes
+- experts without routes have all-zero blocks: yes
+- visit Grams sum to the pooled Gram (max rel error 1.15e-06): yes
+- cross Grams symmetric (max rel asymmetry 0.00e+00): yes
+- Cauchy-Schwarz on 8 random vectors per expert and pair: yes
+
+weight blk.6.ffn_gate_up_exps.weight: 128 experts, width 2304, pooled rows 98,304, 8 executions, 4096 tokens
+- visits 1 and 2: 51.6% of rows meet the same expert on both (uniform random routing: 6.2%); trace coupling median 0.260
+- visits 1 and 3: 42.6% of rows meet the same expert on both (uniform random routing: 6.2%); trace coupling median 0.197
+- visits 2 and 3: 55.1% of rows meet the same expert on both (uniform random routing: 6.2%); trace coupling median 0.411
+- predicted tied-noise ratio at equal weights, isotropic noise: 1 + 2 sum tr C / sum tr G = 1.636 (descriptive; measured 1.14 [1.12, 1.16] used whole-model noise on all loop layers)
+e2e check: OK
+exit 0

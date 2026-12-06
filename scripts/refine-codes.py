@@ -46,7 +46,7 @@ Processing order: groups by ascending input column (block 0 group 0, 1, ..., the
 parallel; experts in ascending index. A sweep visits every group once; R and J are recomputed from E at each
 sweep start; sweeps repeat until (J_before - J_after) / J_before < 1e-4 or 4 sweeps (J under H).
 
-Outputs: a GGUF holding only blk.L.ffn_gate_up_exps.weight for the given layers (type, shape and byte layout as in
+Outputs: a GGUF holding only blk.L.ffn_<kind>_exps.weight (--kind gate_up or down) for the given layers (type, shape and byte layout as in
 --quant; written to a per-process .part, then renamed) and a JSON log next to it, both carrying the same run id (the
 GGUF as refine.run_id), so a log is attributed to a file only when they match (per layer and expert: J under H and under G,
 J / tr(W H W^T) as relreg_*, J_G / tr(W G W^T) as rel_*, null where the denominator is not > 0 (Astra review point 2),
@@ -80,16 +80,27 @@ POPC = np.array([bin(i).count("1") for i in range(256)], dtype=np.uint8)
 
 
 class Fmt:
-    def __init__(self, qtype, k, bsize, cls):
-        cls.init_grid()
-        self.qtype, self.k, self.bsize = qtype, k, bsize
-        self.gpb = QK_K // k  # groups per block
-        self.grid = np.ascontiguousarray(cls.grid.reshape(-1, k), dtype=np.float32)  # [n_grid, k], unsigned
-        self.levels = np.array(cls.grid_map, dtype=np.float32)
-        assert gq.GGML_QUANT_SIZES[qtype] == (QK_K, bsize)
+    def __init__(self, qtype, k, bsize, cls, qk=QK_K, grid=None):
+        self.qtype, self.k, self.bsize, self.qk = qtype, k, bsize, qk
+        self.gpb = qk // k  # groups per block
+        if grid is None:
+            cls.init_grid()
+            grid, levels = cls.grid, cls.grid_map
+        else:
+            levels = np.unique(grid)
+        self.grid = np.ascontiguousarray(np.reshape(grid, (-1, k)), dtype=np.float32)  # [n_grid, k], unsigned
+        self.levels = np.array(levels, dtype=np.float32)
+        assert gq.GGML_QUANT_SIZES[qtype] == (qk, bsize)
 
 
-FMTS = {Q.IQ2_S: Fmt(Q.IQ2_S, 8, 82, gq.IQ2_S), Q.IQ3_XXS: Fmt(Q.IQ3_XXS, 4, 98, gq.IQ3_XXS)}
+FMTS = {Q.IQ2_S: Fmt(Q.IQ2_S, 8, 82, gq.IQ2_S), Q.IQ3_XXS: Fmt(Q.IQ3_XXS, 4, 98, gq.IQ3_XXS),
+        Q.IQ2_XXS: Fmt(Q.IQ2_XXS, 8, 66, gq.IQ2_XXS), Q.IQ2_XS: Fmt(Q.IQ2_XS, 8, 74, gq.IQ2_XS),
+        Q.IQ1_S: Fmt(Q.IQ1_S, 8, 50, gq.IQ1_S),
+        Q.Q2_0: Fmt(Q.Q2_0, 1, 18, None, qk=64, grid=[[-1.0], [0.0], [1.0], [2.0]])}  # value d * (q - 1), q = idx
+SMALL = (Q.IQ1_S, Q.Q2_0)  # no signs, every grid ranked (_pick_small)
+IQ2X = (Q.IQ2_XXS, Q.IQ2_XS)  # 8 values per grid index, 7 stored sign bits, the 8th sets even parity per group
+EVEN8 = np.array([[(p >> i) & 1 for i in range(8)] for p in range(256) if bin(p).count("1") % 2 == 0], dtype=bool)
+TOPK = 16  # grids kept per sign proposal before the exhaustive sign search (amendment 33)
 
 
 def _aux(b: np.ndarray) -> np.ndarray:
@@ -112,6 +123,32 @@ def fields(f: Fmt, raw: np.ndarray):
         s = (sc[..., g // 4] >> (4 * ((g % 4) // 2)).astype(np.uint8)) & 0x0F  # uint8
         db = d * (np.float32(0.5) + s) * np.float32(0.25)
         neg = ((sg[..., None] >> np.arange(8, dtype=np.uint8)) & 1).astype(bool)
+    elif f.qtype in IQ2X:
+        if f.qtype == Q.IQ2_XXS:  # per 32 values: 4 grid bytes, then a uint32 of 4 x 7 sign bits and the scale nibble
+            w2 = b[..., 2:66].copy().view(np.uint32).reshape(rows, nb, 8, 2)
+            idx = w2[..., 0].copy().view(np.uint8).reshape(rows, nb, 32).astype(np.int64)
+            a = w2[..., 1][..., g // 4]
+            db = d * (np.float32(0.5) + (a >> 28).astype(np.float32)) * np.float32(0.25)
+            sidx = (a >> (7 * (g % 4)).astype(np.uint32)) & 127
+        else:  # IQ2_XS: per group a uint16 of 9-bit grid index and 7 sign bits; scale nibbles per 16 values
+            qs = b[..., 2:66].copy().view(np.uint16).reshape(rows, nb, 32)
+            idx = (qs & 511).astype(np.int64)
+            s = (b[..., 66:74][..., g // 4] >> (4 * ((g // 2) % 2)).astype(np.uint8)) & 0x0F
+            db = d * (np.float32(0.5) + s) * np.float32(0.25)
+            sidx = (qs >> 9).astype(np.uint32)
+        byte = KSIGNS[sidx]
+        neg = ((byte[..., None] >> np.arange(8, dtype=np.uint8)) & 1).astype(bool)
+    elif f.qtype == Q.Q2_0:  # 64 values per block: fp16 d, then 16 bytes of 2-bit codes, value d * (q - 1)
+        q = (b[..., 2:18, None] >> np.array([0, 2, 4, 6], dtype=np.uint8)) & 3
+        idx = q.reshape(rows, nb, 64).astype(np.int64)
+        db = np.broadcast_to(d, (rows, nb, 64))
+        neg = np.zeros((rows, nb, 64, 1), dtype=bool)
+    elif f.qtype == Q.IQ1_S:  # 32 low index bytes; per 32 values a uint16: 4 x 3 high index bits, 3-bit scale, delta sign
+        qh = b[..., 34:50].copy().view(np.uint16).reshape(rows, nb, 8)
+        a = qh[..., g // 4]
+        idx = b[..., 2:34].astype(np.int64) | (((a >> (3 * (g % 4)).astype(np.uint16)) & 7).astype(np.int64) << 8)
+        db = d * (2 * ((a >> 12) & 7) + 1)  # float32 * uint16, as gguf-py
+        neg = np.zeros((rows, nb, f.gpb, f.k), dtype=bool)  # no sign bits; the delta is in offsets()
     else:
         idx = b[..., 2:66].astype(np.int64)
         aux = _aux(b)  # [rows, nb, 8]
@@ -123,14 +160,33 @@ def fields(f: Fmt, raw: np.ndarray):
     return db.reshape(rows, -1), idx.reshape(rows, -1), neg.reshape(rows, -1, f.k)
 
 
-def values(f: Fmt, db: np.ndarray, idx: np.ndarray, neg: np.ndarray) -> np.ndarray:
-    """Dequantized float32 values [rows, ngroups * k], same operation order as gguf-py: db * grid * sign."""
+def offsets(f: Fmt, raw: np.ndarray):
+    """IQ1_S only: the delta (+-0.125) added to every grid value, float32 [rows, ngroups], from the sign bit of each
+    32-value word; None for the other types. Refinement keeps it fixed (it sits with the scale bits)."""
+    if f.qtype != Q.IQ1_S:
+        return None
+    b = raw.reshape(raw.shape[0], -1, f.bsize)
+    qh = b[..., 34:50].copy().view(np.uint16).reshape(raw.shape[0], -1, 8)
+    dl = np.where((qh & np.uint16(0x8000)) == 0, np.float32(0.125), np.float32(-0.125))
+    return np.repeat(dl, 4, axis=2).reshape(raw.shape[0], -1)
+
+
+def gvals(f: Fmt, db, idx, neg, off=None) -> np.ndarray:
+    """float32 values of groups: db [..], idx [..], neg [.., k], off [..] or None; gguf-py's operation order
+    (db * grid * sign; IQ1_S: db * (grid + delta))."""
     sign = np.where(neg, np.float32(-1), np.float32(1))
-    return (db[..., None] * f.grid[idx] * sign).reshape(db.shape[0], -1)
+    if off is None:
+        return db[..., None] * f.grid[idx] * sign
+    return db[..., None] * (f.grid[idx] + off[..., None]) * sign
+
+
+def values(f: Fmt, db: np.ndarray, idx: np.ndarray, neg: np.ndarray, off=None) -> np.ndarray:
+    """Dequantized float32 values [rows, ngroups * k], same operation order as gguf-py."""
+    return gvals(f, db, idx, neg, off).reshape(db.shape[0], -1)
 
 
 def decode(f: Fmt, raw: np.ndarray) -> np.ndarray:
-    return values(f, *fields(f, raw))
+    return values(f, *fields(f, raw), off=offsets(f, raw))
 
 
 def set_group(f: Fmt, raw: np.ndarray, rows: np.ndarray, gi: int, idx: np.ndarray, neg: np.ndarray) -> None:
@@ -147,6 +203,45 @@ def set_group(f: Fmt, raw: np.ndarray, rows: np.ndarray, gi: int, idx: np.ndarra
         raw[rows, o + 34 + g] = bits
         q, sh = o + 66 + g // 4, 2 * (g % 4)
         raw[rows, q] = (raw[rows, q] & np.uint8(~(3 << sh) & 0xFF)) | (((idx >> 8) & 3) << sh).astype(np.uint8)
+    elif f.qtype in IQ2X:
+        if np.any(POPC[bits] % 2):
+            raise ValueError(f"{f.qtype.name} sign group with an odd number of minus signs is not representable")
+        s7 = (bits & 127).astype(np.uint32)
+        if f.qtype == Q.IQ2_XXS:
+            if np.any((idx < 0) | (idx >= 256)):
+                raise ValueError("IQ2_XXS grid index out of range")
+            sb, l = divmod(g, 4)
+            raw[rows, o + 2 + 8 * sb + l] = idx.astype(np.uint8)
+            w = o + 2 + 8 * sb + 4
+            s = raw[rows, w:w + 4].astype(np.uint32)
+            aux = s[:, 0] | (s[:, 1] << 8) | (s[:, 2] << 16) | (s[:, 3] << 24)
+            aux = (aux & np.uint32(~(127 << (7 * l)) & 0xFFFFFFFF)) | (s7 << np.uint32(7 * l))
+            for i in range(4):
+                raw[rows, w + i] = ((aux >> np.uint32(8 * i)) & 0xFF).astype(np.uint8)
+        else:
+            if np.any((idx < 0) | (idx >= 512)):
+                raise ValueError("IQ2_XS grid index out of range")
+            v = idx.astype(np.uint32) | (s7 << np.uint32(9))
+            raw[rows, o + 2 + 2 * g] = (v & 0xFF).astype(np.uint8)
+            raw[rows, o + 3 + 2 * g] = ((v >> 8) & 0xFF).astype(np.uint8)
+    elif f.qtype == Q.Q2_0:
+        if np.any(bits):
+            raise ValueError("Q2_0 has no sign bits")
+        if np.any((idx < 0) | (idx >= 4)):
+            raise ValueError("Q2_0 code out of range")
+        q, sh = o + 2 + g // 4, 2 * (g % 4)
+        raw[rows, q] = (raw[rows, q] & np.uint8(~(3 << sh) & 0xFF)) | (idx.astype(np.uint8) << np.uint8(sh))
+    elif f.qtype == Q.IQ1_S:
+        if np.any(bits):
+            raise ValueError("IQ1_S has no sign bits")
+        if np.any((idx < 0) | (idx >= 2048)):
+            raise ValueError("IQ1_S grid index out of range")
+        raw[rows, o + 2 + g] = (idx & 0xFF).astype(np.uint8)
+        q, sh = o + 34 + 2 * (g // 4), 3 * (g % 4)
+        word = raw[rows, q].astype(np.uint16) | (raw[rows, q + 1].astype(np.uint16) << 8)
+        word = (word & np.uint16(~(7 << sh) & 0xFFFF)) | (((idx >> 8) & 7).astype(np.uint16) << np.uint16(sh))
+        raw[rows, q] = (word & 0xFF).astype(np.uint8)
+        raw[rows, q + 1] = (word >> 8).astype(np.uint8)
     else:
         if np.any((idx < 0) | (idx >= 256)):
             raise ValueError("IQ3_XXS grid index out of range")
@@ -170,6 +265,14 @@ def fixed_bits_mask(f: Fmt, row_bytes: int) -> np.ndarray:
     m[:, :2] = 0xFF
     if f.qtype == Q.IQ2_S:
         m[:, 74:82] = 0xFF
+    elif f.qtype == Q.IQ2_XXS:
+        m[:, 2 + 8 * np.arange(8) + 7] = 0xF0  # top nibble of each sub-block's sign word = the scale
+    elif f.qtype == Q.IQ2_XS:
+        m[:, 66:74] = 0xFF
+    elif f.qtype == Q.Q2_0:
+        pass  # only d
+    elif f.qtype == Q.IQ1_S:
+        m[:, 35:50:2] = 0xF0  # bits 12-15 of each little-endian qh word: the 3-bit scale and the delta sign
     else:
         m[:, 66 + 3:98:4] = 0xF0  # top 4 bits of each little-endian uint32 = the sub-block scale
     return m.reshape(-1)
@@ -179,7 +282,8 @@ def validate(f: Fmt, raw: np.ndarray, ref: np.ndarray | None = None) -> None:
     """Every group decodes to a representable code: gguf-py's dequantize equals our decode bit for bit, every value
     is finite and equals db * level * (+-1) for a level of the grid map, and IQ3_XXS sign words have even parity."""
     db, idx, neg = fields(f, raw)
-    mine = values(f, db, idx, neg)
+    off = offsets(f, raw)
+    mine = values(f, db, idx, neg, off)
     theirs = dequantize(raw, f.qtype).reshape(mine.shape)
     if not np.array_equal(mine.view(np.uint32), theirs.astype(np.float32).view(np.uint32)):
         raise AssertionError("decode differs from gguf-py dequantize")
@@ -188,13 +292,18 @@ def validate(f: Fmt, raw: np.ndarray, ref: np.ndarray | None = None) -> None:
     if not np.all(np.isfinite(mine)):
         raise AssertionError("non-finite values")
     lv = np.abs(mine).reshape(*db.shape, f.k)
-    cand = np.abs(db)[..., None, None] * f.levels  # [rows, ngroups, 1, n_levels]; |d|, as a negative fp16 d is legal
+    if off is None:
+        cand = np.abs(db)[..., None, None] * f.levels  # [rows, ngroups, 1, n_levels]; |d|, as a negative fp16 d is legal
+    else:  # IQ1_S: db * (level + delta)
+        cand = np.abs(db[..., None, None] * (f.levels + off[..., None, None]))
     if not np.all(np.any(lv[..., None] == cand, axis=-1)):
         raise AssertionError("a value is not db * level")
     if f.qtype == Q.IQ3_XXS:
         word = neg.reshape(neg.shape[0], -1, 2 * f.k).sum(axis=2)
         if np.any(word % 2):
             raise AssertionError("odd sign parity")
+    if f.qtype in IQ2X and np.any(neg.sum(axis=-1) % 2):
+        raise AssertionError("odd sign parity")
 
 
 def _feasible(score, lin_u, thr):
@@ -316,11 +425,142 @@ def _pick_iq3xxs_(f, Gb, Rg, cur, db, neg_partner, uw, thr):
     return cidx, cneg
 
 
+def _parity_fix(neg, cost):
+    """In rows with an odd count of minus signs, flip the sign whose cost is smallest (even parity is required)."""
+    neg = np.array(neg, dtype=bool)
+    r = np.nonzero(neg.sum(axis=1) % 2 == 1)[0]
+    if len(r):
+        neg[r, np.argmin(cost[r], axis=1)] ^= True
+    return neg
+
+
+def _pick_iq2x(f, Gb, Rg, cur, db, neg_cur, ridge, uw=None, thr=None, topk=TOPK):
+    with np.errstate(all="ignore"):
+        return _pick_iq2x_(f, Gb, Rg, cur, db, neg_cur, ridge, uw, thr, topk)
+
+
+def _pick_iq2x_(f, Gb, Rg, cur, db, neg_cur, ridge, uw, thr, topk):
+    """IQ2_XXS / IQ2_XS (amendment 33). 32768 or 65536 codes per group are too many to rank for every row, so:
+    (1) three sign proposals, each made even: the target sign(cur + delta*), the separable sign rule (as IQ2_S), and
+    the current signs; under each, all grids are ranked and the best topk kept; (2) every kept grid with all 128
+    even sign patterns is ranked exactly; (3) with the winner's signs, all grids are ranked once more, and a new best
+    grid is tried with all 128 sign patterns. Ranking: dJ(v) = v Gb v + 2 v.b + const, b = Rg - cur Gb, v = db *
+    grid * sign. With uw/thr only candidates with v . uw >= thr are ranked (the output-gain guard)."""
+    n = len(cur)
+    G = f.grid.astype(np.float64)
+    sg = np.where(EVEN8, -1.0, 1.0)  # [128, 8]
+    iu, ju = np.triu_indices(8)
+    gv = Gb[iu, ju] * np.where(iu == ju, 1.0, 2.0)
+    P = G[:, iu] * G[:, ju]  # [n_grid, 36]
+    B = np.hstack([P, G])
+    b = Rg - cur @ Gb
+    d = db.astype(np.float64)
+    try:
+        delta = -np.linalg.solve(Gb + ridge * np.eye(8), Rg.T).T
+    except np.linalg.LinAlgError:
+        delta = -np.linalg.lstsq(Gb + ridge * np.eye(8), Rg.T, rcond=None)[0].T
+    tgt = cur + delta
+    lin = d[:, None] * (Rg - np.diag(Gb) * cur)
+    negd = (d < 0)[:, None]  # a stored minus sign flips the value only where d > 0 (Sol 2026-12-03 point 4)
+    props = [_parity_fix(np.where(tgt == 0, neg_cur, (tgt < 0) ^ negd), np.abs(tgt)),
+             _parity_fix(np.where(lin == 0, neg_cur, lin > 0), np.abs(lin)),
+             np.asarray(neg_cur, dtype=bool)]
+    topk = max(1, min(int(topk), G.shape[0]))
+    rows = np.arange(n)
+    B32 = B.astype(np.float32)
+
+    def all_grids(neg, guard=True):  # [n, n_grid] float32 ranking scores with fixed signs (a shortlist only)
+        sig = np.where(neg, -1.0, 1.0)
+        A = np.hstack([d[:, None] ** 2 * gv * sig[:, iu] * sig[:, ju], 2 * d[:, None] * sig * b]).astype(np.float32)
+        sc = A @ B32.T
+        if guard and thr is not None:  # feasibility in float64 (Sol point 2)
+            sc = np.where((d[:, None] * sig * uw) @ G.T >= thr[:, None], sc, np.float32(np.inf))
+        return sc
+
+    # step (2) ranks in float32 for speed; the best few float32 candidates are then scored exactly in float64
+    # (Sol point 3), and refine() / ldlq_rows() check the winner exactly once more
+    f32 = np.float32
+    Qtab = ((P * gv) @ (sg[:, iu] * sg[:, ju]).T).astype(f32)  # [n_grid, 128]: (grid*sign) Gb (grid*sign)
+    G32, sg32, b32, d32 = G.astype(f32), sg.astype(f32), b.astype(f32), d.astype(f32)
+
+    def signs_of(T):  # T [n, K] grid indices -> float32 scores [n, K, 128], guard in float64
+        sc = d32[:, None, None] ** 2 * Qtab[T] + 2 * d32[:, None, None] * ((b32[:, None, :] * G32[T]) @ sg32.T)
+        if thr is not None:
+            lu = d[:, None, None] * ((uw[:, None, :] * G[T]) @ sg.T)
+            sc = np.where(lu >= thr[:, None, None], sc, np.float32(np.inf))
+        return sc
+
+    def exact(gi, si):  # gi, si [n, m] grid and sign-pattern indices -> float64 scores [n, m], guard applied
+        v = d[:, None, None] * G[gi] * sg[si]
+        sc = np.einsum("rmi,ij,rmj->rm", v, Gb, v) + 2 * np.einsum("rmi,ri->rm", v, b)
+        if thr is not None:
+            sc = np.where(np.einsum("rmi,ri->rm", v, uw) >= thr[:, None], sc, np.inf)
+        return sc
+
+    def best_of(T, m):  # the m best float32 candidates over grids T, rescored exactly -> (grid, pattern, score)
+        sc = signs_of(T).reshape(n, -1)
+        m = min(m, sc.shape[1])
+        top = np.argpartition(sc, m - 1, axis=1)[:, :m] if m < sc.shape[1] else np.tile(np.arange(sc.shape[1]), (n, 1))
+        gi, si = T[rows[:, None], top // 128], top % 128
+        ex = exact(gi, si)
+        k = np.argmin(ex, axis=1)
+        return gi[rows, k], si[rows, k], ex[rows, k]
+
+    # grids are shortlisted without the guard (a grid infeasible under one sign proposal can be feasible under
+    # another of its 128 patterns, which step (2) ranks with the guard) and, when guarded, also with it
+    guards = (False, True) if thr is not None else (False,)
+    T = np.hstack([np.argpartition(all_grids(p, gd), topk - 1, axis=1)[:, :topk] if topk < G.shape[0]
+                   else np.tile(np.arange(G.shape[0]), (n, 1)) for p in props for gd in guards])
+    ci, si, best = best_of(T, 4)
+    for _ in range(2):  # step (3), twice
+        T2 = np.stack([np.argmin(all_grids(EVEN8[si], gd), axis=1) for gd in guards], axis=1)
+        g2, s2, e2 = best_of(T2, 4)
+        better = e2 < best
+        ci, si, best = np.where(better, g2, ci), np.where(better, s2, si), np.where(better, e2, best)
+    return ci, EVEN8[si].copy()
+
+
+def _pick_small(f, Gb, Rg, cur, db, off=None, uw=None, thr=None, m=4):
+    """IQ1_S (amendment 33 path check, item 5) and Q2_0 (off None, k = 1): all grids ranked in float64, with d, the
+    scale and the IQ1_S delta of the group fixed. v = db * (grid + o); dJ(v) = v Gb v + 2 v.b + const, b = Rg - cur Gb, expanded so that the
+    per-grid terms are shared by all rows. The m best are then rescored exactly from their float32 values, and with
+    uw/thr only candidates with v . uw >= thr (direct dot product) can win; the ranking applies the guard with a
+    relative slack of 1e-9 so that boundary cases reach the exact check (Sol 2026-12-04 points 2 and 3)."""
+    with np.errstate(all="ignore"):
+        n = len(cur)
+        G = f.grid.astype(np.float64)
+        if off is None:
+            off = np.zeros(len(cur), dtype=np.float32)
+        d, o = db.astype(np.float64), off.astype(np.float64)
+        b = Rg - cur @ Gb
+        Qg = np.einsum("gi,ij,gj->g", G, Gb, G)
+        Lg = G @ Gb.sum(axis=1)
+        score = (d * d)[:, None] * (Qg[None] + 2 * o[:, None] * Lg[None]) + 2 * d[:, None] * (b @ G.T)
+        if thr is not None:
+            lu = d[:, None] * (uw @ G.T + (o * uw.sum(axis=1))[:, None])
+            score = np.where(lu >= (thr - 1e-9 * np.abs(thr))[:, None], score, np.inf)
+        m = min(m, G.shape[0])
+        top = np.argpartition(score, m - 1, axis=1)[:, :m]  # [n, m]
+        v = gvals(f, np.repeat(db[:, None], m, 1), top, np.zeros((n, m, f.k), dtype=bool),
+                  np.repeat(off[:, None], m, 1) if f.qtype == Q.IQ1_S else None).astype(np.float64)
+        dd = v - cur[:, None, :]
+        ex = 2 * np.einsum("rmi,ri->rm", dd, Rg) + np.einsum("rmi,ij,rmj->rm", dd, Gb, dd)
+        ex = np.where(np.isfinite(np.take_along_axis(score, top, 1)), ex, np.inf)
+        if thr is not None:  # the form of refine's final check, which decides: gch + dd.uw >= -slack
+            gch = np.einsum("ri,ri->r", cur, uw) - thr
+            dn = np.einsum("rmi,ri->rm", dd, uw)
+            ex = np.where(gch[:, None] + dn >= -1e-12 * (np.abs(gch)[:, None] + np.abs(dn)), ex, np.inf)
+        k = np.argmin(ex, axis=1)
+        return top[np.arange(n), k], np.zeros((n, f.k), dtype=bool)
+
+
 # ---- scale step (amendment 20, --scales) --------------------------------------------------------------------------
 # value = ((d * (0.5 + s) * c) * grid) * sign in float32, c = 0.25 (IQ2_S, s per 16 values) or 0.5 (IQ3_XXS, s per
 # 32 values, the top nibble of each aux word). The step changes only s nibbles and fp16 d, never codes or signs.
 
 def _sub_len(f: Fmt) -> int:
+    if f.qtype in IQ2X or f.qtype in SMALL:
+        raise NotImplementedError(f"--scales is not implemented for {f.qtype.name}")
     return 16 if f.qtype == Q.IQ2_S else 32
 
 
@@ -441,7 +681,8 @@ def refine(f: Fmt, raw: np.ndarray, w: np.ndarray, g: np.ndarray, max_sweeps: in
     Returns (new raw, new values float32, list of per-sweep dicts)."""
     raw = raw.copy()
     db, idx, neg = fields(f, raw)
-    dq = values(f, db, idx, neg)
+    off = offsets(f, raw)  # IQ1_S delta, fixed
+    dq = values(f, db, idx, neg, off)
     w64 = w.astype(np.float64)
     E = dq.astype(np.float64) - w64
     with np.errstate(all="ignore"):
@@ -471,15 +712,19 @@ def refine(f: Fmt, raw: np.ndarray, w: np.ndarray, g: np.ndarray, max_sweeps: in
                 if f.qtype == Q.IQ2_S:
                     ci, cn = _pick_iq2s(f, Gb, Rg, cur, db[:, gi], neg[:, gi], ridge, uw, thr)
                     cn = _polish_iq2s(f, Gb, Rg, cur, db[:, gi], ci, cn, uw, thr)
+                elif f.qtype in IQ2X:
+                    ci, cn = _pick_iq2x(f, Gb, Rg, cur, db[:, gi], neg[:, gi], ridge, uw, thr)
+                elif f.qtype in SMALL:
+                    ci, cn = _pick_small(f, Gb, Rg, cur, db[:, gi], None if off is None else off[:, gi], uw, thr)
                 else:
                     ci, cn = _pick_iq3xxs(f, Gb, Rg, cur, db[:, gi], neg[:, gi ^ 1], uw, thr)
-                v = db[:, gi, None] * f.grid[ci] * np.where(cn, np.float32(-1), np.float32(1))  # float32, as decode
+                v = gvals(f, db[:, gi], ci, cn, None if off is None else off[:, gi])  # float32, as decode
                 dd = v.astype(np.float64) - cur
                 dj = 2 * np.sum(dd * Rg, axis=1) + np.einsum("ri,ri->r", dd @ Gb, dd)
                 dnum = np.einsum("ri,ri->r", dd, uw)
             ok = dj < 0
-            if gain_guard:
-                keep = gch + dnum >= 0
+            if gain_guard:  # slack 1e-12 of the two terms' size, for rounding at the floor (Sol 4 Dec point 5); a real
+                keep = gch + dnum >= -1e-12 * (np.abs(gch) + np.abs(dnum))  # drop from a zero change still fails (Astra 3)
                 blocked += int(np.sum(ok & ~keep))
                 ok &= keep
             a = np.nonzero(ok)[0]
@@ -540,7 +785,8 @@ def ldlq_start(f: Fmt, raw: np.ndarray, w: np.ndarray, h: np.ndarray, ridge_rel:
     Returns new raw: every group's code chosen in one error-feedback pass; d and scale bits unchanged."""
     raw = raw.copy()
     db, idx, neg = fields(f, raw)
-    dq = values(f, db, idx, neg)
+    off = offsets(f, raw)
+    dq = values(f, db, idx, neg, off)
     w64 = w.astype(np.float64)
     u = upper_factor(h, ridge_rel)
     k, ngroups = f.k, db.shape[1]
@@ -556,9 +802,13 @@ def ldlq_start(f: Fmt, raw: np.ndarray, w: np.ndarray, h: np.ndarray, ridge_rel:
             if f.qtype == Q.IQ2_S:
                 ci, cn = _pick_iq2s(f, gb, rg, cur, db[:, gi], neg[:, gi], ridge)
                 cn = _polish_iq2s(f, gb, rg, cur, db[:, gi], ci, cn)
+            elif f.qtype in IQ2X:
+                ci, cn = _pick_iq2x(f, gb, rg, cur, db[:, gi], neg[:, gi], ridge)
+            elif f.qtype in SMALL:
+                ci, cn = _pick_small(f, gb, rg, cur, db[:, gi], None if off is None else off[:, gi])
             else:
                 ci, cn = _pick_iq3xxs(f, gb, rg, cur, db[:, gi], neg[:, gi ^ 1])
-            v = db[:, gi, None] * f.grid[ci] * np.where(cn, np.float32(-1), np.float32(1))
+            v = gvals(f, db[:, gi], ci, cn, None if off is None else off[:, gi])
             rows = np.arange(raw.shape[0])
             set_group(f, raw, rows, gi, ci, cn)
             idx[:, gi], neg[:, gi], dq[:, c] = ci, cn, v
@@ -610,6 +860,44 @@ def _msg(rec) -> str:
             f"in {len(sw)} sweeps")
 
 
+class _GramSum:
+    """Expert-indexed sum of several Gram memmaps, summed on access (a full sum would need 2.7 GB per layer)."""
+
+    def __init__(self, ms):
+        self.ms = ms
+
+    def __getitem__(self, e):
+        return sum(np.asarray(m[e], dtype=np.float64) for m in self.ms).astype(np.float32)
+
+
+def load_gram(layer: int, kind: str):
+    """Per-expert input Grams of blk.L.ffn_<kind>_exps (n from the file size) and token counts. ge.GRAMS may list
+    several capture directories joined by ","; their Grams and counts are summed, which weights them by tokens
+    (each Gram is a sum of x x^T over its tokens)."""
+    us, cs = [], []
+    for d in ge.GRAMS.split(","):
+        base = f"{d}/blk.{layer}.ffn_{kind}_exps.weight.gram"
+        n = int(round((os.path.getsize(base + ".f32") / 4 / ge.N_EXP) ** 0.5))
+        if os.path.getsize(base + ".f32") != ge.N_EXP * n * n * 4:
+            sys.exit(f"STOP: {base}.f32 has {os.path.getsize(base + '.f32')} bytes")
+        us.append(np.memmap(base + ".f32", dtype=np.float32, mode="r", shape=(ge.N_EXP, n, n)))
+        cs.append(np.fromfile(base + ".counts.i64", dtype=np.int64))
+        if cs[-1].shape != (ge.N_EXP,):
+            sys.exit(f"STOP: counts shape {cs[-1].shape}")
+    if len({u.shape for u in us}) != 1:
+        sys.exit(f"STOP: Gram shapes differ across {ge.GRAMS}")
+    return (us[0] if len(us) == 1 else _GramSum(us)), sum(cs)
+
+
+def deq_bf16(t, e: int) -> np.ndarray:
+    """Target rows [rows, cols] of expert e: BF16 directly, any other type through gguf-py (Sol 4 Dec point 6)."""
+    raw = np.asarray(t.data[e])
+    if t.tensor_type == Q.BF16:
+        return (raw.view(np.uint16).astype(np.uint32) << 16).view(np.float32)
+    rows = int(t.shape[1])
+    return dequantize(raw, t.tensor_type).astype(np.float32).reshape(rows, -1)
+
+
 def _worker_init(quant, bf16, grams):
     ge.GRAMS = grams
     _W["q"] = {t.name: t for t in gguf.GGUFReader(quant).tensors}
@@ -620,16 +908,19 @@ def _one(job):
     layer, e, sweeps, tol, ridge_rel, shrink, min_tokens, gain_guard, *rest = job
     scales = bool(rest and rest[0])  # amendment 20; 8-field jobs (older callers) run codes only
     init = rest[1] if len(rest) > 1 else "quant"  # amendment 27 note 3
-    n = f"blk.{layer}.ffn_gate_up_exps.weight"
+    kind = rest[2] if len(rest) > 2 else "gate_up"  # amendment 33: down too
+    n = f"blk.{layer}.ffn_{kind}_exps.weight"
     tq, tb = _W["q"][n], _W["b"][n]
     f = FMTS[tq.tensor_type]
     t0 = time.time()
     raw0 = np.array(tq.data[e], dtype=np.uint8)
     validate(f, raw0)  # decode == gguf-py on the original blocks
-    u, counts = ge.load_gram(layer)
+    u, counts = load_gram(layer, kind)
     with np.errstate(all="ignore"):
         g = ge.symmetrise(np.asarray(u[e], dtype=np.float32)).astype(np.float64)
-    w = ge.deq(tb, e)
+    w = deq_bf16(tb, e)
+    if w.shape != (raw0.shape[0], g.shape[0]) or raw0.shape[1] != g.shape[0] // f.qk * f.bsize:
+        sys.exit(f"STOP: {n} expert {e}: target {w.shape}, Gram {g.shape}, quant rows {raw0.shape} do not match")
     w64 = w.astype(np.float64)
     with np.errstate(all="ignore"):
         den = float(np.sum(w64 * (w64 @ g)))
@@ -637,10 +928,10 @@ def _one(job):
     with np.errstate(all="ignore"):
         den_h = float(np.sum(w64 * (w64 @ h)))
     rec = {"expert": e, "count": int(counts[e]), "tr_WGWt": den, "tr_WHWt": den_h}
-    neg_d = int(np.sum(fields(f, raw0)[0] < 0))
+    neg_d = 0 if f.qtype in SMALL else int(np.sum(fields(f, raw0)[0] < 0))  # IQ1_S has no sign rule (Sol 4 Dec point 6)
     if not np.trace(g) > 0 or counts[e] < min_tokens or neg_d:
         why = ("empty Gram" if not np.trace(g) > 0 else f"{int(counts[e])} tokens < {min_tokens}" if counts[e] < min_tokens
-               else f"{neg_d} blocks with negative d (sign rule assumes d > 0)")
+               else f"{neg_d} groups with negative d (sign rule assumes d > 0)")
         rec.update(skipped=why, sweeps=[], seconds=round(time.time() - t0, 2))
         return layer, e, raw0, rec
     start = raw0
@@ -662,12 +953,17 @@ def _one(job):
     return layer, e, raw1, rec
 
 
+SHAPE = {"gate_up": [2304, 2304, 128], "down": [1152, 2304, 128]}  # GGUF order: cols, rows, experts
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--quant", default="models/v2a.gguf")
     ap.add_argument("--bf16", default="models/Inkling-2-Mini-BF16.gguf")
-    ap.add_argument("--grams", default="models/grams/gu-6-20")
+    ap.add_argument("--grams", default="models/grams/gu-6-20",
+                    help="capture directory; several joined by \",\" are summed (token-weighted)")
     ap.add_argument("--layers", type=int, nargs="+", default=[6, 20])
+    ap.add_argument("--kind", choices=("gate_up", "down"), default="gate_up", help="ffn_<kind>_exps (amendment 33)")
     ap.add_argument("--experts", default="0:128:1", help="start:stop:step; experts outside stay unchanged")
     ap.add_argument("--sweeps", type=int, default=4)
     ap.add_argument("--tol", type=float, default=1e-4)
@@ -685,33 +981,38 @@ def main() -> None:
     ap.add_argument("--out", default="models/refined/gu-refined-6-20.gguf")
     ap.add_argument("--min-free", type=int, default=30)
     args = ap.parse_args()
-    if not os.path.exists(f"{args.grams}/done"):
-        sys.exit(f"STOP: {args.grams}/done missing")
+    if args.kind != "gate_up" and args.out == ap.get_default("out"):
+        sys.exit("STOP: --kind down needs an explicit --out (the default names a gate_up file)")
+    for d in args.grams.split(","):
+        if not os.path.exists(f"{d}/done"):
+            sys.exit(f"STOP: {d}/done missing")
     fp = ge.free_pct()
     if fp < args.min_free:
         sys.exit(f"STOP: memory_pressure free {fp}% < {args.min_free}%")
     experts = list(range(*(int(x) for x in args.experts.split(":"))))
     qt = {t.name: t for t in gguf.GGUFReader(args.quant).tensors}
     for l in args.layers:
-        n = f"blk.{l}.ffn_gate_up_exps.weight"
+        n = f"blk.{l}.ffn_{args.kind}_exps.weight"
         t = qt[n]
         if t.tensor_type not in FMTS:
-            sys.exit(f"STOP: {n} is {t.tensor_type.name}; only IQ2_S and IQ3_XXS are supported")
-        if [int(x) for x in t.shape] != [ge.N_IN, ge.N_OUT, ge.N_EXP]:
+            sys.exit(f"STOP: {n} is {t.tensor_type.name}; supported: IQ2_S, IQ3_XXS, IQ2_XXS, IQ2_XS, IQ1_S, Q2_0")
+        if [int(x) for x in t.shape] != SHAPE[args.kind]:
             sys.exit(f"STOP: {n} shape {list(t.shape)}")
-        if f"blk.{l}.ffn_gate_up_exps.scale" in qt:
+        if args.scales and (t.tensor_type in IQ2X or t.tensor_type in SMALL):
+            sys.exit(f"STOP: --scales is not implemented for {t.tensor_type.name}")
+        if f"blk.{l}.ffn_{args.kind}_exps.scale" in qt:
             sys.exit(f"STOP: {args.quant} has a .scale for layer {l} (not supported)")
-    out = {l: np.array(qt[f"blk.{l}.ffn_gate_up_exps.weight"].data, dtype=np.uint8) for l in args.layers}
+    out = {l: np.array(qt[f"blk.{l}.ffn_{args.kind}_exps.weight"].data, dtype=np.uint8) for l in args.layers}
     run_id = f"{time.strftime('%Y%m%dT%H%M%S')}-{os.getpid()}"
     st = os.stat(args.quant)
     log = {"script": "scripts/refine-codes.py", "run_id": run_id, "args": vars(args), "numpy": np.__version__,
            "source": {"path": args.quant, "bytes": st.st_size, "mtime": int(st.st_mtime)},
            "order": "experts ascending; groups by ascending input column; all rows in parallel",
-           "layers": {str(l): {"type": qt[f"blk.{l}.ffn_gate_up_exps.weight"].tensor_type.name, "experts": []}
+           "layers": {str(l): {"type": qt[f"blk.{l}.ffn_{args.kind}_exps.weight"].tensor_type.name, "experts": []}
                       for l in args.layers}}
     del qt
-    jobs = [(l, e, args.sweeps, args.tol, args.ridge, args.shrink, args.min_tokens, args.gain_guard, args.scales, args.init)
-            for l in args.layers for e in experts]
+    jobs = [(l, e, args.sweeps, args.tol, args.ridge, args.shrink, args.min_tokens, args.gain_guard, args.scales, args.init,
+             args.kind) for l in args.layers for e in experts]
     t0 = time.time()
 
     def take(res):
@@ -732,7 +1033,7 @@ def main() -> None:
             take(_one(j))
     for l in args.layers:
         log["layers"][str(l)]["experts"].sort(key=lambda r: r["expert"])
-        log["layers"][str(l)]["n_refined"] = sum(1 for r in log["layers"][str(l)]["experts"] if r["sweeps"])
+        log["layers"][str(l)]["n_refined"] = sum(1 for r in log["layers"][str(l)]["experts"] if "skipped" not in r)
     log["seconds_total"] = round(time.time() - t0, 1)
 
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
@@ -742,7 +1043,7 @@ def main() -> None:
     wr.add_string("refine.source", args.quant)
     wr.add_string("refine.grams", args.grams)
     for l in args.layers:
-        n = f"blk.{l}.ffn_gate_up_exps.weight"
+        n = f"blk.{l}.ffn_{args.kind}_exps.weight"
         wr.add_tensor(n, out[l], raw_dtype=Q[log["layers"][str(l)]["type"]])
     wr.write_header_to_file()
     wr.write_kv_data_to_file()
@@ -750,9 +1051,9 @@ def main() -> None:
     wr.close()
     chk = {t.name: t for t in gguf.GGUFReader(part).tensors}  # re-read: names, types, shapes, bytes
     for l in args.layers:
-        n = f"blk.{l}.ffn_gate_up_exps.weight"
+        n = f"blk.{l}.ffn_{args.kind}_exps.weight"
         t = chk[n]
-        if (t.tensor_type.name != log["layers"][str(l)]["type"] or [int(x) for x in t.shape] != [ge.N_IN, ge.N_OUT, ge.N_EXP]
+        if (t.tensor_type.name != log["layers"][str(l)]["type"] or [int(x) for x in t.shape] != SHAPE[args.kind]
                 or not np.array_equal(np.asarray(t.data), out[l])):
             sys.exit(f"STOP: re-read of {part} differs for {n}")
     del chk

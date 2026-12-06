@@ -7,3 +7,11 @@ bart-IQ2_S	11068886080	hf:bartowski/thinkingmachines_Inkling-2-Mini-GGUF@76d5702
 cand	11514054944	stat
 isvalorum-NanoPlus	10981551648	hf:IsValorum/Inkling-2-Mini-APEX-I-NanoPlus-V2.1-GGUF@2431e9d
 uniform-IQ3_XXS	11747211680	gate.md
+pool-3bit	12659263520	stat
+v2c-A	11566715008	stat
+a25-c1	11658506368	stat
+ref-exact	22924076128	stat
+ista-IQ3_S	11425259648	results/a18/ista-sha256.txt
+ista-IQ3_XXS	10608205952	results/a18/ista-sha256.txt
+ista-Q2_K_XL	9792516224	results/a18/ista-sha256.txt
+ista-IQ2_S	8975863424	results/a18/ista-sha256.txt

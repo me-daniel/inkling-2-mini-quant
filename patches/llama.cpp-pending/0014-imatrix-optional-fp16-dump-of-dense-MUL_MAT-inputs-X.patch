@@ -1,0 +1,78 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: me-daniel <63238224+me-daniel@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 21:10:36 +0100
+Subject: [PATCH] imatrix : optional fp16 dump of dense MUL_MAT inputs
+ (XDUMP_DIR, XDUMP_MATCH)
+
+---
+ tools/imatrix/imatrix.cpp | 43 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+
+diff --git a/tools/imatrix/imatrix.cpp b/tools/imatrix/imatrix.cpp
+index 9247c5143..494424f65 100644
+--- a/tools/imatrix/imatrix.cpp
++++ b/tools/imatrix/imatrix.cpp
+@@ -147,6 +147,30 @@ private:
+         }
+         return m_gram_on == 1 && std::regex_search(wname, m_gram_re);
+     }
++    // XDUMP_DIR / XDUMP_MATCH: append the input rows of matching dense MUL_MAT weights as fp16, in execution order
++    // (every visit of a looped layer), to XDUMP_DIR/<name>.x.f16. Two runs on the same text and batch settings give
++    // row-aligned inputs (e.g. reference and quantized model) for an asymmetric least-squares target.
++    std::unordered_map<std::string, FILE *> m_xdump;
++    int                                     m_xdump_on = -1;
++    std::regex                              m_xdump_re;
++    bool xdump_wanted(const std::string & wname) {
++        if (m_xdump_on < 0) {
++            const char * dir = getenv("XDUMP_DIR");
++            const char * re  = getenv("XDUMP_MATCH");
++            m_xdump_on = dir && re ? 1 : 0;
++            if (m_xdump_on) { m_xdump_re = std::regex(re); }
++        }
++        return m_xdump_on == 1 && std::regex_search(wname, m_xdump_re);
++    }
++public:
++    void close_xdump() {
++        for (auto & [name, f] : m_xdump) {
++            if (f) { fclose(f); }
++            LOG_INF("%s: wrote %s/%s.x.f16\n", __func__, getenv("XDUMP_DIR"), name.c_str());
++        }
++        m_xdump.clear();
++    }
++private:
+     std::unordered_map<std::string, Stats>  m_stats;
+     common_params                           m_params;
+     std::mutex                              m_mutex;
+@@ -915,6 +939,24 @@ bool IMatrixCollector::collect_imatrix(struct ggml_tensor * t, bool ask, void *
+             }
+         }
+ 
++        if (xdump_wanted(wname)) {
++            FILE *& f = m_xdump[wname];
++            if (!f) {
++                f = fopen((std::string(getenv("XDUMP_DIR")) + "/" + wname + ".x.f16").c_str(), "wb");
++                GGML_ASSERT(f);
++            }
++            std::vector<ggml_fp16_t> buf(ne0);
++            for (int64_t i3 = 0; i3 < src1->ne[3]; ++i3) {
++                for (int64_t i2 = 0; i2 < src1->ne[2]; ++i2) {
++                    for (int64_t row = 0; row < src1->ne[1]; ++row) {
++                        const float * x = (const float *) (data + row * src1->nb[1] + i2 * src1->nb[2] + i3 * src1->nb[3]);
++                        ggml_fp32_to_fp16_row(x, buf.data(), ne0);
++                        GGML_ASSERT(fwrite(buf.data(), sizeof(ggml_fp16_t), ne0, f) == (size_t) ne0);
++                    }
++                }
++            }
++        }
++
+         // check for non-finite values
+         if (!all_finite(e.values.data(), e.values.size())) {
+             LOG_ERR("%s: non-finite values detected in %s\n", __func__, wname.c_str());
+@@ -2221,6 +2263,7 @@ int main(int argc, char ** argv) {
+ 
+     g_collector.save_imatrix();
+     g_collector.save_grams();
++    g_collector.close_xdump();
+ 
+     LOG("\n");
+     llama_perf_context_print(ctx);

@@ -1,0 +1,4 @@
+rows identical to the old log: yes (48 rows)
+exact chunk values: 48; largest telescoping error 3.89e-04; within 1e-5 * k: yes
+mean of exact values 0.0118112 vs Mean KLD 0.011811: yes
+precision check: OK

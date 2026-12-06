@@ -1,5 +1,5 @@
 """Shared with the sibling repo (same author); IQ3_XXS and IQ4_NL added here.
-Rescale every output row of an expert tensor to gain 1 (or to a reference file's per-row gain, --target-from) against BF16 (codes unchanged): block fp16 d *= 1/gain_row.
+Rescale every output row of an expert tensor to gain 1 (or to a reference file's per-row gain, --target-from, or by its least-squares factor, --ls) against BF16 (codes unchanged): block fp16 d *= 1/gain_row.
     python scripts/degain2.py SRC.gguf OUT.gguf LAYER --kind ffn_down_exps|ffn_gate_up_exps
 Supports Q2_0 (64-weight blocks) and IQ1_S / IQ2_XXS / IQ2_XS / IQ2_S (256-weight blocks); d is the first 2 bytes of
 each block. If SRC has the per-expert .scale for the tensor (Unsloth files), gain uses decode * scale and the .scale is
@@ -11,7 +11,7 @@ from gguf.quants import dequantize
 BLK = {Q.Q2_0: (64, 18), Q.IQ1_S: (256, 50), Q.IQ2_XXS: (256, 66), Q.IQ2_XS: (256, 74), Q.IQ2_S: (256, 82),
        Q.IQ3_XXS: (256, 98), Q.IQ4_NL: (32, 18)}  # last two added here (amendment 10)
 ap = argparse.ArgumentParser(); ap.add_argument("src"); ap.add_argument("out"); ap.add_argument("layer", type=int)
-ap.add_argument("--kind", required=True); ap.add_argument("--target-from", help="per-row target gain = gain of this file's tensor (default: 1)"); ap.add_argument("--bf16", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models", "Inkling-2-Mini-BF16.gguf"))
+ap.add_argument("--kind", required=True); ap.add_argument("--ls", action="store_true", help="scale each row by its least-squares factor <q,w>/<q,q> instead (amendment 33, 5 Dec)"); ap.add_argument("--target-from", help="per-row target gain = gain of this file's tensor (default: 1)"); ap.add_argument("--bf16", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models", "Inkling-2-Mini-BF16.gguf"))
 a = ap.parse_args(); n = f"blk.{a.layer}.{a.kind}.weight"; sn = n.replace(".weight", ".scale")
 T = {x.name: x for x in gguf.GGUFReader(a.src).tensors}; t = T[n]; ty = t.tensor_type
 assert ty in BLK, ty.name
@@ -30,6 +30,8 @@ for e in range(E):
         q0 = dequantize(np.asarray(TT.data[e]), TT.tensor_type).reshape(w.shape).astype(np.float64)
         target = (q0 * w).sum(1) / np.maximum((w * w).sum(1), 1e-30)
     fac = np.where(gain > 0.2, target / gain, 1.0)
+    if a.ls:
+        fac = (q * w).sum(1) / np.maximum((q * q).sum(1), 1e-30)
     d = blocks[:, :2].copy().view(np.float16).astype(np.float64).reshape(R, -1)
     blocks[:, :2] = (d * fac[:, None]).astype(np.float16).reshape(-1, 1).view(np.uint8)
     q2 = dequantize(blocks, ty).reshape(w.shape).astype(np.float64) * s

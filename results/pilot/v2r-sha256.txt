@@ -1,0 +1,1 @@
+24b90daea7cd891b8e3481eb34f0fb6565ee7f0a2aaece1aed243322bb7b3482  models/v2r.gguf

@@ -1,0 +1,16 @@
+You are the third reviewer (Gemini; the others are Claude and Codex models) on a quantization project: a GGUF of the looped MoE model Inkling 2 Mini that must fit 16K context on 16 GB Macs (about 8.7 GB at most) and be closer to the original than Unsloth's UD-IQ2_XXS (8,486,237,632 bytes) and Ora Computing's Inkling-2-Mini-Ora-2.6bpw (8,449,059,776 bytes). Read the repo; start with:
+
+- `CHANGELOG.md` from the line starting "### Addendum H amendment 33" to the end (the registration, its results so far and the operations notes)
+- `docs/plan-9gb-v2.md` (the plan, after a Fable review)
+- `results/a33/a33.md` and `results/a33/m-set.md` (scores so far: DV = five document domains, KL against our Q8_0 reference at 3 loop passes; set M = 84 chat replies written by the Q8_0 reference, reasoning off)
+- `scripts/a33.sh`, `scripts/a33-gpuq.sh`, `scripts/m-set.py`, `scripts/refine-codes.py` (the code refiner; IQ2_XXS and IQ2_XS support is new)
+- in the quant guide: `principles.md` section 3 ("Kind of test text"), `research-practice.md` section 7, `backlog.md` item C21, `models/inkling-2-mini.md`
+
+Facts you may not find quickly: m0rk-A (our base, same size as UD-IQ2_XXS) uses IQ1_S gate_up in layers 0-4 and 6, IQ2_XXS in 5, 7, 8, 12, 13, 14, 18, IQ2_XS in 9, 10, 11, 15, 17, 22 and IQ2_S in 16, 19-21, 23. A refinement of gate_up in layers 7, 10, 12, 15 (arm p-nf, document Grams from calib-mixc) is 52% done; it costs about 330 CPU-seconds per expert (128 experts per layer) on a shared 15-core Mac. A full rebuild of the 13 IQ2_XXS/IQ2_XS layers would be about 106 CPU-hours more.
+
+Answer in at most 900 words, as numbered points. Label every claim measured (with file:line or URL), inferred or guess.
+
+1. Question the path. Which registered rule, threshold, set or number setting of amendment 33 would you drop or change, why, and what test shows it? In particular: (a) the pilot's kill rule is on DV only, while our files trail most on set M (c1-A / UD 1.131 on M against 1.023 on DV); should the next CPU slot go to the guarded arm p-f, as registered, or to an arm with mixed document plus model-written calibration Grams (calib-mixc + calib-gen)? (b) m0rk-A is 1.193 of UD on DV at the same size, and UD's own gate_up in the four pilot layers closed only 2.5% (p-ud / m0rk-A 0.975): what does that say about where the remaining gap sits, and is the pilot the right next experiment at all? (c) Is set M a fair test (its replies come from our Q8_0 reference at temperature 0 with reasoning off; Ora measured against BF16)?
+2. Rival sweep, with web search: every Inkling 2 Mini GGUF between about 7.5 and 9.5 GB published on Hugging Face (or elsewhere) up to today, with its method if stated, and what Ora Computing has published about how they built theirs (card, blog, paper, code). URLs only if you opened them.
+3. Up to three new concepts for closing the gap on model-written text at this size, each with its mechanism, the cheapest test that could falsify it on this Mac (one heavy run at a time, about 30 GB RAM, no multi-hour runs unasked), its cost, and a guessed effect.
+4. Speed: is there a cheaper way to get the full rebuild's refinement (fewer sweeps, fewer experts, a GPU path, another ordering) without losing most of its gain? What would you measure first?
