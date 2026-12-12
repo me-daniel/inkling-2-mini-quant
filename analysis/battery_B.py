@@ -181,13 +181,13 @@ def main() -> None:
             if rec["id"] in sc:
                 continue
             it, t = its[rec["id"]], rec["task"]
-            if rec.get("finish_reason") != "stop" and not (t == "B2" and rec.get("finish_reason") == "tool_calls"):
+            if rec.get("finish_reason") != "stop" and not (t in ("B2", "B5") and rec.get("finish_reason") == "tool_calls"):
                 ok = False
             elif t == "B1":
                 got = bB_last_number(rec.get("content") or "")
                 want = float(gsm[int(rec["id"][3:])]["answer"].split("####")[-1].strip().replace(",", ""))
                 ok = got is not None and abs(got - want) < 1e-6
-            elif t == "B2":
+            elif t in ("B2", "B5"):
                 ok = score_b2(rec, it, gt[rec["id"]])
             elif t == "B3":
                 ok = score_b3(rec, mb[rec["id"]])
@@ -198,7 +198,7 @@ def main() -> None:
     names = sorted(cache)
     print("| task | n | " + " | ".join(names) + " |")
     print("|---" * (2 + len(names)) + "|")
-    for t in ("B1", "B2", "B3", "B4"):
+    for t in ("B1", "B2", "B3", "B4", "B5"):
         ids = [i for i in its if its[i]["task"] == t]
         print(f"| {t} | {len(ids)} | " + " | ".join(
             f"{sum(cache[n].get(i, False) for i in ids)}" + ("" if all(i in cache[n] for i in ids) else " (incomplete)") for n in names) + " |")

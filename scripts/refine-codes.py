@@ -919,6 +919,12 @@ def _one(job):
     with np.errstate(all="ignore"):
         g = ge.symmetrise(np.asarray(u[e], dtype=np.float32)).astype(np.float64)
     w = deq_bf16(tb, e)
+    sn = f"blk.{layer}.ffn_{kind}_exps.scale"
+    if sn in _W["q"]:  # amendment 35: per-expert output scale (Unsloth-style); ||(sQ - W)X|| = s ||(Q - W/s)X||
+        sc = float(np.asarray(_W["q"][sn].data)[e])
+        if not (np.isfinite(sc) and sc > 0):
+            sys.exit(f"STOP: {sn}[{e}] = {sc}")
+        w = w / sc
     if w.shape != (raw0.shape[0], g.shape[0]) or raw0.shape[1] != g.shape[0] // f.qk * f.bsize:
         sys.exit(f"STOP: {n} expert {e}: target {w.shape}, Gram {g.shape}, quant rows {raw0.shape} do not match")
     w64 = w.astype(np.float64)
@@ -928,6 +934,8 @@ def _one(job):
     with np.errstate(all="ignore"):
         den_h = float(np.sum(w64 * (w64 @ h)))
     rec = {"expert": e, "count": int(counts[e]), "tr_WGWt": den, "tr_WHWt": den_h}
+    if sn in _W["q"]:
+        rec["scale"] = sc
     neg_d = 0 if f.qtype in SMALL else int(np.sum(fields(f, raw0)[0] < 0))  # IQ1_S has no sign rule (Sol 4 Dec point 6)
     if not np.trace(g) > 0 or counts[e] < min_tokens or neg_d:
         why = ("empty Gram" if not np.trace(g) > 0 else f"{int(counts[e])} tokens < {min_tokens}" if counts[e] < min_tokens
@@ -1000,8 +1008,6 @@ def main() -> None:
             sys.exit(f"STOP: {n} shape {list(t.shape)}")
         if args.scales and (t.tensor_type in IQ2X or t.tensor_type in SMALL):
             sys.exit(f"STOP: --scales is not implemented for {t.tensor_type.name}")
-        if f"blk.{l}.ffn_{args.kind}_exps.scale" in qt:
-            sys.exit(f"STOP: {args.quant} has a .scale for layer {l} (not supported)")
     out = {l: np.array(qt[f"blk.{l}.ffn_{args.kind}_exps.weight"].data, dtype=np.uint8) for l in args.layers}
     run_id = f"{time.strftime('%Y%m%dT%H%M%S')}-{os.getpid()}"
     st = os.stat(args.quant)

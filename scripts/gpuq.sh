@@ -20,9 +20,11 @@ BIN=vendor/llama.cpp/build/bin; M=models; L=logs; PRIO=$HOME/GitHub/.gpu.priorit
 . scripts/gpu-lock.sh
 step() { echo "[$(date '+%H:%M:%S')] $*"; }
 . scripts/kld-done.sh
-idle() { [ ! -e "$PRIO" ] && /usr/bin/lockf -t 0 "$GLOCK" true 2>/dev/null; }
-others_wait() { # 0 if the priority file exists or a lockf on the GPU lock runs that is not ours (ours is our child)
-    [ -e "$PRIO" ] && return 0
+SHARE=$HOME/GitHub/.gpu.share
+mem_pct() { while :; do _f=$(memory_pressure 2>/dev/null | sed -n 's/.*free percentage: \([0-9]*\)%.*/\1/p'); [ "${_f:-0}" -ge $1 ] && return 0; sleep 30; done; }
+shared() { [ "$(cat "$SHARE" 2>/dev/null)" = inkling ] && [ "$(head -1 "$PRIO" 2>/dev/null)" = schleife ]; }  # only beside Schleife (10 Dec)  # compute manager lets us run beside another project, lock-free (10 Dec)
+idle() { /usr/bin/lockf -t 0 "$GLOCK" true 2>/dev/null; }  # KL jobs gap-fill whenever the lock is free, whoever is head (10 Dec)
+others_wait() { # 0 if a lockf on the GPU lock runs that is not ours (ours is our child); the queue file no longer aborts us (10 Dec)
     for q in $(pgrep -f "lockf -k.*\.gpu\.lock"); do [ "$(ps -o ppid= -p $q | tr -d ' ')" = $$ ] || return 0; done
     return 1
 }
@@ -34,8 +36,9 @@ run() { # name set: 0 done, 1 yielded or lock lost (retry), 2 failed
     # reproduced the pinned build's Mt means exactly on four files
     if [ "${TOKDUMP:-0}" = 1 ] || [ $2 = Mt ]; then D=$L/kld-tokens-$1-$2.f32; B=vendor/llama.cpp-vg/build/bin; fi
     if [ $1 = Q8_0 ]; then [ -s $K ] && return 0; log=$L/ppl-final-ref-$2-P3.log; else done_log "$log" $D && return 0; fi
-    calm=0; until [ $calm -ge 10 ]; do if idle; then calm=$((calm + 1)); else calm=0; fi; sleep 30; done
-    mem_wait; gpu_try || return 1
+    calm=0; until [ $calm -ge 10 ] || shared; do if idle; then calm=$((calm + 1)); else calm=0; fi; sleep 30; done
+    mw=mem_wait; [ $1 = Q8_0 ] && mw="mem_pct 65"  # the 27.8 GB Q8_0 load waits for 65% free (compute manager, 10 Dec)
+    sh_=0; if shared; then sh_=1; $mw; else $mw; gpu_try || return 1; fi
     if [ $1 = Q8_0 ]; then
         # set Mt's reference always tokenizes the chat-template tokens (Astra 5 Dec point 10)
         [ $2 = Mt ] && { REF_BIN=vendor/llama.cpp-vg/build/bin; REF_FLAGS=--parse-special; }
@@ -47,12 +50,13 @@ run() { # name set: 0 done, 1 yielded or lock lost (retry), 2 failed
     fi
     p=$!
     while kill -0 $p 2>/dev/null; do
-        if others_wait; then kill $p; wait $p 2>/dev/null; rm -f "$log" $K.part; gpu_give; sleep 45; step "$1 $2: yielded"; return 1; fi
+        if { [ $sh_ = 1 ] && ! shared; } || { [ $sh_ = 0 ] && others_wait; }; then
+            kill $p; wait $p 2>/dev/null; rm -f "$log" $K.part; [ $sh_ = 1 ] || gpu_give; sleep 45; step "$1 $2: yielded"; return 1; fi
         sleep 30
     done
     # Back off 45 s after a run, longer than one 30 s idle check, so another waiting queue counts its calm minutes
     # first: without it the queue that just finished always won the next slot (4 Dec, 11:15-13:10, two queues starved).
-    wait $p; r=$?; gpu_give; sleep 45
+    wait $p; r=$?; [ $sh_ = 1 ] || gpu_give; sleep 45
     if [ $1 = Q8_0 ]; then [ $r = 0 ] && grep -q 'Final estimate' "$log" && [ -s $K.part ] && mv $K.part $K && step "reference $2 done" && return 0; step "reference $2: FAILED, see $log"; return 2; fi
     done_log "$log" $D && step "$1 $2: $(grep -E 'Mean +KLD' "$log")" || { step "$1 $2: FAILED, see $log"; return 2; }
 }

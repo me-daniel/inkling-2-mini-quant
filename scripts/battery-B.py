@@ -11,7 +11,7 @@ Items are drawn once with numpy's default_rng(0), independent of any model:
   ```python code block that defines it."
 - B4 structured output: 60 JSONSchemaBench Github_medium schemas whose schema is valid and under 4,000 characters.
   Prompt: "Reply with one JSON object that is valid under this JSON Schema, and nothing else." plus the schema.
-All: temperature 0, seed 0, reasoning_effort low, max_tokens 2,048, one slot, P = 3. Writes
+All: temperature 0, seed 0, reasoning_effort low (EFFORT=<name> overrides; amendment 37), max_tokens 2,048, one slot, P = 3. Writes
 results/battery/B-NAME.jsonl (one line per item: id, task, finish_reason, content, reasoning_content, tool_calls,
 usage); resumes on an existing file.
 """
@@ -66,6 +66,14 @@ def items() -> list[dict]:
         tools = [{"type": "function", "function": {"name": f["name"], "description": f.get("description", ""),
                   "parameters": bfcl_schema(f["parameters"])}} for f in it["function"]]
         out.append({"id": it["id"], "task": "B2", "messages": it["question"][0], "tools": tools})
+    b2 = set(draw(len(bf), SIZES["B2"], 2))
+    for i in range(len(bf)):  # B5 (amendment 38): every live_simple item outside B2, the tool confirmation set
+        if i in b2:
+            continue
+        it = bf[i]
+        tools = [{"type": "function", "function": {"name": f["name"], "description": f.get("description", ""),
+                  "parameters": bfcl_schema(f["parameters"])}} for f in it["function"]]
+        out.append({"id": it["id"], "task": "B5", "messages": it["question"][0], "tools": tools})
     mb = [json.loads(x) for x in gzip.open(TASKS / "MbppPlus.jsonl.gz", "rt")]
     for i in draw(len(mb), SIZES["B3"], 3):
         it = mb[i]
@@ -97,7 +105,7 @@ def main() -> None:
     out_path = ROOT / f"results/battery/B-{name}.jsonl"
     done = {json.loads(x)["id"] for x in out_path.read_text().splitlines()} if out_path.exists() else set()
     only = os.environ.get("BTASKS")  # e.g. "B2": run only these tasks (diagnostics)
-    todo = [it for it in items() if it["id"] not in done and (not only or it["task"] in only.split(","))]
+    todo = [it for it in items() if it["id"] not in done and (it["task"] in only.split(",") if only else it["task"] != "B5")]
     if not todo:
         return
     log = open(ROOT / f"logs/battery-B-{name}-server.log", "a")
@@ -118,7 +126,7 @@ def main() -> None:
         with open(out_path, "a") as f:
             for k, it in enumerate(todo):
                 body = {"messages": it["messages"], "temperature": 0, "seed": 0, "max_tokens": 2048,
-                        "chat_template_kwargs": {"reasoning_effort": "low"}}
+                        "chat_template_kwargs": {"reasoning_effort": os.environ.get("EFFORT", "low")}}  # EFFORT: amendment 37
                 if "tools" in it:
                     body["tools"] = it["tools"]
                 t0 = time.time()

@@ -1006,3 +1006,21 @@ def test_load_gram_sums_directories(tmp_path, monkeypatch):
     u1, c1 = rc.load_gram(7, "gate_up")
     np.testing.assert_array_equal(np.asarray(u1[1]), gs[0][1])
     np.testing.assert_array_equal(c1, cs[0])
+
+
+# (amendment 35) Unsloth-style per-expert .scale: the refiner's target is W / scale[e], so scale * decode(codes)
+# must approximate W itself. Checks the fold's direction on UD-IQ2_XXS's real tensors and that _one applies it.
+def test_scale_fold_matches_bf16_target():
+    ud, bf = ROOT / "models/UD-IQ2_XXS.gguf", ROOT / "models/Inkling-2-Mini-BF16.gguf"
+    if not (ud.exists() and bf.exists()):
+        pytest.skip("UD-IQ2_XXS or BF16 missing")
+    q = {t.name: t for t in gguf.GGUFReader(ud).tensors}
+    b = {t.name: t for t in gguf.GGUFReader(bf).tensors}
+    n = "blk.7.ffn_gate_up_exps.weight"
+    s = float(np.asarray(q["blk.7.ffn_gate_up_exps.scale"].data)[3])
+    dq = dequantize(np.asarray(q[n].data[3]), q[n].tensor_type).astype(np.float64).reshape(2304, -1)
+    w = rc.deq_bf16(b[n], 3).astype(np.float64)
+    rel = lambda a: np.linalg.norm(a - w) / np.linalg.norm(w)
+    assert rel(s * dq) < 0.6          # IQ2_XXS at ~2 bits: far from exact, but the right magnitude
+    assert rel(dq) > 100              # without the scale the codes sit about 1/s too large
+    assert rel(s * dq) < rel(dq / s)  # and the fold is multiply, not divide

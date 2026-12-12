@@ -9,6 +9,17 @@ The 9 GB tier ships as c1-F2 (8,879,042,272 B; CHANGELOG 6 Dec, "Neon step-back 
 - Battery B: B1 78 / B3 47 / B4 55, level with Ora and Q8_0. B2 (simple tool calls) 70 against Ora 74 and Q8_0 78.
 - BFCL multi-turn base (100 cases): F2 60%, Ora 54%, UD 54%, ISTA 63%. No tool-call gap (multi-turn or B2) is resolved at 100 items (paired tests in `results/a33/release.md`).
 
+## 0. Confirm the 8.9G card's claims (first after the owner's GPU go, 7 Dec)
+
+The quant guide's claim gate (7 Dec): a public claim rests on a set that did not pick the file. The card's document and chat lines rest on DV and Mt written, the pick rule's sets. GPU on hold until Daniel's go.
+
+- Documents: A5 (built 1 Dec for v1.3, never used in the 9 GB work) on c1-F2, Ora 2.6bpw, UD-IQ2_XXS, ISTA-IQ2_S at the registered weights, Q8_0 reference, P = 3. Decides: the card's document line stays (c1-F2 closer than each rival, upper 95% bound below 1) or is reworded to what A5 shows.
+- Chat: section 2's fresh chat set, moved up to here. Decides as stated there.
+
+## 0b. Route A pilot first (owner, 7 Dec; amendment 35)
+
+UD-IQ2_XXS as the base, our refinement on its codes (`scripts/a35-udr.sh`, 4 layers). If it passes amendment 35's rule, a full Route A build replaces section 1 as the next 9 GB file. If not, section 1b (whole-block matching on our base) is next. Tool traces (half A) join the Grams of whichever full build follows; half B is its tool guard (`docs/overfit-audit.md`).
+
 ## 1. Combined pilot: tool-call calibration and whole-block output matching (owner, 6 Dec)
 
 One 4-layer pilot on the looped layers, both parts on the same conversation data (Q8_0's own replies, chat template, tool use included). It decides two things: whether the announce-and-stop mode goes away (B2 announce-and-stop count, B2), and whether whole-block output matching, the part of Ora's method we have not taken (Ora tunes scales end to end on about 7M conversation tokens; our refinement is per tensor), gains clearly more on Mt written than the per-tensor refinement did (c1-A to c1-b4: 1.191 to 1.002 of Ora). If it does, a file at or under Ora's 8.45 GB that matches Ora on chat becomes plausible, and both a v1.4 and the next 9 GB file use it. If it does not, stop; the current files stand.

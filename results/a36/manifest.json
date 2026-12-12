@@ -1,0 +1,10414 @@
+{
+ "Fc": [
+  {
+   "id": 0,
+   "tokens": 308,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 1,
+   "tokens": 734,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 2,
+   "tokens": 142,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 3,
+   "tokens": 1112,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 4,
+   "tokens": 138,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 5,
+   "tokens": 307,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 6,
+   "tokens": 1112,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 7,
+   "tokens": 846,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 8,
+   "tokens": 401,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 9,
+   "tokens": 171,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 10,
+   "tokens": 255,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 11,
+   "tokens": 193,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 12,
+   "tokens": 787,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 13,
+   "tokens": 884,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 14,
+   "tokens": 180,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 15,
+   "tokens": 376,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 16,
+   "tokens": 441,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 17,
+   "tokens": 186,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 18,
+   "tokens": 198,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 19,
+   "tokens": 241,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 20,
+   "tokens": 754,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 21,
+   "tokens": 513,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 22,
+   "tokens": 365,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 23,
+   "tokens": 208,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 24,
+   "tokens": 303,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 25,
+   "tokens": 171,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 26,
+   "tokens": 117,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 27,
+   "tokens": 1004,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 28,
+   "tokens": 910,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 29,
+   "tokens": 503,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 30,
+   "tokens": 1109,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 31,
+   "tokens": 173,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 32,
+   "tokens": 125,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 33,
+   "tokens": 294,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 34,
+   "tokens": 312,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 35,
+   "tokens": 255,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 36,
+   "tokens": 448,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 37,
+   "tokens": 612,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 38,
+   "tokens": 159,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 39,
+   "tokens": 302,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 40,
+   "tokens": 171,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 41,
+   "tokens": 324,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 42,
+   "tokens": 192,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 43,
+   "tokens": 226,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 44,
+   "tokens": 858,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 45,
+   "tokens": 137,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 46,
+   "tokens": 155,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 47,
+   "tokens": 378,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 48,
+   "tokens": 368,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 49,
+   "tokens": 210,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 50,
+   "tokens": 650,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 51,
+   "tokens": 612,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 52,
+   "tokens": 1077,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 53,
+   "tokens": 384,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 54,
+   "tokens": 650,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 55,
+   "tokens": 594,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 56,
+   "tokens": 398,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 57,
+   "tokens": 1130,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 58,
+   "tokens": 1103,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 59,
+   "tokens": 715,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 60,
+   "tokens": 233,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 61,
+   "tokens": 568,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 62,
+   "tokens": 496,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 63,
+   "tokens": 290,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 64,
+   "tokens": 195,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 65,
+   "tokens": 660,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 66,
+   "tokens": 542,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 67,
+   "tokens": 296,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 68,
+   "tokens": 179,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 69,
+   "tokens": 629,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 70,
+   "tokens": 317,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 71,
+   "tokens": 765,
+   "kind": "single",
+   "source": "HuggingFaceH4/orca-math-word-problems-200k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 72,
+   "tokens": 485,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 73,
+   "tokens": 732,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 74,
+   "tokens": 553,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 75,
+   "tokens": 353,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 76,
+   "tokens": 525,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 77,
+   "tokens": 331,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 78,
+   "tokens": 213,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 79,
+   "tokens": 661,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 80,
+   "tokens": 1112,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 81,
+   "tokens": 1185,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 82,
+   "tokens": 655,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 83,
+   "tokens": 1020,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 84,
+   "tokens": 530,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 85,
+   "tokens": 979,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 86,
+   "tokens": 545,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 87,
+   "tokens": 1091,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 88,
+   "tokens": 299,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 89,
+   "tokens": 748,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 90,
+   "tokens": 482,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 91,
+   "tokens": 197,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 92,
+   "tokens": 253,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 93,
+   "tokens": 1252,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 94,
+   "tokens": 780,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 95,
+   "tokens": 400,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 96,
+   "tokens": 1128,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 97,
+   "tokens": 483,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 98,
+   "tokens": 584,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 99,
+   "tokens": 618,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 100,
+   "tokens": 1123,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 101,
+   "tokens": 1057,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 102,
+   "tokens": 743,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 103,
+   "tokens": 1109,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 104,
+   "tokens": 273,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 105,
+   "tokens": 206,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 106,
+   "tokens": 1059,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 107,
+   "tokens": 1127,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 108,
+   "tokens": 1112,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 109,
+   "tokens": 1125,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 110,
+   "tokens": 199,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 111,
+   "tokens": 621,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 112,
+   "tokens": 568,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 113,
+   "tokens": 797,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 114,
+   "tokens": 1055,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 115,
+   "tokens": 534,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 116,
+   "tokens": 1017,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-1.txt"
+  },
+  {
+   "id": 117,
+   "tokens": 1134,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 118,
+   "tokens": 504,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 119,
+   "tokens": 1110,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 120,
+   "tokens": 260,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 121,
+   "tokens": 412,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 122,
+   "tokens": 531,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 123,
+   "tokens": 251,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 124,
+   "tokens": 874,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 125,
+   "tokens": 528,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 126,
+   "tokens": 538,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 127,
+   "tokens": 485,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 128,
+   "tokens": 117,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 129,
+   "tokens": 1049,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 130,
+   "tokens": 397,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 131,
+   "tokens": 771,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 132,
+   "tokens": 228,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 133,
+   "tokens": 287,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 134,
+   "tokens": 420,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 135,
+   "tokens": 1064,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 136,
+   "tokens": 374,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 137,
+   "tokens": 1011,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 138,
+   "tokens": 486,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 139,
+   "tokens": 1060,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 140,
+   "tokens": 1054,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 141,
+   "tokens": 469,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 142,
+   "tokens": 590,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 143,
+   "tokens": 384,
+   "kind": "single",
+   "source": "HuggingFaceH4/ultrafeedback_binarized",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 144,
+   "tokens": 1066,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 145,
+   "tokens": 955,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 146,
+   "tokens": 1044,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 147,
+   "tokens": 725,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 148,
+   "tokens": 407,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 149,
+   "tokens": 372,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 150,
+   "tokens": 1063,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 151,
+   "tokens": 1095,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 152,
+   "tokens": 1073,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 153,
+   "tokens": 667,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 154,
+   "tokens": 1064,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 155,
+   "tokens": 1035,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 156,
+   "tokens": 407,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 157,
+   "tokens": 490,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 158,
+   "tokens": 980,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 159,
+   "tokens": 480,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 160,
+   "tokens": 491,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 161,
+   "tokens": 536,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 162,
+   "tokens": 921,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 163,
+   "tokens": 518,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 164,
+   "tokens": 1068,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 165,
+   "tokens": 436,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 166,
+   "tokens": 891,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 167,
+   "tokens": 254,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 168,
+   "tokens": 441,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 169,
+   "tokens": 818,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 170,
+   "tokens": 947,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 171,
+   "tokens": 1078,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 172,
+   "tokens": 863,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 173,
+   "tokens": 233,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 174,
+   "tokens": 309,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 175,
+   "tokens": 1061,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 176,
+   "tokens": 1062,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 177,
+   "tokens": 788,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 178,
+   "tokens": 600,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 179,
+   "tokens": 706,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 180,
+   "tokens": 357,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 181,
+   "tokens": 788,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 182,
+   "tokens": 1083,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 183,
+   "tokens": 1062,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 184,
+   "tokens": 187,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 185,
+   "tokens": 1088,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 186,
+   "tokens": 795,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 187,
+   "tokens": 645,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 188,
+   "tokens": 1059,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 189,
+   "tokens": 515,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 190,
+   "tokens": 711,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 191,
+   "tokens": 1032,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 192,
+   "tokens": 877,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 193,
+   "tokens": 608,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 194,
+   "tokens": 467,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 195,
+   "tokens": 1068,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 196,
+   "tokens": 1099,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 197,
+   "tokens": 388,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 198,
+   "tokens": 585,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 199,
+   "tokens": 1077,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 200,
+   "tokens": 1131,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 201,
+   "tokens": 740,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 202,
+   "tokens": 891,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 203,
+   "tokens": 1097,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 204,
+   "tokens": 917,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 205,
+   "tokens": 315,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 206,
+   "tokens": 251,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 207,
+   "tokens": 567,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 208,
+   "tokens": 446,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-2.txt"
+  },
+  {
+   "id": 209,
+   "tokens": 1059,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 210,
+   "tokens": 942,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 211,
+   "tokens": 357,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 212,
+   "tokens": 466,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 213,
+   "tokens": 1072,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 214,
+   "tokens": 1098,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 215,
+   "tokens": 916,
+   "kind": "single",
+   "source": "Post-training-Data-Flywheel/AutoIF-instruct-61k",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 216,
+   "tokens": 211,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 217,
+   "tokens": 743,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 218,
+   "tokens": 202,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 219,
+   "tokens": 385,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 220,
+   "tokens": 613,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 221,
+   "tokens": 484,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 222,
+   "tokens": 176,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 223,
+   "tokens": 367,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 224,
+   "tokens": 301,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 225,
+   "tokens": 690,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 226,
+   "tokens": 180,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 227,
+   "tokens": 179,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 228,
+   "tokens": 401,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 229,
+   "tokens": 149,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 230,
+   "tokens": 222,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 231,
+   "tokens": 188,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 232,
+   "tokens": 605,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 233,
+   "tokens": 209,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 234,
+   "tokens": 549,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 235,
+   "tokens": 157,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 236,
+   "tokens": 1131,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 237,
+   "tokens": 350,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 238,
+   "tokens": 1245,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 239,
+   "tokens": 1086,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 240,
+   "tokens": 333,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 241,
+   "tokens": 290,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 242,
+   "tokens": 188,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 243,
+   "tokens": 227,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 244,
+   "tokens": 176,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 245,
+   "tokens": 274,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 246,
+   "tokens": 358,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 247,
+   "tokens": 311,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 248,
+   "tokens": 180,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 249,
+   "tokens": 275,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 250,
+   "tokens": 453,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 251,
+   "tokens": 300,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 252,
+   "tokens": 248,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 253,
+   "tokens": 268,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 254,
+   "tokens": 490,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 255,
+   "tokens": 269,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 256,
+   "tokens": 1068,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 257,
+   "tokens": 692,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 258,
+   "tokens": 148,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 259,
+   "tokens": 666,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 260,
+   "tokens": 706,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 261,
+   "tokens": 475,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 262,
+   "tokens": 314,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 263,
+   "tokens": 564,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 264,
+   "tokens": 882,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 265,
+   "tokens": 216,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 266,
+   "tokens": 157,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 267,
+   "tokens": 187,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 268,
+   "tokens": 610,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 269,
+   "tokens": 231,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 270,
+   "tokens": 276,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 271,
+   "tokens": 190,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 272,
+   "tokens": 607,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 273,
+   "tokens": 259,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 274,
+   "tokens": 222,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 275,
+   "tokens": 177,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 276,
+   "tokens": 154,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 277,
+   "tokens": 204,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 278,
+   "tokens": 191,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 279,
+   "tokens": 1184,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 280,
+   "tokens": 344,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 281,
+   "tokens": 228,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 282,
+   "tokens": 273,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 283,
+   "tokens": 607,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 284,
+   "tokens": 335,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 285,
+   "tokens": 469,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 286,
+   "tokens": 433,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 287,
+   "tokens": 359,
+   "kind": "single",
+   "source": "meta-math/MetaMathQA",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 288,
+   "tokens": 415,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 289,
+   "tokens": 522,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 290,
+   "tokens": 1046,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 291,
+   "tokens": 1051,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 292,
+   "tokens": 352,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 293,
+   "tokens": 476,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 294,
+   "tokens": 464,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 295,
+   "tokens": 428,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 296,
+   "tokens": 753,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 297,
+   "tokens": 393,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 298,
+   "tokens": 791,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 299,
+   "tokens": 695,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 300,
+   "tokens": 170,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 301,
+   "tokens": 242,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 302,
+   "tokens": 345,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 303,
+   "tokens": 516,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 304,
+   "tokens": 800,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 305,
+   "tokens": 529,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 306,
+   "tokens": 538,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 307,
+   "tokens": 1339,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 308,
+   "tokens": 344,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 309,
+   "tokens": 485,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 310,
+   "tokens": 650,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 311,
+   "tokens": 959,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 312,
+   "tokens": 524,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 313,
+   "tokens": 533,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 314,
+   "tokens": 1060,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 315,
+   "tokens": 946,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 316,
+   "tokens": 612,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 317,
+   "tokens": 667,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 318,
+   "tokens": 205,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 319,
+   "tokens": 322,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 320,
+   "tokens": 431,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 321,
+   "tokens": 420,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 322,
+   "tokens": 248,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 323,
+   "tokens": 744,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 324,
+   "tokens": 1094,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 325,
+   "tokens": 462,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 326,
+   "tokens": 605,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 327,
+   "tokens": 1050,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 328,
+   "tokens": 719,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 329,
+   "tokens": 740,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 330,
+   "tokens": 762,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 331,
+   "tokens": 1105,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 332,
+   "tokens": 167,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 333,
+   "tokens": 1075,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 334,
+   "tokens": 363,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 335,
+   "tokens": 389,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 336,
+   "tokens": 165,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 337,
+   "tokens": 702,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-3.txt"
+  },
+  {
+   "id": 338,
+   "tokens": 1076,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 339,
+   "tokens": 653,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 340,
+   "tokens": 1180,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 341,
+   "tokens": 676,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 342,
+   "tokens": 1080,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 343,
+   "tokens": 391,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 344,
+   "tokens": 978,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 345,
+   "tokens": 1054,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 346,
+   "tokens": 479,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 347,
+   "tokens": 941,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 348,
+   "tokens": 686,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 349,
+   "tokens": 1123,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 350,
+   "tokens": 356,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 351,
+   "tokens": 1086,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 352,
+   "tokens": 858,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 353,
+   "tokens": 155,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 354,
+   "tokens": 697,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 355,
+   "tokens": 348,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 356,
+   "tokens": 527,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 357,
+   "tokens": 767,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 358,
+   "tokens": 1001,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 359,
+   "tokens": 866,
+   "kind": "single",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 360,
+   "tokens": 918,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 361,
+   "tokens": 563,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 362,
+   "tokens": 718,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 363,
+   "tokens": 1187,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 364,
+   "tokens": 755,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 365,
+   "tokens": 1172,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 366,
+   "tokens": 1405,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 367,
+   "tokens": 1106,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 368,
+   "tokens": 1314,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 369,
+   "tokens": 1363,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 370,
+   "tokens": 1463,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 371,
+   "tokens": 1214,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 372,
+   "tokens": 1042,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 373,
+   "tokens": 501,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 374,
+   "tokens": 557,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 375,
+   "tokens": 1401,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 376,
+   "tokens": 1102,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 377,
+   "tokens": 657,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 378,
+   "tokens": 1370,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 379,
+   "tokens": 1248,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 380,
+   "tokens": 648,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 381,
+   "tokens": 1011,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 382,
+   "tokens": 1543,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 383,
+   "tokens": 1314,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 384,
+   "tokens": 1472,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 385,
+   "tokens": 870,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 386,
+   "tokens": 1254,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 387,
+   "tokens": 1057,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 388,
+   "tokens": 351,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 389,
+   "tokens": 1559,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 390,
+   "tokens": 1301,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 391,
+   "tokens": 1297,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 392,
+   "tokens": 769,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 393,
+   "tokens": 881,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 394,
+   "tokens": 1517,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 395,
+   "tokens": 1351,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 396,
+   "tokens": 1006,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 397,
+   "tokens": 766,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 398,
+   "tokens": 943,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 399,
+   "tokens": 908,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 400,
+   "tokens": 1606,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 401,
+   "tokens": 473,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 402,
+   "tokens": 676,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 403,
+   "tokens": 1340,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 404,
+   "tokens": 1106,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-4.txt"
+  },
+  {
+   "id": 405,
+   "tokens": 520,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 406,
+   "tokens": 628,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 407,
+   "tokens": 1171,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 408,
+   "tokens": 550,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 409,
+   "tokens": 575,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 410,
+   "tokens": 1091,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 411,
+   "tokens": 880,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 412,
+   "tokens": 518,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 413,
+   "tokens": 587,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 414,
+   "tokens": 1007,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 415,
+   "tokens": 740,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 416,
+   "tokens": 919,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 417,
+   "tokens": 1400,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 418,
+   "tokens": 700,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 419,
+   "tokens": 878,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 420,
+   "tokens": 1147,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 421,
+   "tokens": 738,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 422,
+   "tokens": 589,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 423,
+   "tokens": 648,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 424,
+   "tokens": 752,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 425,
+   "tokens": 1349,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 426,
+   "tokens": 768,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 427,
+   "tokens": 1273,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 428,
+   "tokens": 1294,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 429,
+   "tokens": 1281,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 430,
+   "tokens": 709,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 431,
+   "tokens": 1248,
+   "kind": "single",
+   "source": "openbmb/UltraInteract_sft",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 432,
+   "tokens": 1168,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 433,
+   "tokens": 728,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 434,
+   "tokens": 1091,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 435,
+   "tokens": 859,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 436,
+   "tokens": 502,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 437,
+   "tokens": 1175,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 438,
+   "tokens": 752,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 439,
+   "tokens": 280,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 440,
+   "tokens": 1212,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 441,
+   "tokens": 1182,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 442,
+   "tokens": 982,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 443,
+   "tokens": 331,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 444,
+   "tokens": 667,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 445,
+   "tokens": 821,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 446,
+   "tokens": 1133,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 447,
+   "tokens": 1055,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 448,
+   "tokens": 1150,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 449,
+   "tokens": 1215,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 450,
+   "tokens": 1078,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 451,
+   "tokens": 1253,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 452,
+   "tokens": 1355,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 453,
+   "tokens": 498,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 454,
+   "tokens": 195,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 455,
+   "tokens": 775,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 456,
+   "tokens": 1212,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 457,
+   "tokens": 1066,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 458,
+   "tokens": 1093,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 459,
+   "tokens": 1356,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 460,
+   "tokens": 1110,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 461,
+   "tokens": 1087,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 462,
+   "tokens": 1119,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 463,
+   "tokens": 792,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 464,
+   "tokens": 624,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 465,
+   "tokens": 630,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 466,
+   "tokens": 1089,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 467,
+   "tokens": 397,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 468,
+   "tokens": 1155,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 469,
+   "tokens": 1203,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 470,
+   "tokens": 718,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 471,
+   "tokens": 952,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 472,
+   "tokens": 834,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 473,
+   "tokens": 1150,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 474,
+   "tokens": 1222,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 475,
+   "tokens": 1112,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-5.txt"
+  },
+  {
+   "id": 476,
+   "tokens": 1140,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 477,
+   "tokens": 688,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 478,
+   "tokens": 1117,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 479,
+   "tokens": 621,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 480,
+   "tokens": 585,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 481,
+   "tokens": 1135,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 482,
+   "tokens": 353,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 483,
+   "tokens": 1156,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 484,
+   "tokens": 221,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 485,
+   "tokens": 906,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 486,
+   "tokens": 1049,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 487,
+   "tokens": 1069,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 488,
+   "tokens": 893,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 489,
+   "tokens": 1304,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 490,
+   "tokens": 1144,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 491,
+   "tokens": 1118,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 492,
+   "tokens": 1136,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 493,
+   "tokens": 1269,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 494,
+   "tokens": 829,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 495,
+   "tokens": 752,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 496,
+   "tokens": 745,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 497,
+   "tokens": 1056,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 498,
+   "tokens": 466,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 499,
+   "tokens": 1081,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 500,
+   "tokens": 1137,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 501,
+   "tokens": 1106,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 502,
+   "tokens": 157,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 503,
+   "tokens": 1146,
+   "kind": "single",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 504,
+   "tokens": 540,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 505,
+   "tokens": 1287,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 506,
+   "tokens": 1524,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 507,
+   "tokens": 515,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 508,
+   "tokens": 2188,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 509,
+   "tokens": 2227,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 510,
+   "tokens": 797,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 511,
+   "tokens": 560,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 512,
+   "tokens": 977,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 513,
+   "tokens": 1648,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 514,
+   "tokens": 1653,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 515,
+   "tokens": 2231,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 516,
+   "tokens": 1602,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 517,
+   "tokens": 849,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 518,
+   "tokens": 2013,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 519,
+   "tokens": 481,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 520,
+   "tokens": 2034,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 521,
+   "tokens": 2221,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 522,
+   "tokens": 1436,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 523,
+   "tokens": 651,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 524,
+   "tokens": 716,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 525,
+   "tokens": 2040,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 526,
+   "tokens": 774,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 527,
+   "tokens": 438,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 528,
+   "tokens": 1584,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 529,
+   "tokens": 839,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 530,
+   "tokens": 2198,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 531,
+   "tokens": 830,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 532,
+   "tokens": 609,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 533,
+   "tokens": 2051,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-6.txt"
+  },
+  {
+   "id": 534,
+   "tokens": 1324,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 535,
+   "tokens": 972,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 536,
+   "tokens": 846,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 537,
+   "tokens": 1851,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 538,
+   "tokens": 1090,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 539,
+   "tokens": 728,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 540,
+   "tokens": 806,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 541,
+   "tokens": 2251,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 542,
+   "tokens": 1552,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 543,
+   "tokens": 895,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 544,
+   "tokens": 785,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 545,
+   "tokens": 1814,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 546,
+   "tokens": 2199,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 547,
+   "tokens": 753,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 548,
+   "tokens": 2184,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 549,
+   "tokens": 1519,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 550,
+   "tokens": 975,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 551,
+   "tokens": 541,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 552,
+   "tokens": 1459,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "length"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 553,
+   "tokens": 492,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 554,
+   "tokens": 2119,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 555,
+   "tokens": 888,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 556,
+   "tokens": 2206,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 557,
+   "tokens": 2107,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 558,
+   "tokens": 1412,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 559,
+   "tokens": 690,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 560,
+   "tokens": 1708,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 561,
+   "tokens": 836,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 562,
+   "tokens": 2218,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 563,
+   "tokens": 2176,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 564,
+   "tokens": 647,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 565,
+   "tokens": 2210,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 566,
+   "tokens": 858,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 567,
+   "tokens": 1422,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 568,
+   "tokens": 1901,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 569,
+   "tokens": 2021,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 570,
+   "tokens": 1667,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 571,
+   "tokens": 1661,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 572,
+   "tokens": 522,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 573,
+   "tokens": 608,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 574,
+   "tokens": 2156,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 575,
+   "tokens": 1182,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 576,
+   "tokens": 1716,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 577,
+   "tokens": 2180,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 578,
+   "tokens": 711,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 579,
+   "tokens": 654,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-7.txt"
+  },
+  {
+   "id": 580,
+   "tokens": 2205,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 581,
+   "tokens": 488,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 582,
+   "tokens": 2229,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 583,
+   "tokens": 2201,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 584,
+   "tokens": 1189,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 585,
+   "tokens": 546,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 586,
+   "tokens": 699,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 587,
+   "tokens": 623,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 588,
+   "tokens": 937,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 589,
+   "tokens": 912,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 590,
+   "tokens": 1170,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 591,
+   "tokens": 496,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 592,
+   "tokens": 2187,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 593,
+   "tokens": 2261,
+   "kind": "two",
+   "source": "mlabonne/ultrachat_200k_sft",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 594,
+   "tokens": 2290,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "length"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 595,
+   "tokens": 743,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 596,
+   "tokens": 2548,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 597,
+   "tokens": 729,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 598,
+   "tokens": 528,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 599,
+   "tokens": 1383,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 600,
+   "tokens": 940,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 601,
+   "tokens": 2106,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 602,
+   "tokens": 2093,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 603,
+   "tokens": 894,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 604,
+   "tokens": 598,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 605,
+   "tokens": 2127,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 606,
+   "tokens": 938,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 607,
+   "tokens": 599,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 608,
+   "tokens": 717,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 609,
+   "tokens": 696,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 610,
+   "tokens": 590,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 611,
+   "tokens": 940,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 612,
+   "tokens": 635,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 613,
+   "tokens": 1349,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 614,
+   "tokens": 237,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 615,
+   "tokens": 1097,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 616,
+   "tokens": 938,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 617,
+   "tokens": 1436,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 618,
+   "tokens": 485,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 619,
+   "tokens": 767,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 620,
+   "tokens": 1385,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 621,
+   "tokens": 375,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 622,
+   "tokens": 659,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 623,
+   "tokens": 1016,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 624,
+   "tokens": 926,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 625,
+   "tokens": 839,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 626,
+   "tokens": 1466,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 627,
+   "tokens": 976,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 628,
+   "tokens": 460,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 629,
+   "tokens": 818,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 630,
+   "tokens": 364,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 631,
+   "tokens": 590,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 632,
+   "tokens": 1296,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 633,
+   "tokens": 798,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 634,
+   "tokens": 731,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 635,
+   "tokens": 1605,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 636,
+   "tokens": 1760,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 637,
+   "tokens": 1120,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 638,
+   "tokens": 785,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-8.txt"
+  },
+  {
+   "id": 639,
+   "tokens": 2088,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "length"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 640,
+   "tokens": 929,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 641,
+   "tokens": 1012,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 642,
+   "tokens": 867,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 643,
+   "tokens": 1681,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "length"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 644,
+   "tokens": 457,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 645,
+   "tokens": 1629,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 646,
+   "tokens": 429,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 647,
+   "tokens": 666,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 648,
+   "tokens": 952,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 649,
+   "tokens": 768,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 650,
+   "tokens": 1796,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "length"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 651,
+   "tokens": 1035,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 652,
+   "tokens": 2101,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 653,
+   "tokens": 1017,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 654,
+   "tokens": 614,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 655,
+   "tokens": 1841,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 656,
+   "tokens": 1231,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 657,
+   "tokens": 2179,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 658,
+   "tokens": 1019,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 659,
+   "tokens": 1268,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 660,
+   "tokens": 663,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 661,
+   "tokens": 1914,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 662,
+   "tokens": 866,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 663,
+   "tokens": 657,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 664,
+   "tokens": 663,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 665,
+   "tokens": 1419,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 666,
+   "tokens": 790,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 667,
+   "tokens": 466,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 668,
+   "tokens": 336,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 669,
+   "tokens": 555,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 670,
+   "tokens": 2100,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 671,
+   "tokens": 932,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 672,
+   "tokens": 1007,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 673,
+   "tokens": 1272,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 674,
+   "tokens": 1297,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 675,
+   "tokens": 843,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 676,
+   "tokens": 2012,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 677,
+   "tokens": 1050,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 678,
+   "tokens": 974,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 679,
+   "tokens": 503,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 680,
+   "tokens": 1156,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 681,
+   "tokens": 1515,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 682,
+   "tokens": 2105,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length",
+    "length"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 683,
+   "tokens": 1645,
+   "kind": "two",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length",
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 684,
+   "tokens": 5060,
+   "kind": "long",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 685,
+   "tokens": 5137,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-9.txt"
+  },
+  {
+   "id": 686,
+   "tokens": 6973,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-10.txt"
+  },
+  {
+   "id": 687,
+   "tokens": 5559,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-10.txt"
+  },
+  {
+   "id": 688,
+   "tokens": 6333,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-10.txt"
+  },
+  {
+   "id": 689,
+   "tokens": 6727,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-10.txt"
+  },
+  {
+   "id": 690,
+   "tokens": 5403,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-10.txt"
+  },
+  {
+   "id": 691,
+   "tokens": 7172,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-10.txt"
+  },
+  {
+   "id": 692,
+   "tokens": 6441,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-10.txt"
+  },
+  {
+   "id": 693,
+   "tokens": 4694,
+   "kind": "long",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-10.txt"
+  },
+  {
+   "id": 694,
+   "tokens": 5714,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-10.txt"
+  },
+  {
+   "id": 695,
+   "tokens": 6887,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-10.txt"
+  },
+  {
+   "id": 696,
+   "tokens": 5743,
+   "kind": "long",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-11.txt"
+  },
+  {
+   "id": 697,
+   "tokens": 7103,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-11.txt"
+  },
+  {
+   "id": 698,
+   "tokens": 8655,
+   "kind": "long",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-11.txt"
+  },
+  {
+   "id": 699,
+   "tokens": 7733,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-11.txt"
+  },
+  {
+   "id": 700,
+   "tokens": 5530,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-11.txt"
+  },
+  {
+   "id": 701,
+   "tokens": 8245,
+   "kind": "long",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-11.txt"
+  },
+  {
+   "id": 702,
+   "tokens": 6384,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-11.txt"
+  },
+  {
+   "id": 703,
+   "tokens": 5869,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-11.txt"
+  },
+  {
+   "id": 704,
+   "tokens": 6118,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-11.txt"
+  },
+  {
+   "id": 705,
+   "tokens": 6605,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-12.txt"
+  },
+  {
+   "id": 706,
+   "tokens": 6026,
+   "kind": "long",
+   "source": "mlabonne/lmsys-arena-human-preference-55k-sharegpt",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-12.txt"
+  },
+  {
+   "id": 707,
+   "tokens": 5798,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-12.txt"
+  },
+  {
+   "id": 708,
+   "tokens": 5340,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-12.txt"
+  },
+  {
+   "id": 709,
+   "tokens": 5041,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-12.txt"
+  },
+  {
+   "id": 710,
+   "tokens": 5166,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-12.txt"
+  },
+  {
+   "id": 711,
+   "tokens": 5563,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-12.txt"
+  },
+  {
+   "id": 712,
+   "tokens": 7487,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-12.txt"
+  },
+  {
+   "id": 713,
+   "tokens": 8157,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-12.txt"
+  },
+  {
+   "id": 714,
+   "tokens": 7042,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-12.txt"
+  },
+  {
+   "id": 715,
+   "tokens": 5734,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-13.txt"
+  },
+  {
+   "id": 716,
+   "tokens": 5307,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-13.txt"
+  },
+  {
+   "id": 717,
+   "tokens": 7753,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "stop"
+   ],
+   "file": "Fc-13.txt"
+  },
+  {
+   "id": 718,
+   "tokens": 8318,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-13.txt"
+  },
+  {
+   "id": 719,
+   "tokens": 7361,
+   "kind": "long",
+   "source": "theblackcat102/evol-codealpaca-v1",
+   "half": null,
+   "finish": [
+    "length"
+   ],
+   "file": "Fc-13.txt"
+  }
+ ],
+ "tools": [
+  {
+   "id": 0,
+   "tokens": 679,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 1,
+   "tokens": 1639,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 2,
+   "tokens": 707,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 3,
+   "tokens": 1764,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 4,
+   "tokens": 1492,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 5,
+   "tokens": 845,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 6,
+   "tokens": 859,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 7,
+   "tokens": 1572,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 8,
+   "tokens": 1116,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 9,
+   "tokens": 680,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 10,
+   "tokens": 866,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 11,
+   "tokens": 2652,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 12,
+   "tokens": 736,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 13,
+   "tokens": 1336,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 14,
+   "tokens": 1100,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 15,
+   "tokens": 1603,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 16,
+   "tokens": 1908,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 17,
+   "tokens": 900,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 18,
+   "tokens": 2139,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 19,
+   "tokens": 1464,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 20,
+   "tokens": 1923,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 21,
+   "tokens": 1661,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 22,
+   "tokens": 2025,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 23,
+   "tokens": 2071,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 24,
+   "tokens": 459,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 25,
+   "tokens": 737,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 26,
+   "tokens": 1074,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 27,
+   "tokens": 1403,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 28,
+   "tokens": 1306,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 29,
+   "tokens": 1322,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 30,
+   "tokens": 2164,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 31,
+   "tokens": 1179,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 32,
+   "tokens": 1382,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 33,
+   "tokens": 703,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 34,
+   "tokens": 2391,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 35,
+   "tokens": 2465,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 36,
+   "tokens": 858,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 37,
+   "tokens": 833,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 38,
+   "tokens": 3131,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 39,
+   "tokens": 1318,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 40,
+   "tokens": 1325,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 41,
+   "tokens": 1443,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 42,
+   "tokens": 789,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 43,
+   "tokens": 1047,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 44,
+   "tokens": 723,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 45,
+   "tokens": 604,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 46,
+   "tokens": 1202,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 47,
+   "tokens": 1559,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 48,
+   "tokens": 808,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 49,
+   "tokens": 1173,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 50,
+   "tokens": 910,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 51,
+   "tokens": 1789,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "stop"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 52,
+   "tokens": 885,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 53,
+   "tokens": 1571,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 54,
+   "tokens": 722,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 55,
+   "tokens": 1212,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 56,
+   "tokens": 576,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 57,
+   "tokens": 847,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 58,
+   "tokens": 1496,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 59,
+   "tokens": 1961,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 60,
+   "tokens": 2267,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 61,
+   "tokens": 827,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 62,
+   "tokens": 1304,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 63,
+   "tokens": 1331,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 64,
+   "tokens": 1580,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 65,
+   "tokens": 1390,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 66,
+   "tokens": 1895,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 67,
+   "tokens": 1107,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 68,
+   "tokens": 844,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 69,
+   "tokens": 874,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 70,
+   "tokens": 1292,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 71,
+   "tokens": 2069,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 72,
+   "tokens": 944,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 73,
+   "tokens": 821,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 74,
+   "tokens": 1312,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 75,
+   "tokens": 1202,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 76,
+   "tokens": 784,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 77,
+   "tokens": 781,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-B.txt"
+  },
+  {
+   "id": 78,
+   "tokens": 1333,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 79,
+   "tokens": 2016,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 80,
+   "tokens": 1063,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 81,
+   "tokens": 1345,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 82,
+   "tokens": 1423,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 83,
+   "tokens": 1793,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 84,
+   "tokens": 1228,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 85,
+   "tokens": 1033,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 86,
+   "tokens": 1446,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 87,
+   "tokens": 1325,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 88,
+   "tokens": 1850,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 89,
+   "tokens": 1509,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 90,
+   "tokens": 981,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 91,
+   "tokens": 1299,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 92,
+   "tokens": 1064,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 93,
+   "tokens": 1323,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 94,
+   "tokens": 2029,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 95,
+   "tokens": 1864,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 96,
+   "tokens": 1029,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 97,
+   "tokens": 1518,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 98,
+   "tokens": 1631,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 99,
+   "tokens": 1487,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "stop"
+   ]
+  },
+  {
+   "id": 100,
+   "tokens": 1138,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 101,
+   "tokens": 1123,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 102,
+   "tokens": 2278,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 103,
+   "tokens": 2469,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 104,
+   "tokens": 1021,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 105,
+   "tokens": 1220,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 106,
+   "tokens": 1108,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 107,
+   "tokens": 895,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 108,
+   "tokens": 939,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 109,
+   "tokens": 1019,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 110,
+   "tokens": 1359,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 111,
+   "tokens": 1834,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 112,
+   "tokens": 637,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 113,
+   "tokens": 716,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 114,
+   "tokens": 2401,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 115,
+   "tokens": 2385,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 116,
+   "tokens": 583,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 117,
+   "tokens": 1135,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 118,
+   "tokens": 1434,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 119,
+   "tokens": 780,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 120,
+   "tokens": 901,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 121,
+   "tokens": 1132,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "stop"
+   ]
+  },
+  {
+   "id": 122,
+   "tokens": 399,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 123,
+   "tokens": 1287,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 124,
+   "tokens": 798,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 125,
+   "tokens": 660,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 126,
+   "tokens": 928,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 127,
+   "tokens": 1711,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 128,
+   "tokens": 552,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 129,
+   "tokens": 605,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 130,
+   "tokens": 981,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 131,
+   "tokens": 2997,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 132,
+   "tokens": 1193,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 133,
+   "tokens": 481,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 134,
+   "tokens": 1873,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 135,
+   "tokens": 2298,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 136,
+   "tokens": 787,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 137,
+   "tokens": 1400,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 138,
+   "tokens": 1980,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 139,
+   "tokens": 1022,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 140,
+   "tokens": 798,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 141,
+   "tokens": 697,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 142,
+   "tokens": 1445,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 143,
+   "tokens": 3068,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "length"
+   ]
+  },
+  {
+   "id": 144,
+   "tokens": 949,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 145,
+   "tokens": 709,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 146,
+   "tokens": 1263,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 147,
+   "tokens": 1328,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "stop"
+   ]
+  },
+  {
+   "id": 148,
+   "tokens": 1350,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 149,
+   "tokens": 728,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 150,
+   "tokens": 1032,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 151,
+   "tokens": 2176,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 152,
+   "tokens": 1159,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 153,
+   "tokens": 673,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 154,
+   "tokens": 1739,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 155,
+   "tokens": 1666,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "stop"
+   ]
+  },
+  {
+   "id": 156,
+   "tokens": 851,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 157,
+   "tokens": 957,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 158,
+   "tokens": 2170,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 159,
+   "tokens": 1890,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 160,
+   "tokens": 1314,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 161,
+   "tokens": 1479,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 162,
+   "tokens": 949,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 163,
+   "tokens": 1200,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 164,
+   "tokens": 876,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 165,
+   "tokens": 660,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 166,
+   "tokens": 2092,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 167,
+   "tokens": 1400,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 168,
+   "tokens": 756,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 169,
+   "tokens": 1352,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 170,
+   "tokens": 1805,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 171,
+   "tokens": 1951,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 172,
+   "tokens": 1351,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 173,
+   "tokens": 939,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 174,
+   "tokens": 2365,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 175,
+   "tokens": 1857,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 176,
+   "tokens": 1939,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 177,
+   "tokens": 1075,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 178,
+   "tokens": 1084,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 179,
+   "tokens": 1540,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 180,
+   "tokens": 952,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 181,
+   "tokens": 1362,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "stop"
+   ]
+  },
+  {
+   "id": 182,
+   "tokens": 2442,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 183,
+   "tokens": 1126,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 184,
+   "tokens": 1104,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 185,
+   "tokens": 1200,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 186,
+   "tokens": 739,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 187,
+   "tokens": 2283,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 188,
+   "tokens": 1197,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 189,
+   "tokens": 460,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 190,
+   "tokens": 915,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 191,
+   "tokens": 1983,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ]
+  },
+  {
+   "id": 192,
+   "tokens": 646,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 193,
+   "tokens": 1212,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 194,
+   "tokens": 1511,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 195,
+   "tokens": 1504,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "tool_calls",
+    "tool_calls"
+   ]
+  },
+  {
+   "id": 196,
+   "tokens": 822,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 197,
+   "tokens": 1266,
+   "kind": "single",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "stop"
+   ]
+  },
+  {
+   "id": 198,
+   "tokens": 1656,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "A",
+   "finish": [
+    "tool_calls",
+    "stop"
+   ],
+   "file": "tools-A.txt"
+  },
+  {
+   "id": 199,
+   "tokens": 1324,
+   "kind": "multi",
+   "source": "hermes-fc",
+   "half": "B",
+   "finish": [
+    "stop"
+   ]
+  }
+ ],
+ "files": {
+  "Fc-1.txt": {
+   "sha256": "b97b4b1b73724b103100fcdcb08e4d9a988be6e88b5dcf3b0a67888fd7061d0c",
+   "conversations": 117,
+   "tokens": 65070
+  },
+  "Fc-2.txt": {
+   "sha256": "1ae07cbf1967a889d97d22f39d1ded9e1aca0a14071bdd308f55fe2cd08fe942",
+   "conversations": 92,
+   "tokens": 65178
+  },
+  "Fc-3.txt": {
+   "sha256": "e876c47f44d79fdf8401426e4d9285fd3301256ac449fd766eaf120a0d8eca73",
+   "conversations": 129,
+   "tokens": 65214
+  },
+  "Fc-4.txt": {
+   "sha256": "9eb215a32d71be8710eac6f198ef7033f8b61b7d095ab5104b818e6caba55a13",
+   "conversations": 67,
+   "tokens": 65053
+  },
+  "Fc-5.txt": {
+   "sha256": "d8395a7d229be0321283ca258889e8ebfe1484e161540e46e83adb8a58dbddd3",
+   "conversations": 71,
+   "tokens": 65338
+  },
+  "Fc-6.txt": {
+   "sha256": "76b98438fd67b8a03ba68920e8b8c0016c8b815a7209d09772875ed4ae83d6f1",
+   "conversations": 58,
+   "tokens": 64892
+  },
+  "Fc-7.txt": {
+   "sha256": "98765ebb92225d7bbe0786a54c3df754bdabcd13559494053c8577a5988091e5",
+   "conversations": 46,
+   "tokens": 63512
+  },
+  "Fc-8.txt": {
+   "sha256": "5a87718dfb1f4440fc8808ca64edfdbfe9974c45a617d1ce3a0465e89a9786a4",
+   "conversations": 59,
+   "tokens": 64515
+  },
+  "Fc-9.txt": {
+   "sha256": "18d7b35f5e6d765bbbf58a16cd30b1447c2aa3574cda75d94082eaa0364fde60",
+   "conversations": 47,
+   "tokens": 62516
+  },
+  "Fc-10.txt": {
+   "sha256": "d038e4f690b0aef5aa64a6465d542fd81880883a20d23d9642e7e2cf48374c3f",
+   "conversations": 10,
+   "tokens": 61903
+  },
+  "Fc-11.txt": {
+   "sha256": "3b11968aa31cf9a14192b99c8a6dee4ea5e33446555d8668a1150b0c1cc66f24",
+   "conversations": 9,
+   "tokens": 61380
+  },
+  "Fc-12.txt": {
+   "sha256": "fdec584cec472cec6dfd6bad03ebdf2c22ae4f1dded09e716b4a1e77229ac48f",
+   "conversations": 10,
+   "tokens": 62225
+  },
+  "Fc-13.txt": {
+   "sha256": "15daa20e2c416365910013e83867f04cc3a41d1d4cedcb63d7a7654a059680c8",
+   "conversations": 5,
+   "tokens": 34473
+  },
+  "tools-A.txt": {
+   "sha256": "72c28e7ade88b96e640a9dc865431e4cca087a30da1b8781fde7e6651313c7a8",
+   "conversations": 100,
+   "tokens": 127611
+  },
+  "tools-B.txt": {
+   "sha256": "8329d97dcbad333a02033362b6db2f5322e1db797dcd4ad3f9b98fbfa62e97bb",
+   "conversations": 39,
+   "tokens": 51755
+  }
+ }
+}

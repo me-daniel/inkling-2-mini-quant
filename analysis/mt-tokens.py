@@ -11,13 +11,15 @@ chunk boundaries. Ratios are of class means against the first NAME, with a chunk
 """
 
 import json
+import os
 import sys
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-REF = ROOT / "models/logits/ref-Mt-P3.kld"
+SET = os.environ.get("SET", "Mt")  # amendment 36: SET=tools-B (or an Fc part) reads ref-SET and kld-tokens-NAME-SET
+REF = ROOT / f"models/logits/ref-{SET}-P3.kld"
 CLASSES = ["special", "system", "user", "thinking", "reply"]
 
 
@@ -53,7 +55,7 @@ def main() -> None:
     names = sys.argv[1:]
     tok, n_ctx, n_chunk = tokens()
     cls, pos = (a.reshape(n_chunk, n_ctx)[:, n_ctx // 2 + 1:] for a in classes(tok))  # of each predicted token
-    kl = {n: np.fromfile(ROOT / f"logs/kld-tokens-{n}-Mt.f32", dtype=np.float32).reshape(n_chunk, -1).astype(np.float64)
+    kl = {n: np.fromfile(ROOT / f"logs/kld-tokens-{n}-{SET}.f32", dtype=np.float32).reshape(n_chunk, -1).astype(np.float64)
           for n in names}
     rng = np.random.default_rng(0)
     idx = rng.integers(0, n_chunk, size=(10_000, n_chunk))

@@ -1598,3 +1598,199 @@ Hugging Face `Me-Daniel/Inkling-2-Mini-Metal-GGUF`: commit 4aac934 puts c1-F2 (8
 ### 6 Dec 23:46: publication check before the push
 
 Before the push of this cycle's record: absolute home paths became `~` and session scratchpad paths `<scratchpad>` in 31 files (reviews, one BFCL result traceback, this CHANGELOG), as in the earlier history rewrite; BFCL lock files are ignored; the untracked `HF_CARD.md` (a 26 Nov card copy) stays out. Found while checking: UD-IQ2_XXS's BFCL multi-turn case 165 ended in a request timeout and counts as a failure, as truncation does under the measurement rules; no other model had an error. It can move UD's 54% by one point at most and changes no card claim.
+
+### 7 Dec 00:35: GPU yielded to the Qwen4 abliteration session
+
+The Qwen4 abliteration session reports that Daniel gave its 9 GB build and release checks priority on the Mac (no `~/GitHub/.gpu.priority` file was set). gpud is stopped; `scripts/yield-after-a30r.sh` lets a30-r's battery finish (261/300 at 00:34; hard stop 01:15, resumable per item), then stops the v1.3 chain before UD-IQ3_XXS, releasing the GPU lock. No new GPU or heavy runs from this repo until that session reports done. Pending on resume: UD-IQ3_XXS battery, a30-r and UD-IQ3_XXS Mt (the v1.4 decision), then the combined pilot.
+
+### 7 Dec 05:14: quant-guide gates adopted (owner)
+
+Daniel approved adding the quant guide's "Quant guide" section to `CLAUDE.md` (quant-guide commit 990b98e): `/quant <phase>` per phase, three hard gates (public claims rest on a set that did not pick the file; Daniel decides publishing, money and anything outward; at most 1-2 heavy jobs on the Mac, big writes through `disk-reserve.sh`). No existing rule contradicts them; the pre-approvals above stay. Consequence for the published 8.9G card: its document and chat claims rest on DV and Mt written, which were the pick rule's sets (6 Dec). The fresh chat set and a fresh document set are the confirmation checks; they run first when the GPU returns, pending Daniel's go on the order.
+
+### 7 Dec 05:17: GPU hold, confirmation checks first, FACTS.md (owner)
+
+- Daniel: no GPU job from this repo until he gives the go again. gpud stays stopped and `logs/gpu-jobs.txt` is not dispatched; the waiter for the a30-r and UD-IQ3_XXS chat runs only reads logs.
+- After the go, the 8.9G card's claims are confirmed first (`docs/plan-next-cycle.md` section 0). Documents: A5, the confirmation set built for v1.3 and never used in the 9 GB work, on c1-F2, Ora, UD-IQ2_XXS and ISTA-IQ2_S; decides whether the document line stays or is reworded. Chat: the fresh chat set, moved up from section 2. No new document set is built.
+- The 11.6G card's document claim already rests on A5 (`results/a31/a31.md`).
+- `FACTS.md` added (quant guide request): current state, released files, open confirmations, rules that bite; reread after every compaction.
+
+### 7 Dec 22:05: amendment 34, the 8.9G card's document line confirmed on A5 (owner's go: "go on with the whole autonomous workflow"; before any A5 score of these files)
+
+- GPU hold lifted by Daniel. Set: A5 (amendment 31, `results/a31/A5-manifest.json`), never used in the 9 GB work. Files by sha256 and exact bytes (`scripts/a33-a5-score.sh`): c1-F2 2dd6a732...3cb9 8,879,042,272; Ora 2.6bpw c301933a...d3b 8,449,059,776; UD-IQ2_XXS 2f953a44...544 8,486,237,632; ISTA-IQ2_S 3a94bfe6...26 8,975,863,424. Estimator as amendment 31 (`analysis/a34.py`, German weight 1/2).
+- Decides: the card's document numbers. They become A5's G per rival (DV was the pick's set and stops being quoted). A rival whose upper bound is at or above 1 loses its "closer" line, and the headline "closest on documents" stays only if all three upper bounds are below 1. Cost: 5 domains x (1 reference + 4 files) at about 11 min each, about 4.5 GPU-h.
+
+### 7 Dec 22:10: overfitting audit, set roles, amendment 35 (Route A pilot), before any of its data
+
+- Audit (`docs/overfit-audit.md`): documents show no reuse overfit (11.6G vs UD: DV 0.937, A4 0.939, A5 0.931). Chat is set-dependent: c1-F2 / UD is 0.982 on Mt written (the pick's set) but 1.047 [1.002, 1.094] on M. Mt carried 57 files and every 9 GB guard, so it carries no claim. The real overfit is in coverage: the refinement added announce-and-stop tool failures that no KL set saw. Set roles fixed in `CLAUDE.md` (calibration, selection, confirmation, task screen). New sets: tool traces (half A calibrates, half B selects) and the fresh chat set (amendment 33's rule, confirmation).
+- Owner (7 Dec): building on another file is fine when faster (the Qwen4 release built on Unsloth). Ora's chat edge is Unsloth's (Ora / UD 0.996 on Mt written, worse on documents), so the base is UD-IQ2_XXS, not Ora.
+- Refiner: per-expert `.scale` (Unsloth-style) now supported by folding it into the target, W / scale[e] (same optimum, since ||(sQ - W)X|| = s ||(Q - W/s)X||); test `test_scale_fold_matches_bf16_target` on UD's real layer 7; 72 tests pass.
+- Amendment 35, arm a35-p-udr (`scripts/a35-udr.sh`): UD-IQ2_XXS with its own gate_up codes in layers 7, 10, 12, 15 refined (start from UD's codes, one sweep, no gain guard, Grams calib-mixc + calib-gen, cand forward), same bytes as UD. Runs after amendment 34 (disk). Scored on Mt, M and DV (selection only).
+- Decides: Route A or Route B. If G(p-udr / UD) on Mt written is at or below 0.99 with its upper bound below 1.01, and DV's upper bound is below 1, and M is at or below 1.02: full Route A build (all layers from UD's codes, then a trim of about 40 MB to at most Ora's 8,449,059,776 bytes). Otherwise Route B (whole-block output matching on our base), designed and reviewed before code. Cost: about 1 GPU-h of Grams, about 7 CPU-h of refinement (p-f's measured one-sweep time), about 1.5 GPU-h of scores.
+
+### 7 Dec 22:18: amendment 36, the fresh chat set Fc and the tool traces registered (prompts picked; no reply generated, no model scored)
+
+- Builder `scripts/fresh-sets.py` (test `tests/test_fresh_sets.py`), run by `scripts/a36-gen.sh` after amendment 34's A5 run and amendment 35's Gram captures. Sources at pinned revisions: open-perfectblend af60f3c shard train-00004 (sha256 0bf70a9f...2d55; M used train-00005), hermes-function-calling-v1 dae3e1d (func-calling.json 76947803...742b, func-calling-singleturn.json fb2df9fe...527). 13-gram filter against calib-mixc, calib-gen, M, Mt, DV, A5, battery C, the battery B task pools (GSM8K test, BFCL live_simple, MBPP+, JSONSchemaBench) and BFCL's data: 252 chat and 19 tool prompts dropped and replaced. `results/a36/sets.md`.
+- Fc (confirmation): 720 conversations: 504 single-turn (72 from each of 7 sources), 180 two-turn (90 ultrachat, 90 lmsys-arena), 36 long (first prompt 4,096-8,192 tokens, a fixed short system prompt and 3 tool schemas). Replies by Q8_0, P = 3, reasoning_effort none, temperature 0, seed 0, cap 1,024 per turn. Prompts sha256 171fd459...41eb.
+- Deviation from the 5 Dec design (Sol), fixed now: conversations are rendered back to back as in Mt and scored with -c 1024, so each chunk scores only its second half (about half the written tokens), not one conversation per context. Fc is cut at conversation boundaries into parts of at most 65,536 tokens; each part's Q8_0 reference (about 13 GB) is built, used for all files and deleted, and the token ids are kept for the per-token analysis. Conversation membership of each scored token follows from the template (a conversation starts at the first `<|message_system|>` after a non-system message), so amendment 33's per-conversation statistic and bootstrap still apply.
+- Fc decides the card's chat line, by amendment 33's rule (level: both 90% CIs inside [1/1.05, 1.05]; closer: a CI wholly below 1), for c1-F2 against UD-IQ2_XXS and Ora 2.6bpw.
+- Tool traces: 200 hermes conversations with schemas cut to at most 3 functions; replies by Q8_0 with the tools (--jinja), reasoning_effort low (as battery B2); in 100 "multi" items the model's calls get the dataset's tool responses and it writes its next turn. Even ids are tools-A (calibration, Grams only), odd ids are tools-B (selection), cut after the last whole conversation within 52,000 tokens (a reference about Mt's size, kept). Prompts sha256 0cc44743...512b.
+- tools-B decides the tool guard in picks: written-token KL on tools-B within 2% of the parent (CLAUDE.md set roles); it is never quoted on a card.
+- `analysis/mt-tokens.py` takes SET=<name> (default Mt).
+
+### 7 Dec 22:22: nine superseded 9 GB test builds deleted (owner)
+
+Daniel's go, to free about 80 GB for amendments 35-36. All fully scored (logs and `results/a33/a33.md` keep every number), sha256 in `results/a33/sha256.txt` (four added now), rebuildable from their scripts: c1-b2 (`scripts/a33-attrole.sh`), c1-b3 (`a33-attsplit.sh`), c1-b3p (`a33-attc.sh`), c1-b3-d20, -d23, -swap (`a33-cut.sh`), c1-b3-n21p, c1-F1 (`a33-b2diag.sh`), c1-F3 (`a33-f3.sh`). Kept: the rivals, c1-F2, c1-A, c1-b4, a30-r, Q8_0, BF16.
+
+### 8 Dec 01:22: owner decision, Route A size
+
+Daniel: a full Route A build aims for Ora's size (at most 8,449,059,776 bytes, as amendment 35's rule already states), not the 8.9 GB of the current file. Fc scoring (`scripts/a36-fc-score.sh`, `analysis/fc.py`) is written before any Fc reply exists.
+
+### 8 Dec 01:37: amendment 34 result, A5 confirms the 8.9G file's document line
+
+`results/a33/a5-confirm.md` (`analysis/a34.py`). c1-F2 over each rival, A5 at registered weights, 95% CI: Ora 2.6bpw 0.778 [0.756, 0.800], UD-IQ2_XXS 0.969 [0.949, 0.990], ISTA-IQ2_S 0.713 [0.692, 0.736]. All three upper bounds are below 1, so the card's "closest on documents" headline stands. The card's per-rival document numbers move to A5's (Ora 22%, Unsloth 3%, DASLab 29% closer, from DV's 23%, 6%, 31%); draft to Daniel, his wording and his go. Against UD the confirmation edge (3.1%) is about half the selection edge (6.1%): not below the audit's half line, but the pick's winner's curse shows. The card's "9% closer than the old 8.9G file" rests on DV only (the old file was not in A5).
+
+### 8 Dec 02:19: owner decision, card stays
+
+Daniel: leave the 8.9G card as it is. The per-rival document numbers move to A5's with the next 9 GB card (a Route A file if it passes), or as a three-number edit if Route A fails.
+
+### 8 Dec 03:17: amendment 37, tool calls at reasoning effort "none" (registered before its data)
+
+- Owner asked whether silent-zero helps or a quick fix exists. Silent-zero's action/format split is now a script (`analysis/b2-fail.py`; it gives F2 7 announce-and-stop and 2 calls as text, against 8 and 3 in the hand count of 6 Dec ~11:14). Calls written as text are 0-2 per file; a tolerant parser would not change any standing.
+- Run (`scripts/a37-b2none.sh`, after amendment 35's scores): B2 at reasoning_effort "none" (Ora's card recommends it for tool use; battery B uses "low") on c1-F2, Ora 2.6bpw and UD-IQ2_XXS. About 0.5 GPU-h.
+- Decides: if c1-F2 at "none" has at most 1 announce-and-stop and its B2 is within 4 of Ora's at "none", the card's tool caveat can go and the usage line recommends "none" for tool use (Daniel's wording); the tool calibration stays for the next file either way. If announce-and-stop stays, the tool-use calibration (tools-A) is the only fix in reach.
+
+### 8 Dec 03:19: operations, generation reordered
+
+Q8_0 generation runs at about 30 s per conversation (tool traces 01:37-03:18 for 200), so Fc's 720 take about 6-7 h, not the 3 h planned. Paused after the 200 tool traces (one Fc reply kept; gen resumes from its file) so amendment 35's scores (about 1.5 GPU-h) run first: the Route A decision then lands around 05:00 instead of noon, and a full build's CPU refinement can overlap the rest of the generation. `scripts/a36-gen.sh` now waits for "a35 done".
+
+### 8 Dec 03:36: amendment 35, the size trim fixed (before the pilot's scores)
+
+UD-IQ2_XXS stores the 144 loop-control tensors (loop_{q,k,v,ffn}_ctrl_{down,gain,forget}) as F32, but every value has zero low 16 bits, so BF16 holds them bit for bit (loop_msg_query does not and stays F32). `scripts/bf16-loop.py` writes them as BF16 (re-read checked), splice `--verify`: UD-lb16 = 8,429,614,528 B, 19,445,248 B under Ora's 8,449,059,776. This replaces the planned "trim of about 40 MB" in the Route A rule: a full Route A file is UD with refined gate_up plus BF16 loop tensors, no weight lost. Check queued after amendment 35's scores: UD-lb16 against UD on Mt (per-token dump); decides whether the BF16 matmul path on Metal changes outputs (if the Mt mean moves by more than 0.5%, the trim needs a second look; otherwise it ships).
+
+### 8 Dec 04:46: amendment 35 result, Route A passes; the full build starts
+
+- Pilot a35-p-udr (UD-IQ2_XXS, gate_up refined in layers 7, 10, 12, 15) against UD-IQ2_XXS (`results/a33/a33.md`, `analysis/mt-tokens.py`): Mt written 0.984 [0.969, 0.996] (rule: at most 0.99, upper bound below 1.01), DV 0.990 [0.983, 0.998] (upper bound below 1), M 0.992 [0.979, 1.005] (at most 1.02). All three hold: full Route A build. Against Ora: DV 0.811, M 0.962 [0.923, 1.002].
+- Full build `scripts/a35-full.sh` -> a35-full: gate_up refined in all 24 layers with the pilot's settings, Grams calib-mixc + calib-gen (400 chunks each) plus tools-A (all, about a quarter of the Gram tokens; plan 1a, the tool-call source), loop-control tensors BF16 (the trim above). Quarters of 6 layers; sources summed per quarter (`scripts/gram-sum.py`, toy-tested). tools-A rendered early (`fresh-sets.py render-a`, same text as render, sha256 72c28e7a...c7a8). Q8_0 generation pauses for each Gram capture (`scripts/a36-gen.sh`). Estimate: about 4 GPU-h of Grams and 10 CPU-h of refinement; file late afternoon.
+- Then, in order: selection (Mt, M, DV; tools-B and B2 at "low" and "none" as the tool guard); a pick may not trade one selection set for another (each within 2% of UD). Confirmation once its hash is frozen: A5 (documents) and Fc (chat) against UD-IQ2_XXS and Ora 2.6bpw; then BFCL multi-turn (400 cases) against Ora.
+- Fc scoring is stopped until a35-full exists: it scores a35-full, UD and Ora per part in one pass (each part's 13 GB reference is built once). c1-F2 joins only if the full build fails its guard, since otherwise a35-full replaces it on the card.
+
+### 8 Dec 07:25: amendment 37 result, "none" does not fix the 8.9G file's tool calls
+
+`results/battery/b2-none.md` (`analysis/b2-fail.py`), B2 right / announce-and-stop: c1-F2 at "none" 60 / 18 (at "low" 70 / 7), Ora 2.6bpw at "none" 75 / 1, UD-IQ2_XXS at "none" 72 / 0. Two flagged replies read by hand: the reasoning plans the call and the reply only says it will act ("I'll update the chicken dish to extra spicy."), so the class is right. The rule fails on both parts (18 > 1; 15 below Ora). The card's tool caveat stays and the usage line does not recommend "none"; the fix stays the tools-A calibration in a35-full, whose guard runs B2 at both efforts.
+
+### 8 Dec 07:25: operations, full build restarted twice
+
+- 07:17: q1's refine stopped at once: `refine-codes.py` wants a `done` marker, and the summed Gram directory had none. `a35-full.sh` now writes it once all three sources are merged (it stops if one is missing). The script's exit then removed WANT-gpu while q2's capture ran on as an orphan waiting for the GPU; killed (it had written nothing).
+- 07:18: the refine's memory guard stopped it (15% free; the Q8_0 server is 27.8 GB). WANT-gpu is now held from the build's start to its splice, so the Q8_0 generation (about 6 GPU-h left) runs after the build; Fc scoring needs a35-full anyway. The refine waits for 30% free memory; the next capture starts 2 min later and waits for memory too; a failed refine waits for the running capture before the script exits.
+- 07:21: q1 refine running, about 24 s per expert on 6 workers, so about 50 min per quarter; the captures (about 2.5 GPU-h per quarter) set the pace, so a35-full is due about 15:00.
+- Known defect, fixed after this run (a running sh script is not edited): `gpu-lock.sh`'s own EXIT trap replaces `a35-full.sh`'s, so a crash leaves WANT-gpu in place and generation stays paused (fails safe).
+
+### 8 Dec 15:55: amendment 35, full build selection result
+
+- a35-full: 8,429,614,528 bytes (Ora 8,449,059,776), sha256 4d428519...7d1; splice verified (576 tensors from UD-IQ2_XXS, 24 refined gate_up, 144 loop-control BF16). Two experts kept UD's codes (layer 0 expert 39, layer 10 expert 38: under 2,304 Gram tokens).
+- Size trim check: UD-lb16 over UD-IQ2_XXS, Mt all 1.000 [0.995, 1.006], written 1.000 [0.998, 1.002]. The BF16 loop tensors change nothing.
+- Selection (`results/a33/a33.md`, `analysis/mt-tokens.py`), a35-full over UD-IQ2_XXS: DV 0.983 [0.972, 0.994] (math 1.025, python 0.943), M 1.002 [0.972, 1.031], Mt written 0.998 [0.969, 1.026] (all tokens 1.034 [1.005, 1.061]). Within 2% of UD on every set's registered reading: the guard holds. Over Ora 2.6bpw: DV 0.805, M 0.971 [0.935, 1.009], Mt written 1.002 [0.959, 1.048]. Over c1-F2: DV 1.047 [1.026, 1.069], Mt written 1.016 [0.988, 1.042]. Over the pilot: Mt written 1.014 [0.991, 1.038].
+- Reading: on Mt written, a35-full, the pilot, UD, Ora and c1-F2 all sit within about 1.5% with no interval excluding a tie; the pilot's 0.984 was the selection set's optimism. Route A adds about 2% on documents over UD and nothing on chat. No layer-subset search on Mt (it would fit the selection set's noise).
+- Next, the B2 part of the tool guard (`scripts/a35-tools.sh`, about 0.5 GPU-h, generation paused meanwhile). Decides: if a35-full's B2 at "low" is within 2 of UD's 75 and it has at most 1 announce-and-stop at each effort, it goes to confirmation (A5, Fc against UD and Ora, then BFCL multi-turn) as the 9 GB candidate: 450 MB smaller than c1-F2, about 5% further on documents, without c1-F2's tool caveat (Daniel picks between them on the confirmation numbers). If not, a35-full has nothing over c1-F2 but size; Fc then scores c1-F2 against UD and Ora for the card, and a35-full is dropped.
+
+### 8 Dec 16:30: amendment 35 tool guard, B2 part; owner call needed
+
+- `results/battery/b2-a35full.md` (B2 right / announce-and-stop): a35-full at "low" 80 / 0 (UD 75 / 0, Ora 74 / 1, c1-F2 70 / 7); at "none" 77 / 2 (UD 72 / 0, Ora 75 / 1, c1-F2 60 / 18).
+- The registered rule (15:55) asked for at most 1 announce-and-stop at each effort; the script counts 2 at "none", so it fails as written, by one item. Both read by hand: live_simple_223-117-15 is one ("I'll look for fantasy-type movies for you.", no call); live_simple_246-128-0 asks for the missing destination before booking, a clarifying question that the class's regex catches. The rule is not changed here. Daniel decides: keep it (a35-full is dropped, Fc scores c1-F2 for the card) or override it as a dated owner decision.
+- Either way the generation runs on (about 22:00), then `scripts/a36-after.sh`: tools-B on a35-full, UD, c1-F2 and Ora (selection), then Fc on all four in one pass (confirmation; about 2 GPU-h more than three files, and no part's reference is built twice). The pick between a35-full and c1-F2 is made before Fc's numbers are read.
+
+### 9 Dec 06:30: owner decisions; amendment 38, locating the 8.9G file's tool-call loss
+
+- Daniel (after the 8 Dec 16:30 entry, before any Fc result was read): fix the 8.9 GB file's tool calls for the upload, then look at making it more efficient. Keep the 8.4 GB file (a35-full): it goes on to confirmation against Ora and UD (this overrides the one-item miss of the 15:55 B2 rule, as an owner decision); if it provably beats Ora and Unsloth on their own tasks, that is wanted too. The Nemotron session has compute priority: `scripts/gpuq.sh` already aborts a job whenever another lockf waits for the GPU; battery runs start only after 5 idle minutes.
+- Operations: the overnight Fc pass (a35-full, UD, Ora, c1-F2) prints per-part all-token means in `logs/a36-after.log`; two parts were seen while checking progress after the decision above. No pick rests on them; the registered Fc statistic is read only when all parts are done.
+- Operations: deleted `models/tmp/q-prom2.gguf` and `q-prom3.gguf` (5 Dec quantize start points, rebuilt by `scripts/a33-prom2.sh`; not held open) so Fc part 3's 14 GB reservation clears the 60 GB floor (57 -> 74 GB free).
+- tools-B (selection, fresh tool traces, `logs/a36-after.log`): a35-full 0.2400, UD-IQ2_XXS 0.2370, c1-F2 0.3338, Ora 2.6bpw 0.3954. c1-F2 drifts about 41% more than UD on tool traces; on the B2 task screen it trails UD at "none" (60 vs 72).
+- c1-F2 and UD share every non-expert tensor type; attention projections, token_embd and output hold different codes; c1-F2 has more bits than UD in gate_up (4,587 vs 4,289 MB) and down (3,058 vs 2,962 MB).
+- Run `scripts/a38-toolloc.sh`: c1-F2 with one group from UD (attention projections; token_embd + output; gate_up + its .scale; down + its .scale), each scored on tools-B, about 1 GPU-h behind Nemotron. Decides: a group whose swap brings tools-B to at most 0.285 (half the gap) carries the loss, and the fix targets it (for attention or token_embd/output, same-size UD tensors are a candidate fix; for the experts, re-refinement with tools-A Grams or bits moved there, within 8.9 GB); if no single group does, the loss is spread and the fix is re-refining c1-F2's tensors with tools-A added to the Grams. Any fix then passes the selection guard against c1-F2 (DV, Mt written, M each within 2%) and B2 at "low" and "none"; confirmation for tools uses BFCL items outside B2 and the multi-turn set.
+
+### 9 Dec 07:40: amendment 38 result, attention carries the tool-trace loss; fix candidate c2-att
+
+- tools-B (`logs/a38-toolloc.log`), c1-F2 0.3338 with one group from UD-IQ2_XXS: attention projections 0.2630 (same 8,879,042,272 bytes), token_embd + output 0.3299, gate_up + .scale 0.3024 (8,581,782,432 bytes). UD 0.2370. The down swap stopped at once (c1-F2 already holds `blk.5.ffn_down_exps.scale`); not rerun, since attention passes the 0.285 bar alone.
+- Candidate c2-att (`scripts/a38-fix.sh`): c1-F2 with UD's attention projections (q, k, v, output, gate, rel), same size. Guard, against c1-F2: DV, Mt written and M each within 2% (registered 06:30). B2 thresholds, set now before its data: right at least UD's minus 3 at each effort (72 at "low", 69 at "none"), and at most 2 announce-and-stop by the script at each effort. Decides: pass -> c2-att is the 8.9G repair candidate and goes to confirmation (A5; Fc against UD and Ora; tools: BFCL live_simple items outside B2 and the multi-turn set; Daniel's go for the upload, with Unsloth credited for the attention tensors); fail on B2 -> add UD's gate_up in the layers where it helps most, or re-refine attention with tools-A in the importance data; fail on DV/Mt/M -> attention swap limited to the layers that carry the tool loss.
+
+### 9 Dec 08:00: tool confirmation set B5; owner note on own rules
+
+- B5 (`scripts/battery-B.py`, scored as B2 by `analysis/battery_B.py`): the 158 BFCL v3 live_simple items outside B2 (257 in all; no overlap; B2's draw unchanged). It runs only when named (BTASKS=B5). It has picked nothing, so it carries the tool claim for whichever 9 GB files reach confirmation (c2-att if its guard holds, a35-full), against UD-IQ2_XXS, Ora 2.6bpw and c1-F2.
+- Daniel: thresholds set in this log before a run are guides, not vetoes; a narrow or unforeseen miss is judged on the data and the deviation logged, not escalated. His own gates (claims from sets that did not pick the file; his go for anything outward) stay.
+
+### 9 Dec 10:12: operations, GPU slots (compute manager, Daniel's order)
+
+- `~/GitHub/.gpu.priority` names the project that has the GPU; `scripts/gpuq.sh` and `scripts/battery-B.sh` now treat a file reading "inkling" as their own slot and wait on any other name. The waiting chains were stopped (nothing on the GPU), patched and restarted as `scripts/a38-chain.sh`: amendment 38's verdict (c2-att DV x5, then B2 at "low" and "none"), then Fc on a35-full, UD, Ora, c2-att and c1-F2.
+- Slots: Inkling's verdict test about 12:40-14:25; then Qwen4 and Nemotron's full run (to about 04:00 on 10 Dec). The fallback build (if the verdict fails), Fc and B5 wait until then.
+
+### 9 Dec 13:30: amendment 38 verdict; amendment 39 queued
+
+- c2-att against c1-F2 (selection, `results/a33/a33.md`, `analysis/mt-tokens.py`): DV 0.952 [0.944, 0.960] (closer in every domain), Mt written 0.939 [0.928, 0.950], Mt all 0.895 [0.863, 0.923]; against UD-IQ2_XXS DV 0.894 [0.875, 0.913], M 0.885 [0.839, 0.934], Mt written 0.922 [0.890, 0.954]; against Ora DV 0.732, M 0.858 [0.820, 0.897], Mt written 0.926 [0.884, 0.972]. UD's attention makes c1-F2 closer on every selection set.
+- B2 (`results/battery/b2-c2att.md`): "low" 69 right / 7 announce-and-stop (c1-F2 70 / 7; 4 of the 7 stop items shared), "none" 63 / 11 (c1-F2 60 / 18). Below the B2 bar (72 and 69, at most 2 stops): the tool habit is not fixed. UD answers 6 of c2-att's 7 stop items right.
+- Per-token KL on tools-B at the template decision after thinking (predicted <|content_text|>, n = 70): UD 0.713, a35-full 0.724, c1-F2 1.120, c1-F2 + UD attention 0.859, + UD token_embd/output 1.221, + UD gate_up 1.412; at <|content_invoke_tool_json|> all files are near 0.
+- Amendment 39 (`scripts/a39-expert.sh`, gated by `scripts/a39-gate.sh` on the priority file; GPU from about 04:00 on 10 Dec): c2-att with a35-full's gate_up (c3-gu, about 8.58 GB) and c2-att with UD's down where c1-F2's differs (c3-dn); each B2 "low" and tools-B. Decides: a variant at B2 "low" of at least 73 with at most 2 stops becomes the 8.9G candidate (then "none", the DV/Mt/M guard against c2-att, and confirmation); if neither, the habit sits in the combination or in c1-F2's expert types, and the next step is c2-att's experts re-refined with tools-A in the Grams. Fc waits for this result (it scores the final candidate once). c2-att is kept: it beats c1-F2 on every selection set.
+
+### 10 Dec 02:00: amendment 39 result; amendment 40 (c3-dn to confirmation)
+
+- `results/battery/b2-a39.md`, B2 at "low": c3-dn (c2-att + UD's down in layers 0-4, 6, 7, 10, 12, 14-16, 20-23 with UD's .scale; 8,879,049,088 bytes, sha256 f289e663...1e9a) 74 right / 2 announce-and-stop (c2-att 69 / 7, c1-F2 70 / 7, UD 75 / 0); tools-B 0.2397 (UD 0.2370, c1-F2 0.3338). It meets the 73 / 2 bar: the tool habit sits in c1-F2's down codes, with attention adding to the trace drift.
+- c3-gu is void: the splice took a35-full's gate_up weights without their .scale tensors (a35-full keeps UD's), so the file is broken (tools-B 12.9, B2 0). My build error, not a result; a correct c3-gu is an option for the later size work.
+- Amendment 40 (`scripts/a40-chain.sh`, every GPU step waits for an Inkling slot): guard for c3-dn (B2 at "none"; Mt, M, DV x5 against c2-att and c1-F2), then confirmation: B5 on c3-dn, a35-full, UD and Ora; A5 on c3-dn and a35-full (`scripts/a40-a5.sh`, `analysis/a34.py NAME`); Fc on c3-dn, a35-full, UD and Ora. c1-F2 leaves Fc (c3-dn would replace it). Decides: the guard reads c3-dn against c2-att (an expected small cost of UD's down codes is judged on the data, not a fixed bar); confirmation carries the 8.9G card and the 8.4G claims against Ora and UD.
+
+### 10 Dec 03:22: operations, disk freed for the Nanbeige project (Daniel's go, via the compute manager)
+
+Deleted (no open handles just before; no queued script reads them; sha256 of each kept in `results/a33/sha256.txt`; all scores stay in the logs): `models/c3-gu.gguf` (8.58 GB, void build), `models/c2-att.gguf` (8.88 GB, superseded by c3-dn; rebuilt by the splice in `scripts/a38-fix.sh`), `models/UD-lb16.gguf` (8.43 GB, trim check done; `scripts/bf16-loop.py` + splice), `models/a35-p-udr.gguf` (8.49 GB, pilot; splice from `models/refined/a35-p-udr.gguf`, which stays). Free disk 76 -> 108 GB. Kept on Daniel's word: `models/refined/a35-full-q1..q4.gguf`, `models/logits/ref-T2-P3.kld`.
+
+### 10 Dec 04:40: c3-dn at "none"; operations
+
+- B2 at "none" (`results/battery/b2-c3dn.md` once the guard finishes; `analysis/b2-fail.py`): c3-dn 70 right / 1 announce-and-stop (c1-F2 60 / 18, c2-att 63 / 11, UD 72 / 0, Ora 75 / 1). The tool habit is gone at both efforts. Mt, M and DV for c3-dn wait for the next Inkling slot.
+- Shared disk floor now 50 GB (Daniel). `scripts/a40-a5.sh` reserves 11 GB through disk-reserve for each A5 reference and waits for 66 GB free first; `scripts/a36-fc-score.sh` waits and retries when disk-reserve refuses (exit 75) instead of stopping.
+
+### 10 Dec 05:00: operations, shared GPU mode for Schleife's Stage 1 (compute manager, Daniel's sharing test)
+
+`scripts/gpuq.sh` and `scripts/a40-a5.sh` run without the GPU lock while `~/GitHub/.gpu.share` reads "inkling" (the compute manager writes it); gpuq jobs abort and requeue within 30 s once it is gone; memory still waits for 30% free. Without the file, nothing changes. The chain restarts as `scripts/a40b-chain.sh` (B2 "none" done; guard Mt, M, DV; A5; Fc; B5 last, since its server takes the lock). Schleife measures its tokens/s beside one of our KL jobs; at about 80% kept or more, the queue runs beside Stage 1.
+
+### 10 Dec 05:30: operations, shared GPU queue file
+
+`~/GitHub/.gpu.priority` is now a queue (one owner per line, `quant-guide/tools/gpu-queue.sh`); only its first line starts long GPU work. `scripts/gpuq.sh` KL jobs gap-fill whenever the GPU lock has been free for 5 min, whoever heads the queue, and still abort when another lockf waits; Q8_0 reference loads wait for 65% free memory. `scripts/battery-B.sh` runs its server only while inkling heads the queue; `scripts/a40-a5.sh` while inkling heads it or `.gpu.share` reads inkling. `scripts/a40b-chain.sh` ends with `gpu-queue.sh done inkling`. Restarted (idle, nothing on the GPU).
+
+### 10 Dec 05:45: operations, owner rules via the compute manager
+
+Share mode is honoured only while `schleife` heads the queue (`scripts/gpuq.sh`, `scripts/a40-a5.sh`; tested both ways), so no 27.8 GB Q8_0 load runs beside a large XB model. The chain runs under `caffeinate -s`. Questions to Daniel now go to the compute manager too, with a 10-minute deadline and one reviewer asked at the same time; a clear, reversible reviewer answer is followed and logged as a council decision; publishing and outward actions always wait for Daniel.
+
+### 10 Dec 12:30: operations, shared GPU mode off
+
+The compute manager's test showed Schleife kept only 21% of its solo speed beside Nanbeige, so it removed `.gpu.share`. The share code stays. The confirmation chain keeps waiting for our queue turn (nanbeige, nemotron-e2b, schleife, inkling) and gap-fills KL scoring when the GPU lock has been free for 5 min. No script change.
+
+### 10 Dec 21:31: confirmation block trimmed (compute manager's request, guide R9)
+
+- Guard: Mt and DV x5; M dropped (Mt and DV cover chat and documents).
+- Fc: parts 1-7 first (580 of 720 conversations). Parts are sorted by source, so 1-7 is the shortest prefix holding all 8 sources with at least 72 conversations each. `analysis/fc.py` (FC_PARTS) reweights conversations to the full set's source mix. Sizing came from the selection set Mt (53 conversations, about one Fc part: c2-att / UD 0.949 [0.910, 0.988]), not from Fc. The projected CI is about ±1.2%, against effects of about 5% or more and the ±5% level band.
+- Parts 8-13 run only if a claim reads "unresolved" after part 7. That claim is then judged on all 13 parts at 95% (FC_LEVEL), to pay for the second look. Order: guard, A5, Fc 1-7, B5, then the conditional parts.
+- Found and fixed while dry-running fc.py: the per-conversation token check stopped on 5 of 208 conversations in parts 1-2. The stream was 2-10 tokens longer than the manifest because llama.cpp splits some words the HF tokenizer keeps whole (" minutes": 3 tokens vs 1, checked token by token). The check now allows small positive gaps (at most max(16, 2%)); a misaligned map would be off by hundreds. The old check would have stopped the chain after all the Fc scoring.
+- Hours: about 12 instead of about 19, plus 5.5 if the second look runs. The block is expected to run about 06:00-18:00 on 11 Dec. The chain was restarted idle.
+
+### 11 Dec 07:26: a40 guard passed; c3-dn goes to confirmation
+
+Selection sets only. Nothing here goes on a card. Documents, DV: c3-dn / c2-att 0.982 [0.971, 0.994] (level), / c1-F2 0.934, / UD 0.877, / Ora 0.719. Chat, Mt (registered statistic): / c2-att 0.992 [0.960, 1.027], / c1-F2 0.899, / UD 0.941 [0.906, 0.978], / Ora 0.771. So the UD down codes cost nothing next to c2-att. Tools at "none": announce-and-stop 1 (c1-F2 18, UD 0, Ora 1), right 70 (UD 72, Ora 75, c1-F2 60). The chain went on to A5 at 07:25 (inkling heads the queue).
+
+### 11 Dec 10:01: a40 A5 (document confirmation) done
+
+From results/a33/a5-c3-dn.md and a5-a35-full.md (registered weights, 90% CI). c3-dn / Ora 0.723 [0.705, 0.740], / UD 0.900 [0.887, 0.914], / ISTA 0.662 [0.644, 0.680]. a35-full / Ora 0.802 [0.784, 0.820], / UD 0.999 [0.984, 1.013] (level; the 1.7% DV edge did not carry over), / ISTA 0.735. Fc part 1 is now running. At 09:58 it yielded a 50-minute block to Nanbeige, by the compute manager's call.
+
+### 11 Dec 17:55: disk freed (Sets C, B, R), Daniel's go
+
+Requested by the compute manager while Flung's run had the disk tight (8 GB above the floor). Daniel approved via the manager (about 17:35); this session's permission check needed his word here too, which came at 17:55. Deleted after re-checking lsof (none open), by explicit path: 31 files, 52,193,191,080 B. These were models/c1-A, c1-b4, m0rk-A and pool-2bit (.gguf); models/refined/a35-full-q1..q4.gguf; models/logits/ref-T2-P3.kld; and the 22 refined layer pieces models/refined/a33-*.gguf and a35-p-udr.gguf. Their .json/.ok sidecars stay as records. Free space is now 116 GB (floor 50). Kept: Set E (selection reference logits, 78.9 GB) and Set D (re-downloadable public files, 61.2 GB). From now on the compute manager's relayed go is enough for deletions (Daniel, 11 Dec).
+
+### 12 Dec 11:20: a40 confirmation complete
+
+Chain done at 04:08 (12 Dec). After part 7 no claim read "unresolved", so parts 8-13 did not run.
+- Fc, parts 1-7 reweighted, 90%: c3-dn / UD 0.858 [0.848, 0.868], / Ora 0.873 [0.858, 0.887] (closer). a35-full / UD 0.974 [0.963, 0.985] (closer and level), / Ora 0.991 [0.974, 1.006] (level).
+- B5, 158 held-out live_simple items, right: c3-dn 109, a35-full 113, UD 107, Ora 108. Paired exact tests: c3-dn vs UD 10/8 discordant (p 0.81), vs Ora 8/7 (p 1.00); a35-full vs UD 12/6 (p 0.24), vs Ora 11/6 (p 0.33). All level.
+- With A5 (11 Dec): c3-dn is closer than UD and Ora on documents and chat, and level on tools. a35-full is level with UD on documents and closer on chat, closer than Ora on documents and level on chat.
+- Decisions sent to Daniel through the compute manager: replace the public 8.9G with c3-dn (recommend yes); publish a35-full as an 8.4G size (recommend no for now); card drafted from confirmation numbers and edited by Daniel; size work next.
+
+### 12 Dec 12:41: 8.9G release, repaired build (Daniel: "publish the new 8.9. hold the other one")
+
+- Hugging Face `Me-Daniel/Inkling-2-Mini-Metal-GGUF`: `models/c3-dn.gguf` (sha256 `f289e663...1e9a`, 8,879,049,088 B, re-hashed before upload) replaced the bytes of `Inkling-2-Mini-Metal-8.9G.gguf`, together with the card (commit 0e49ef2, parent ca4986c). `8.9G-IQ2_XXS.gguf` became a server-side copy (22a0af8). Both served LFS oids match the local hash, and the live card matches the uploaded text.
+- Card: only the 8.9G section and one history line changed, built from the live card. Every number comes from confirmation sets. Documents are from A5: Ora 28%, UD 10%, ISTA 34% closer, and 7% closer than the 6 Dec c1-F2 (0.929 [0.916, 0.941], computed with a34's code with c1-F2 added as a rival). Chat is from Fc 1-7: UD 14%, Ora 13% closer; ISTA was not retested. Tool calls are from B5: 109 / 108 / 107 of 158, and announce-and-stop on B5 at default effort is 3 / 2 / 1 (b2-fail's classifier on B5 items). Dropped lines: math, code and JSON (B1/B3/B4 not run on c3-dn) and multi-turn BFCL (not run).
+- a35-full (8.4G) is held, not published.
