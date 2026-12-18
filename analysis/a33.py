@@ -21,7 +21,7 @@ from maptable import parse  # noqa: E402
 
 NAMES = ["UD-IQ2_XXS", "ora-2.6bpw", "c1", "c1-A", "m0rk-A", "a33-p-nf", "a33-p-f", "a33-p-ud", "a30-r", "UD-IQ3_XXS", "m0rk-A-udne", "m0rk-A-uddn", "abenzerps-IQ2_XS", "a33-p-dn-g", "a33-p-dn-nf", "a33-p-dn-ud", "m0rk-A-udgu", "m0rk-A-p46",
          "a33-p-gen0", "a33-p-mix0", "ista-IQ2_S", "m0rk-A-udgu-negen", "m0rk-A-udgu-dn4-gen", "a33-fa-ggml",
-         "a33-fa-uds", "a33-fa-gen", "c1-b3p", "c1-b3-n21p", "c1-b3-swap", "c1-F1", "c1-F2", "c1-F3"] + [f"c1-b{i}" for i in range(5)] + ["a35-p-udr", "UD-lb16", "a35-full", "c2-att", "c3-dn"]
+         "a33-fa-uds", "a33-fa-gen", "c1-b3p", "c1-b3-n21p", "c1-b3-swap", "c1-F1", "c1-F2", "c1-F3"] + [f"c1-b{i}" for i in range(5)] + ["a35-p-udr", "UD-lb16", "a35-full", "c2-att", "c3-dn", "UD-IQ1_S", "ora-2.4bpw", "a41-k1", "a44-att", "a44-ref"]
 PAIRS = [("ora-2.6bpw", "UD-IQ2_XXS"), ("c1-A", "UD-IQ2_XXS"), ("c1-A", "ora-2.6bpw"), ("m0rk-A", "UD-IQ2_XXS"),
          ("a33-p-nf", "m0rk-A"), ("a33-p-f", "m0rk-A"), ("a33-p-ud", "m0rk-A"), ("a33-p-nf", "a33-p-ud"),
          ("a33-p-f", "a33-p-ud"), ("a33-p-nf", "a33-p-f"), ("a30-r", "UD-IQ3_XXS"),
@@ -41,7 +41,9 @@ PAIRS = [("ora-2.6bpw", "UD-IQ2_XXS"), ("c1-A", "UD-IQ2_XXS"), ("c1-A", "ora-2.6
         + [("a35-p-udr", "UD-IQ2_XXS"), ("a35-p-udr", "ora-2.6bpw"), ("UD-lb16", "UD-IQ2_XXS"),
            ("a35-full", "UD-IQ2_XXS"), ("a35-full", "ora-2.6bpw"), ("a35-full", "c1-F2"),
            ("c2-att", "c1-F2"), ("c2-att", "UD-IQ2_XXS"), ("c2-att", "ora-2.6bpw"),
-           ("c3-dn", "c2-att"), ("c3-dn", "c1-F2"), ("c3-dn", "UD-IQ2_XXS"), ("c3-dn", "ora-2.6bpw")]  # amendments 35, 38, 39
+           ("c3-dn", "c2-att"), ("c3-dn", "c1-F2"), ("c3-dn", "UD-IQ2_XXS"), ("c3-dn", "ora-2.6bpw"),
+           ("a41-k1", "UD-IQ1_S"), ("a41-k1", "ora-2.4bpw"), ("ora-2.4bpw", "UD-IQ1_S"), ("a41-k1", "a35-full"),
+           ("a44-att", "UD-IQ1_S"), ("a44-att", "ora-2.4bpw"), ("a44-ref", "UD-IQ1_S"), ("a44-ref", "ora-2.4bpw"), ("a44-ref", "a44-att")]  # amendments 35, 38, 39, 41
 
 
 def chunks(name: str, d: str):
