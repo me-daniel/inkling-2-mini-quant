@@ -22,12 +22,16 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def cases(name: str) -> dict[str, int]:
     out: dict[str, int] = {}
+    finished: set[str] = set()  # an error stays wrong only until a retry of the same case finishes
     for f in sorted(glob.glob(str(ROOT / f"results/bfcl-inspect/{name}/*.eval"))):
         for s in read_eval_log(f).samples or []:
-            if s.id in out:
+            if s.id in finished:
                 continue
-            v = next(iter(s.scores.values())).value if s.scores and not s.error else 0
+            ok = bool(s.scores) and not s.error
+            v = next(iter(s.scores.values())).value if ok else 0
             out[s.id] = int(v == 1 or v == "C")
+            if ok:
+                finished.add(s.id)
     return out
 
 

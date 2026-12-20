@@ -4,13 +4,15 @@
 # effort "none", 4,096 tokens a turn, temperature 0, seed 0, 65,536 tokens per conversation), but per-slot KV instead
 # of the shared pool: -kvu made prompts 2.3x and generation 1.7x slower at 8 x 8k (logs/attn-bench-8x8k.log).
 #   caffeinate -s sh scripts/bfcl-local.sh > logs/bfcl-local.log 2>&1
-# Rounds raise the cases per category to 2 (pilot), 10, 20, 30, 40, both files each round, so a stop at any point
-# leaves paired data. Resumable: finished cases are skipped (scripts/pod/todo_ids.py). Gates on the projected wall
-# time for 40 a category (400 cases): stop after the pilot if over 48 h, after round 10 if over 24 h (LOCAL-STOP).
+# Cases: the first 24 of each category's seed-0 order, all 5 categories, 120 per file, 240 paired (rule set before any
+# result, docs/ora-evidence.md; 40 a category projected over 24 h on the Mac). Rounds raise the cases per category to
+# 2 (pilot), 10, 20, 24, both files each round, so a stop at any point leaves paired data. Resumable: finished cases
+# are skipped (scripts/pod/todo_ids.py). Gates on the projected wall time for 240 cases: stop after the pilot if over
+# 36 h, after round 10 if over 24 h (LOCAL-STOP).
 set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd -P); cd "$ROOT"
 . scripts/gpu-lock.sh
-NP=${NP:-8}; KV=${KV:-q8_0}; PORT=8094; IPY=.venv-inspect/bin; R=results/bfcl-inspect
+NP=${NP:-8}; KV=${KV:-q8_0}; PER=24; TOTAL=240; PORT=8094; IPY=.venv-inspect/bin; R=results/bfcl-inspect
 Q=$HOME/GitHub/quants/quant-guide/tools/gpu-queue.sh
 step() { echo "[$(date '+%d %b %H:%M:%S')] $*"; }
 SP=
@@ -23,12 +25,12 @@ up() {  # MODEL: start the server, 0 when healthy
         kill -0 $SP 2>/dev/null || { SP=; return 1; }; i=$((i + 1)); [ $i -lt 300 ] || return 1; sleep 2; done
     step "server up: $1, $NP slots x 65,536, KV $KV; $(memory_pressure | tail -1)"; }
 down() { [ -n "$SP" ] && { kill $SP; wait $SP 2>/dev/null || :; SP=; }; :; }
-done_n() { # cases finished (scored, no error) for both files, first 40 a category
+done_n() { # cases finished (scored, no error) for both files, first $PER a category
     n=0; for f in ora-2.6bpw a35-full; do
-        t=$($IPY/python -I scripts/pod/todo_ids.py $f-mac 0 40 | tr ',' '\n' | grep -c . || :); n=$((n + 200 - t)); done; echo $n; }
+        t=$($IPY/python -I scripts/pod/todo_ids.py $f-mac 0 $PER | tr ',' '\n' | grep -c . || :); n=$((n + 5 * PER - t)); done; echo $n; }
 mem_wait; gpu_take; trap 'down; gpu_give' EXIT
 T=logs/bfcl-local.elapsed; [ -f $T ] || echo 0 > $T
-for hi in 2 10 20 30 40; do
+for hi in 2 10 20 $PER; do
     for f in ora-2.6bpw a35-full; do
         ids=$($IPY/python -I scripts/pod/todo_ids.py $f-mac 0 $hi); [ -n "$ids" ] || continue
         until up models/$f.gguf; do
@@ -45,10 +47,10 @@ for hi in 2 10 20 30 40; do
         down
     done
     n=$(done_n); e=$(cat $T)
-    p=$(awk -v e=$e -v n=$n 'BEGIN{printf "%.1f", n ? e / n * 400 / 3600 : 999}')
-    step "round $hi done: $n of 400 cases, $((e / 60)) min of inspect time, projection for 400: $p h"
+    p=$(awk -v e=$e -v n=$n -v t=$TOTAL 'BEGIN{printf "%.1f", n ? e / n * t / 3600 : 999}')
+    step "round $hi done: $n of $TOTAL cases, $((e / 60)) min of inspect time, projection for $TOTAL: $p h"
     $IPY/python -I analysis/bfcl_inspect.py ora-2.6bpw-mac a35-full-mac > $R/report-mac.md 2>/dev/null || :
-    if [ $hi = 2 ] && awk -v p=$p 'BEGIN{exit !(p > 48)}'; then step "LOCAL-STOP: projection $p h over 48 h"; exit 3; fi
+    if [ $hi = 2 ] && awk -v p=$p 'BEGIN{exit !(p > 36)}'; then step "LOCAL-STOP: projection $p h over 36 h"; exit 3; fi
     if [ $hi = 10 ] && awk -v p=$p 'BEGIN{exit !(p > 24)}'; then step "LOCAL-STOP: projection $p h over 24 h"; exit 3; fi
 done
 $Q done inkling || :
